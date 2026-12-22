@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset=".55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#g)"/>
+  <circle cx="36" cy="30" r="70" fill="#fff" opacity=".12"/>
+  <!-- antenna -->
+  <line x1="100" y1="44" x2="100" y2="62" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="40" r="9" fill="#fde047"/>
+  <!-- head -->
+  <rect x="44" y="62" width="112" height="88" rx="28" fill="url(#face)"/>
+  <rect x="58" y="80" width="84" height="44" rx="18" fill="#1e1b4b"/>
+  <!-- eyes: one worried, one happy -->
+  <circle cx="82" cy="102" r="8" fill="#22d3ee"/>
+  <path d="M110 104 q8 -10 16 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M74 88 l14 4" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- ears -->
+  <rect x="34" y="92" width="12" height="28" rx="6" fill="#c7d2fe"/>
+  <rect x="154" y="92" width="12" height="28" rx="6" fill="#c7d2fe"/>
+  <!-- mouth -->
+  <rect x="86" y="132" width="28" height="6" rx="3" fill="#6366f1" opacity=".6"/>
+</svg>

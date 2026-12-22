@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Playground · Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #070712; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .panel {
+      position: fixed; top: 14px; right: 14px; width: 220px;
+      padding: 14px 16px; border-radius: 14px; color: #e5e7ff; font-size: 13px;
+      background: rgba(20, 20, 40, .6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.08);
+    }
+    .panel h1 { font-size: 14px; margin: 0 0 10px; }
+    .panel label { display: block; margin-bottom: 10px; }
+    .panel span { float: right; color: #a5b4fc; font-variant-numeric: tabular-nums; }
+    .panel input[type=range] { width: 100%; accent-color: #818cf8; }
+    .row { display: flex; gap: 6px; }
+    .row button { flex: 1; font: inherit; padding: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: #e5e7ff; cursor: pointer; }
+    .row button.active { background: #6366f1; border-color: #6366f1; }
+    .hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: rgba(255,255,255,.5); font-size: 13px; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="panel">
+    <h1>✨ Particle Playground</h1>
+    <label>粒子数量 <span id="v-count"></span><input id="count" type="range" min="20" max="300" value="120"></label>
+    <label>速度 <span id="v-speed"></span><input id="speed" type="range" min="0.1" max="3" step="0.1" value="0.8"></label>
+    <label>连线距离 <span id="v-dist"></span><input id="dist" type="range" min="40" max="220" value="120"></label>
+    <div class="row">
+      <button data-force="1" class="active">吸引</button>
+      <button data-force="-1">排斥</button>
+    </div>
+  </div>
+  <div class="hint">移动鼠标 / 手指与粒子互动</div>
+
+  <script>
+    const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+    const cfg = { count: 120, speed: 0.8, dist: 120, force: 1 };
+    const mouse = { x: -9999, y: -9999 };
+    let W, H, ps = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn() {
+      while (ps.length < cfg.count) {
+        ps.push({ x: Math.random() * W, y: Math.random() * H, vx: Math.random() * 2 - 1, vy: Math.random() * 2 - 1, r: Math.random() * 1.8 + 0.8, h: 220 + Math.random() * 100 });
+      }
+      ps.length = cfg.count;
+    }
+    function step() {
+      ctx.fillStyle = "rgba(7,7,18,0.35)";
+      ctx.fillRect(0, 0, W, H);
+      for (const p of ps) {
+        const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+        if (d < 180 && d > 1) { p.vx += (dx / d) * 0.06 * cfg.force; p.vy += (dy / d) * 0.06 * cfg.force; }
+        p.vx *= 0.985; p.vy *= 0.985;
+        const sp = Math.hypot(p.vx, p.vy);
+        if (sp < 0.3) { p.vx += (Math.random() - 0.5) * 0.1; p.vy += (Math.random() - 0.5) * 0.1; }
+        p.x += p.vx * cfg.speed; p.y += p.vy * cfg.speed;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y));
+      }
+      for (let i = 0; i < ps.length; i++) {
+        for (let j = i + 1; j < ps.length; j++) {
+          const a = ps[i], b = ps[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < cfg.dist) {
+            ctx.strokeStyle = `hsla(${(a.h + b.h) / 2},90%,70%,${1 - d / cfg.dist})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      for (const p of ps) {
+        ctx.fillStyle = `hsl(${p.h},90%,72%)`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+
+    function bind(id, key, fmt = (v) => v) {
+      const el = document.getElementById(id), out = document.getElementById("v-" + id);
+      const upd = () => { cfg[key] = +el.value; out.textContent = fmt(cfg[key]); if (key === "count") spawn(); };
+      el.addEventListener("input", upd); upd();
+    }
+    bind("count", "count"); bind("speed", "speed", (v) => v.toFixed(1)); bind("dist", "dist");
+    document.querySelectorAll("[data-force]").forEach((b) => b.onclick = () => {
+      cfg.force = +b.dataset.force;
+      document.querySelectorAll("[data-force]").forEach((x) => x.classList.toggle("active", x === b));
+    });
+    const move = (x, y) => { mouse.x = x; mouse.y = y; };
+    addEventListener("pointermove", (e) => move(e.clientX, e.clientY));
+    addEventListener("pointerleave", () => move(-9999, -9999));
+    addEventListener("resize", resize);
+    resize(); spawn(); step();
+  </script>
+</body>
+</html>

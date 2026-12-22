@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects</title>
+  <meta name="description" content="个人介绍、软件项目与在线 Demo" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grid-bg"></div></div>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#top"><span class="brand-dot"></span><span data-name></span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#demos">Demo</a>
+        <a href="#contact">交流</a>
+      </div>
+      <div class="nav-tools">
+        <button id="theme-toggle" class="icon-btn" aria-label="切换主题" title="切换主题">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section id="hero" class="hero"></section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">About</p>
+          <h2>关于我</h2>
+        </div>
+        <div id="about-content" class="about"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>软件项目</h2>
+          <p class="muted">我 vibe coding 出来的各种软件包和小工具，全部开源，欢迎下载试用。</p>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="project-search" type="search" placeholder="搜索项目、标签或技术栈…" />
+          </label>
+          <div id="project-tags" class="chips"></div>
+        </div>
+        <div id="project-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="demos" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Live Demos</p>
+          <h2>在线演示</h2>
+          <p class="muted">不用安装，点开就能直接在浏览器里体验。</p>
+        </div>
+        <div id="demo-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>交流 & 留言</h2>
+          <p class="muted">有问题、建议，或者想一起做点什么？欢迎联系我，或者直接在下面留言。</p>
+        </div>
+        <div id="contact-links" class="contact-links"></div>
+        <div id="guestbook" class="comments"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <span data-name></span> · <span data-footer-note></span></p>
+      <a href="#top" class="muted">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

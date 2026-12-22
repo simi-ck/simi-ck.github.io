@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Pomodoro · Demo</title>
+  <style>
+    :root { --bg: #fff7f3; --card: #fff; --text: #2a1a14; --muted: #8a6f66; --accent: #ef4444; --ring: #fde1d6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #140c0a; --card: #1f1512; --text: #fbece6; --muted: #b59a90; --ring: #3a2420; }
+    }
+    body.short { --accent: #10b981; }
+    body.long { --accent: #3b82f6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); transition: background .3s;
+    }
+    .app { width: min(420px, 92vw); text-align: center; padding: 28px 24px; background: var(--card); border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+    .modes { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
+    .modes button { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+    .modes button.active { background: var(--accent); color: #fff; }
+    .ring { position: relative; width: 240px; height: 240px; margin: 0 auto 20px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 12; }
+    .ring .bg { stroke: var(--ring); }
+    .ring .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .5s linear, stroke .3s; }
+    .time { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .controls { display: flex; gap: 10px; justify-content: center; }
+    .controls button { font: inherit; font-weight: 700; border: 0; border-radius: 14px; padding: 12px 26px; cursor: pointer; }
+    #start { background: var(--accent); color: #fff; min-width: 120px; }
+    #reset { background: var(--ring); color: var(--text); }
+    .settings { display: flex; gap: 10px; justify-content: center; margin-top: 22px; font-size: .85rem; color: var(--muted); }
+    .settings label { display: flex; flex-direction: column; gap: 4px; }
+    .settings input { width: 70px; padding: 6px; border-radius: 8px; border: 1px solid var(--ring); background: transparent; color: var(--text); text-align: center; font: inherit; }
+    .count { margin-top: 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="modes">
+      <button data-mode="focus" class="active">专注</button>
+      <button data-mode="short">短休息</button>
+      <button data-mode="long">长休息</button>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg>
+      <div class="time" id="time">25:00</div>
+    </div>
+    <div class="controls">
+      <button id="start">开始</button>
+      <button id="reset">重置</button>
+    </div>
+    <div class="settings">
+      <label>专注(分)<input type="number" min="1" max="120" data-set="focus" value="25"></label>
+      <label>短休(分)<input type="number" min="1" max="60" data-set="short" value="5"></label>
+      <label>长休(分)<input type="number" min="1" max="60" data-set="long" value="15"></label>
+    </div>
+    <p class="count">今日完成 <b id="count">0</b> 个番茄 🍅</p>
+  </div>
+
+  <script>
+    const fg = document.querySelector(".fg");
+    const C = 2 * Math.PI * 52;
+    fg.style.strokeDasharray = C;
+    const durations = { focus: 25, short: 5, long: 15 };
+    let mode = "focus", total = durations.focus * 60, left = total, timer = null;
+
+    const todayKey = "pomodoro-" + new Date().toISOString().slice(0, 10);
+    const countEl = document.getElementById("count");
+    countEl.textContent = localStorage.getItem(todayKey) || 0;
+
+    function render() {
+      const m = String(Math.floor(left / 60)).padStart(2, "0");
+      const s = String(left % 60).padStart(2, "0");
+      document.getElementById("time").textContent = `${m}:${s}`;
+      document.title = `${m}:${s} · Pomodoro`;
+      fg.style.strokeDashoffset = C * (1 - left / total);
+    }
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.25, 0.5].forEach((t) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+          g.gain.setValueAtTime(0.2, ctx.currentTime + t);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.2);
+          o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.2);
+        });
+      } catch (e) {}
+    }
+    function stop() { clearInterval(timer); timer = null; document.getElementById("start").textContent = "开始"; }
+    function setMode(m) {
+      stop(); mode = m; total = left = durations[m] * 60;
+      document.body.className = m === "focus" ? "" : m;
+      document.querySelectorAll(".modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+      render();
+    }
+    document.getElementById("start").onclick = () => {
+      if (timer) return stop();
+      document.getElementById("start").textContent = "暂停";
+      timer = setInterval(() => {
+        left--; render();
+        if (left <= 0) {
+          stop(); beep();
+          if (mode === "focus") {
+            const n = +(localStorage.getItem(todayKey) || 0) + 1;
+            localStorage.setItem(todayKey, n); countEl.textContent = n;
+            setMode(n % 4 === 0 ? "long" : "short");
+          } else setMode("focus");
+        }
+      }, 1000);
+    };
+    document.getElementById("reset").onclick = () => setMode(mode);
+    document.querySelectorAll(".modes button").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+    document.querySelectorAll("[data-set]").forEach((inp) =>
+      inp.addEventListener("change", () => {
+        durations[inp.dataset.set] = Math.max(1, +inp.value || 1);
+        if (inp.dataset.set === mode) setMode(mode);
+      })
+    );
+    render();
+  </script>
+</body>
+</html>

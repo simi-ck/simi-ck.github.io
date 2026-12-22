@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · 页面不存在</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <main class="project-page">
+    <div class="container narrow notfound">
+      <div class="big-emoji">🛸</div>
+      <h1>404 · 页面飞走了</h1>
+      <p class="muted">你访问的页面不存在，可能已被移动或删除。</p>
+      <a class="btn btn-primary" href="/">返回首页</a>
+    </div>
+  </main>
+</body>
+</html>
