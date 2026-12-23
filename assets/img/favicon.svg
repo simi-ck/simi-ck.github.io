@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="1" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <text x="32" y="42" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#fff">KC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 32">
+  <path fill="#68f4df" d="M15 0h4v4h-4zM0 14h4v9H0zm30 0h4v9h-4z"/>
+  <path fill="#a4b6db" d="M16 4h2v5h-2zM4 12h26v14h-3v3H7v-3H4z"/>
+  <path fill="#f4f7ff" d="M7 7h20v2h3v15h-3v3H7v-3H4V10h3z"/>
+  <path fill="#06132e" d="M10 11h14v2h2v9h-2v2H10v-2H8v-9h2z"/>
+  <path fill="#64fff4" d="M11 15h3v5h-3zm9 0h3v5h-3z"/>
 </svg>

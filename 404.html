@@ -1,26 +1,24 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 · 页面不存在</title>
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-  <script>
-    (function () {
-      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", t);
-    })();
-  </script>
-  <link rel="stylesheet" href="/assets/css/style.css" />
-</head>
-<body>
-  <main class="project-page">
-    <div class="container narrow notfound">
-      <div class="big-emoji">🛸</div>
-      <h1>404 · 页面飞走了</h1>
-      <p class="muted">你访问的页面不存在，可能已被移动或删除。</p>
-      <a class="btn btn-primary" href="/">返回首页</a>
-    </div>
-  </main>
-</body>
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>没有找到页面 · Kun Chen</title>
+    <link rel="icon" href="/assets/img/favicon.svg?v=20261223" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261223" />
+  </head>
+  <body>
+    <main class="hero lost">
+      <img class="scene" src="/assets/img/rooftop.webp" alt="" />
+      <div class="wrap intro">
+        <h1>404<span class="cursor"></span></h1>
+        <p>这个页面已经移动，或链接有误。</p>
+        <div class="actions">
+          <a class="button primary" href="/">返回首页</a
+          ><a class="button glass" href="/#projects">浏览项目</a>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>

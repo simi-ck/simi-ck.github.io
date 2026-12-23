@@ -1,488 +1,560 @@
-(function () {
+(() => {
   "use strict";
+  const $ = (selector, base = document) => base.querySelector(selector);
+  const $$ = (selector, base = document) => [...base.querySelectorAll(selector)];
+  const site = window.SITE;
+  const { profile, software, repo } = site;
+  const home = !!$("#hero");
+  const page = home ? "" : "./";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const external = 'target="_blank" rel="noopener noreferrer"';
+  const appIcon = (app) =>
+    `<img class="app-icon" width="40" height="40" src="assets/img/projects/${app.id}.${app.id === "r1" ? "png" : "svg"}" alt="">`;
+  const clock = (seconds) =>
+    `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+  const detailUrl = (app) => `project.html?id=${app.id}`;
 
-  const SITE = window.SITE || { profile: {}, projects: [] };
-  const P = SITE.profile || {};
-  const PROJECTS = (SITE.projects || []).slice().sort((a, b) => {
-    if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
-    return String(b.updated || "").localeCompare(String(a.updated || ""));
-  });
-
-  /* ---------------- 工具函数 ---------------- */
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const esc = (s) =>
-    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
-
-  const ICONS = {
-    github:
-      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
-    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-    download:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
-    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
-    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
-    external:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-    search:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
-  };
-  const icon = (name) => ICONS[name] || ICONS.link;
-
-  const STATUS = {
-    active: { label: "活跃开发", cls: "s-active" },
-    beta: { label: "Beta", cls: "s-beta" },
-    stable: { label: "稳定版", cls: "s-stable" },
-    archived: { label: "已归档", cls: "s-archived" }
-  };
-  const statusBadge = (s) => {
-    const st = STATUS[s];
-    return st ? `<span class="badge ${st.cls}">${st.label}</span>` : "";
-  };
-
-  const cover = (p, extra = "") => {
-    const [c1, c2] = p.color || ["#6366f1", "#8b5cf6"];
-    return `<div class="cover ${extra}" style="--c1:${esc(c1)};--c2:${esc(c2)}"><span class="cover-emoji">${esc(p.emoji || "📦")}</span></div>`;
-  };
-
-  const isExternal = (url) => /^https?:\/\//.test(url || "");
-  const target = (url) => (isExternal(url) ? ' target="_blank" rel="noopener"' : "");
-
-  /* ---------------- 主题切换 ---------------- */
-  function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") || "light";
+  const issueUrl = (app) =>
+    app
+      ? `${repo}/issues/new?title=${encodeURIComponent("[" + app.name + " " + app.version + "] ")}`
+      : repo + "/issues";
+  let toastTimer;
+  function message(text) {
+    const toast = $("#toast");
+    toast.textContent = text;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("on"), 2500);
   }
-  function setTheme(t) {
-    document.documentElement.setAttribute("data-theme", t);
-    localStorage.setItem("theme", t);
-    const frame = document.querySelector("iframe.giscus-frame");
-    if (frame) {
-      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: t === "dark" ? "dark" : "light" } } }, "https://giscus.app");
+
+  function navigation() {
+    const nav = [
+      ["hero", "首页"],
+      ["projects", "软件项目"],
+      ["demos", "使用演示"],
+      ["about", "关于我"],
+    ];
+    $("#header").innerHTML = `<nav class="wrap nav" aria-label="主导航">
+      <a class="brand" href="${page}#top" aria-label="simi-ck 首页"><img src="assets/img/favicon.svg?v=20261223" width="36" height="34" alt="">${profile.handle}</a>
+      <div class="links" id="links">${nav.map(([id, title]) => `<a data-section="${id}" href="${page}#${id}">${title}</a>`).join("")}</div>
+      <div class="nav-tools">
+        <button id="theme-toggle" class="icon-button" type="button"></button>
+        <a href="#contact" class="coffee-link" data-section="contact">${icon("coffee")}请我喝咖啡</a>
+        <button class="icon-button hamburger" type="button" id="menu-toggle" aria-controls="links" aria-expanded="false" aria-label="展开导航">${icon("menu")}</button>
+      </div></nav>`;
+    const root = document.documentElement;
+    const themeButton = $("#theme-toggle");
+    function showTheme() {
+      const dark = root.dataset.theme === "dark";
+      themeButton.innerHTML = icon(dark ? "sun" : "moon");
+      themeButton.title = dark ? "切换到浅色模式" : "切换到深色模式";
+      themeButton.setAttribute("aria-label", themeButton.title);
     }
-  }
-  function initTheme() {
-    const btn = $("#theme-toggle");
-    if (btn) btn.addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
-  }
-
-  /* ---------------- 公共部分：导航 / 页脚 ---------------- */
-  function initCommon() {
-    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = P.name || ""));
-    document.querySelectorAll("[data-footer-note]").forEach((el) => (el.textContent = P.footerNote || "Built with vibe coding ✨"));
-    const year = $("#year");
-    if (year) year.textContent = new Date().getFullYear();
-
-    const menuBtn = $("#menu-toggle");
-    const nav = $("#nav-links");
-    if (menuBtn && nav) {
-      menuBtn.addEventListener("click", () => nav.classList.toggle("open"));
-      nav.addEventListener("click", (e) => {
-        if (e.target.closest("a")) nav.classList.remove("open");
-      });
-    }
-
-    const header = $(".site-header");
-    const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ---------------- Giscus 评论 ---------------- */
-  function mountGiscus(container, term) {
-    if (!container) return;
-    const g = SITE.giscus || {};
-    if (!g.enabled || !g.repo || !g.repoId || !g.categoryId) {
-      container.innerHTML = `
-        <div class="empty-comments">
-          <div class="empty-icon">${icon("chat")}</div>
-          <p>评论区尚未启用。站长在 <code>assets/js/data.js</code> 中配置 Giscus 后即可在这里留言。</p>
-          ${P.discussions ? `<a class="btn btn-ghost" href="${esc(P.discussions)}" target="_blank" rel="noopener">${icon("github")} 前往 GitHub Discussions 交流</a>` : ""}
-        </div>`;
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = "https://giscus.app/client.js";
-    const attrs = {
-      "data-repo": g.repo,
-      "data-repo-id": g.repoId,
-      "data-category": g.category,
-      "data-category-id": g.categoryId,
-      "data-mapping": "specific",
-      "data-term": term,
-      "data-strict": "1",
-      "data-reactions-enabled": "1",
-      "data-emit-metadata": "0",
-      "data-input-position": "top",
-      "data-theme": currentTheme() === "dark" ? "dark" : "light",
-      "data-lang": g.lang || "zh-CN",
-      "data-loading": "lazy"
-    };
-    Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
-    s.crossOrigin = "anonymous";
-    s.async = true;
-    container.appendChild(s);
-  }
-
-  /* ---------------- 首页 ---------------- */
-  function projectCard(p, i) {
-    const actions = [
-      `<a class="btn btn-sm btn-primary" href="project.html?id=${encodeURIComponent(p.id)}">详情 ${icon("arrow")}</a>`,
-      p.demo ? `<a class="btn btn-sm btn-ghost" href="${esc(p.demo)}"${target(p.demo)}>${icon("play")} Demo</a>` : "",
-      p.download ? `<a class="btn btn-sm btn-ghost" href="${esc(p.download)}"${target(p.download)}>${icon("download")} 下载</a>` : ""
-    ].join("");
-    return `
-      <article class="card project-card" style="--i:${i}">
-        <a class="card-cover-link" href="project.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}">${cover(p)}</a>
-        <div class="card-body">
-          <div class="card-meta">
-            ${statusBadge(p.status)}
-            ${p.featured ? '<span class="badge s-featured">★ 推荐</span>' : ""}
-            ${p.version ? `<span class="muted mono">${esc(p.version)}</span>` : ""}
-          </div>
-          <h3 class="card-title"><a href="project.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
-          <p class="card-desc">${esc(p.summary)}</p>
-          <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        </div>
-        <div class="card-actions">${actions}</div>
-      </article>`;
-  }
-
-  function renderIndex() {
-    if (!$("#hero")) return;
-    document.title = `${P.name} · ${P.title || "Projects"}`;
-
-    // Hero
-    const demos = PROJECTS.filter((p) => p.demo);
-    const techSet = new Set(PROJECTS.flatMap((p) => p.tech || []));
-    const gh = (P.links || []).find((l) => l.icon === "github");
-    $("#hero").innerHTML = `
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="hero-id">
-            <div class="avatar-wrap"><img class="avatar" src="${esc(P.avatar)}" alt="${esc(P.name)}" width="72" height="72" /></div>
-            ${P.status ? `<span class="status-pill"><i class="pulse"></i>${esc(P.status)}</span>` : ""}
-          </div>
-          <p class="eyebrow">Hello, I'm</p>
-          <h1 class="hero-title"><span class="gradient-text">${esc(P.name)}</span></h1>
-          <p class="hero-role"><span class="role-prefix">&gt;</span> <span id="typed" class="typed"></span><span class="caret"></span></p>
-          <p class="hero-tagline">${esc(P.tagline)}</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#projects">浏览项目 ${icon("arrow")}</a>
-            ${gh ? `<a class="btn btn-ghost btn-lg" href="${esc(gh.url)}" target="_blank" rel="noopener">${icon("github")} ${esc(P.handle || "GitHub")}</a>` : ""}
-          </div>
-          <dl class="stats">
-            <div><dd data-count="${PROJECTS.length}">0</dd><dt>软件项目</dt></div>
-            <div><dd data-count="${demos.length}">0</dd><dt>在线 Demo</dt></div>
-            <div><dd data-count="${techSet.size}">0</dd><dt>技术栈</dt></div>
-          </dl>
-        </div>
-        ${(P.terminal || []).length ? `
-        <div class="terminal" aria-label="terminal">
-          <div class="term-bar"><i></i><i></i><i></i><span>${esc(P.handle || "me")}@earth: ~</span></div>
-          <div class="term-body">${renderTerminal(P.terminal)}</div>
-        </div>` : ""}
-      </div>
-      <a class="scroll-hint" href="#about" aria-label="向下滚动"><span></span></a>`;
-    typewriter($("#typed"), P.roles && P.roles.length ? P.roles : [P.title || ""]);
-    countUp();
-
-    // About
-    $("#about-content").innerHTML = `
-      <div class="about-text reveal">
-        ${(P.about || []).map((t) => `<p>${esc(t)}</p>`).join("")}
-        ${P.location ? `<p class="muted inline-icon">${icon("pin")} ${esc(P.location)}</p>` : ""}
-        <h3 class="sub-title">技能 & 工具</h3>
-        <div class="tags">${(P.skills || []).map((s) => `<span class="tag tag-lg">${esc(s)}</span>`).join("")}</div>
-      </div>
-      ${(P.meters || []).length ? `
-      <div class="about-side card reveal">
-        <h3>🤖 人类状态监测</h3>
-        ${P.meters.map((m, i) => `
-          <div class="meter" style="--i:${i}">
-            <div class="meter-head"><span>${esc(m.label)}</span><b class="mono">${Number(m.value) || 0}%</b></div>
-            <div class="meter-bar"><i style="--w:${Math.max(0, Math.min(100, Number(m.value) || 0))}%"></i></div>
-            ${m.note ? `<p class="meter-note">${esc(m.note)}</p>` : ""}
-          </div>`).join("")}
-      </div>` : ""}`;
-
-    // Projects with search & tag filter
-    const allTags = ["全部", ...new Set(PROJECTS.flatMap((p) => p.tags || []))];
-    const state = { tag: "全部", q: "" };
-    $("#project-tags").innerHTML = allTags
-      .map((t) => `<button class="chip${t === state.tag ? " active" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`)
-      .join("");
-
-    const grid = $("#project-grid");
-    const draw = () => {
-      const q = state.q.trim().toLowerCase();
-      const list = PROJECTS.filter((p) => {
-        const okTag = state.tag === "全部" || (p.tags || []).includes(state.tag);
-        const hay = [p.name, p.summary, ...(p.tags || []), ...(p.tech || [])].join(" ").toLowerCase();
-        return okTag && (!q || hay.includes(q));
-      });
-      grid.innerHTML = list.length
-        ? list.map(projectCard).join("")
-        : `<p class="empty">没有找到匹配的项目 🤔</p>`;
-    };
-    $("#project-tags").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip");
-      if (!b) return;
-      state.tag = b.dataset.tag;
-      document.querySelectorAll("#project-tags .chip").forEach((c) => c.classList.toggle("active", c === b));
-      draw();
-    });
-    $("#project-search").addEventListener("input", (e) => {
-      state.q = e.target.value;
-      draw();
-    });
-    draw();
-
-    // Demos
-    $("#demo-grid").innerHTML = demos.length
-      ? demos
-          .map(
-            (p, i) => `
-        <a class="card demo-card" href="${esc(p.demo)}"${target(p.demo)} style="--i:${i}">
-          ${cover(p, "cover-demo")}
-          <div class="demo-overlay"><span class="play-btn">${icon("play")}</span></div>
-          <div class="card-body">
-            <h3 class="card-title">${esc(p.name)}</h3>
-            <p class="card-desc">${esc(p.summary)}</p>
-            <span class="link-more">在线体验 ${icon("arrow")}</span>
-          </div>
-        </a>`
-          )
-          .join("")
-      : `<p class="empty">暂无在线 Demo</p>`;
-
-    // Contact
-    $("#contact-links").innerHTML = (P.links || [])
-      .map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}"${target(l.url)}>${icon(l.icon)} ${esc(l.label)}</a>`)
-      .join("") +
-      (P.discussions ? `<a class="btn btn-primary" href="${esc(P.discussions)}" target="_blank" rel="noopener">${icon("chat")} 讨论区</a>` : "");
-
-    mountGiscus($("#guestbook"), "guestbook");
-  }
-
-  /* ---------------- 项目详情页 ---------------- */
-  function renderProject() {
-    const root = $("#project");
-    if (!root) return;
-    const id = new URLSearchParams(location.search).get("id");
-    const p = PROJECTS.find((x) => x.id === id);
-
-    if (!p) {
-      document.title = `项目不存在 · ${P.name}`;
-      root.innerHTML = `
-        <div class="container narrow notfound">
-          <div class="big-emoji">🔍</div>
-          <h1>没有找到这个项目</h1>
-          <p class="muted">可能已被移除，或者链接有误。</p>
-          <a class="btn btn-primary" href="index.html#projects">${icon("back")} 返回项目列表</a>
-        </div>`;
-      return;
-    }
-
-    document.title = `${p.name} · ${P.name}`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", p.summary || "");
-
-    const actions = [
-      p.demo ? `<a class="btn btn-primary" href="${esc(p.demo)}"${target(p.demo)}>${icon("play")} 在线 Demo</a>` : "",
-      p.download ? `<a class="btn btn-primary" href="${esc(p.download)}"${target(p.download)}>${icon("download")} 下载</a>` : "",
-      p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("github")} 源码</a>` : "",
-      p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo.replace(/\/$/, ""))}/issues" target="_blank" rel="noopener">${icon("chat")} 反馈问题</a>` : ""
-    ].join("");
-
-    root.innerHTML = `
-      <div class="container narrow">
-        <a class="back-link" href="index.html#projects">${icon("back")} 所有项目</a>
-        <header class="project-header">
-          ${cover(p, "cover-lg")}
-          <div class="project-head-text">
-            <div class="card-meta">
-              ${statusBadge(p.status)}
-              ${p.version ? `<span class="badge s-version mono">${esc(p.version)}</span>` : ""}
-              ${p.updated ? `<span class="muted">更新于 ${esc(p.updated)}</span>` : ""}
-            </div>
-            <h1>${esc(p.name)}</h1>
-            <p class="lead">${esc(p.summary)}</p>
-            <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          </div>
-        </header>
-        <div class="project-actions">${actions}</div>
-
-        ${p.install ? `
-        <section class="block">
-          <h2>安装</h2>
-          <div class="codebox">
-            <code>${esc(p.install)}</code>
-            <button class="copy-btn" data-copy="${esc(p.install)}" title="复制">${icon("copy")}<span>复制</span></button>
-          </div>
-        </section>` : ""}
-
-        ${(p.description || []).length ? `
-        <section class="block">
-          <h2>介绍</h2>
-          ${p.description.map((t) => `<p>${esc(t)}</p>`).join("")}
-        </section>` : ""}
-
-        ${(p.features || []).length ? `
-        <section class="block">
-          <h2>功能特性</h2>
-          <ul class="feature-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-        </section>` : ""}
-
-        ${(p.tech || []).length ? `
-        <section class="block">
-          <h2>技术栈</h2>
-          <div class="tags">${p.tech.map((t) => `<span class="tag tag-lg">${esc(t)}</span>`).join("")}</div>
-        </section>` : ""}
-
-        ${p.demo ? `
-        <section class="block">
-          <div class="block-head">
-            <h2>Demo 预览</h2>
-            <a class="btn btn-sm btn-ghost" href="${esc(p.demo)}"${target(p.demo)}>${icon("external")} 全屏打开</a>
-          </div>
-          <div class="demo-frame"><iframe src="${esc(p.demo)}" title="${esc(p.name)} demo" loading="lazy"></iframe></div>
-        </section>` : ""}
-
-        ${(p.changelog || []).length ? `
-        <section class="block">
-          <h2>更新日志</h2>
-          <ol class="timeline">
-            ${p.changelog.map((c) => `
-              <li><div class="tl-head"><span class="mono">${esc(c.version)}</span><span class="muted">${esc(c.date)}</span></div><p>${esc(c.notes)}</p></li>`).join("")}
-          </ol>
-        </section>` : ""}
-
-        <section class="block">
-          <h2>交流讨论</h2>
-          <div id="comments" class="comments"></div>
-        </section>
-      </div>`;
-
-    root.addEventListener("click", async (e) => {
-      const b = e.target.closest(".copy-btn");
-      if (!b) return;
+    showTheme();
+    themeButton.onclick = () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
       try {
-        await navigator.clipboard.writeText(b.dataset.copy);
-        b.querySelector("span").textContent = "已复制";
-      } catch {
-        b.querySelector("span").textContent = "复制失败";
-      }
-      setTimeout(() => (b.querySelector("span").textContent = "复制"), 1500);
-    });
-
-    mountGiscus($("#comments"), `project:${p.id}`);
-  }
-
-  /* ---------------- 视觉效果 ---------------- */
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function renderTerminal(lines) {
-    const prompt = '<span class="t-prompt">➜</span> <span class="t-path">~</span> ';
-    const out = lines.map((raw, i) => {
-      let html;
-      if (raw.startsWith("$ ")) {
-        html = prompt + `<span class="t-cmd">${esc(raw.slice(2))}</span>`;
-      } else if (raw.trim().startsWith("#")) {
-        html = `<span class="t-comment">${esc(raw)}</span>`;
-      } else {
-        const hashAt = raw.indexOf("#");
-        const body = hashAt >= 0 ? raw.slice(0, hashAt) : raw;
-        const comment = hashAt >= 0 ? `<span class="t-comment">${esc(raw.slice(hashAt))}</span>` : "";
-        const m = body.match(/^([\w.-]+):(\s*)(.*)$/);
-        html = (m ? `<span class="t-key">${esc(m[1])}</span>:${m[2]}<span class="t-val">${esc(m[3])}</span>` : esc(body)) + comment;
-      }
-      return `<div class="t-line" style="--d:${i}">${html || "&nbsp;"}</div>`;
-    });
-    out.push(`<div class="t-line" style="--d:${lines.length}">${prompt}<span class="t-cursor"></span></div>`);
-    return out.join("");
-  }
-
-  function typewriter(el, words) {
-    if (!el || !words.length) return;
-    if (reduceMotion) { el.textContent = words[0]; return; }
-    let w = 0, i = 0, deleting = false;
-    (function tick() {
-      const word = words[w];
-      i += deleting ? -1 : 1;
-      el.textContent = word.slice(0, i);
-      let delay = deleting ? 45 : 110;
-      if (!deleting && i >= word.length) { delay = 1800; deleting = true; }
-      else if (deleting && i <= 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
-      setTimeout(tick, delay);
-    })();
-  }
-
-  function countUp() {
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const target = +el.dataset.count;
-      if (reduceMotion || !target) { el.textContent = target; return; }
-      const start = performance.now(), dur = 1200;
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }
-
-  function initReveal() {
-    const els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || reduceMotion) {
-      els.forEach((el) => el.classList.add("visible"));
-      return;
+        localStorage.setItem("theme", root.dataset.theme);
+      } catch {}
+      showTheme();
+    };
+    const menu = $("#menu-toggle");
+    function openMenu(open) {
+      $("#links").classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+      menu.innerHTML = icon(open ? "close" : "menu");
     }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+    menu.onclick = () => openMenu(menu.getAttribute("aria-expanded") !== "true");
+    document.addEventListener("click", (e) => {
+      if (!e.composedPath().includes(menu) && menu.getAttribute("aria-expanded") === "true") openMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        openMenu(false);
+        menu.focus();
+      }
+    });
+    $("#header").addEventListener("focusout", (e) => {
+      if (
+        e.relatedTarget &&
+        !$("#header").contains(e.relatedTarget) &&
+        menu.getAttribute("aria-expanded") === "true"
+      )
+        openMenu(false);
+    });
+    const anchors = $$("[data-section]");
+    let current;
+    function update() {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const visible = anchors.filter(
+        (a) =>
+          (home || a.dataset.section === "contact") &&
+          $("#" + a.dataset.section)?.getBoundingClientRect().top <= 120,
+      );
+      let active = visible.at(-1)?.dataset.section || (home ? "hero" : "projects");
+      if (atEnd) active = "contact";
+      if (active === current) return;
+      anchors.forEach((a) => {
+        if (a.dataset.section === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    els.forEach((el) => io.observe(el));
+      current = active;
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
-  function initSpotlight() {
-    document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest && e.target.closest(".card, .terminal");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }, { passive: true });
+  function support(app) {
+    const methods = { wechat: "微信", alipay: "支付宝" };
+    $("#contact").innerHTML = `<div class="support">
+      <img class="scene" fetchpriority="low" src="assets/img/rooftop.webp" width="2134" height="737" alt="">
+      <div class="wrap support-inner">
+        <h2 id="contact-title">交流与支持<span class="pixel">${pixel("heart")}</span></h2>
+        <p>如果这些工具帮你省下了时间，欢迎请我喝杯咖啡。</p>
+        <div class="actions">
+          ${Object.entries(methods)
+            .map(
+              ([id, label]) =>
+                `<button class="button pay-${id}" data-pay="${id}" aria-haspopup="dialog">${icon(id)}${label}打赏</button>`,
+            )
+            .join("")}
+        </div>
+        <a class="feedback" href="${issueUrl(app)}" ${external}>${icon("github")}${app ? "在 GitHub 反馈这个项目" : "有问题或建议？来 GitHub 交流"} ${icon("out")}</a>
+      </div>
+    </div>
+    <div class="bottom"><div class="wrap footer-line"><span>© ${new Date().getFullYear()} ${profile.name}</span><span>${profile.footerNote}</span><a href="#top">回到顶部 ${icon("up")}</a></div></div>`;
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "donate";
+    dialog.setAttribute("aria-labelledby", "thanks");
+    dialog.innerHTML = `<button class="icon-button dismiss" aria-label="关闭收款码" autofocus>${icon("close")}</button>
+      <h2 id="thanks">谢谢你请我喝咖啡</h2>
+      <div class="methods" role="group" aria-label="选择支付方式">
+        ${Object.entries(methods)
+          .map(
+            ([id, label]) =>
+              `<button data-method="${id}" aria-pressed="false">${icon(id)}${label}${id === "wechat" ? "支付" : ""}</button>`,
+          )
+          .join("")}
+      </div>
+      <div class="qr"><img alt="" id="code" decoding="sync"></div>
+      <p id="pay-hint" aria-live="polite"></p>
+      <div class="receipt-actions"><a class="text-link" id="original" ${external}>${icon("expand")}查看原图</a>
+      <a class="text-link" id="save-code">${icon("download")}保存收款码</a></div>`;
+    document.body.append(dialog);
+    const img = $("#code");
+    const switchTo = (id) => {
+      const label = methods[id];
+      const source = `assets/img/support/${id}.png`;
+      $$("[data-method]").forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.method === id)),
+      );
+      dialog.dataset.active = id;
+      img.style.visibility = "hidden";
+      img.onload = () => {
+        img.style.visibility = "visible";
+      };
+      img.onerror = () => {
+        $("#pay-hint").textContent = "图片加载失败，请重试或查看原图。";
+      };
+      img.alt = label + "收款码";
+      img.src = source;
+      const payee = id === "wechat" ? "simi" : "Simi";
+      $("#pay-hint").textContent = `打开${label}扫一扫，确认收款人为 ${payee}（*坤）`;
+      $("#original").href = source;
+      $("#save-code").href = source;
+      $("#save-code").download = `simi-ck-${id}.png`;
+    };
+    $$("[data-pay]").forEach(
+      (button) =>
+        (button.onclick = () => {
+          $("video")?.pause();
+          switchTo(button.dataset.pay);
+          dialog.showModal();
+        }),
+    );
+    $$("[data-method]").forEach(
+      (button) =>
+        (button.onclick = () => {
+          if (dialog.dataset.active !== button.dataset.method) switchTo(button.dataset.method);
+        }),
+    );
+    $(".dismiss", dialog).onclick = () => dialog.close();
+    dialog.addEventListener("click", (e) => {
+      const r = dialog.getBoundingClientRect();
+      if (
+        e.target === dialog &&
+        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      )
+        dialog.close();
+    });
   }
 
-  function initActiveNav() {
-    const links = [...document.querySelectorAll('#nav-links a[href^="#"]')];
-    if (!links.length || !("IntersectionObserver" in window)) return;
-    const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          links.forEach((a) => a.classList.remove("active"));
-          const a = map.get(e.target.id);
-          if (a) a.classList.add("active");
+  function about() {
+    $(".intro .glass").href = site.github;
+    $("#status").textContent = profile.status;
+    $("#tagline").textContent = profile.tagline;
+    $("#bio").innerHTML =
+      profile.about.map((p) => `<p>${p}</p>`).join("") +
+      `<div class="skills">${profile.skills.map((t) => `<span>${t}</span>`).join("")}</div>`;
+    $("#terminal").innerHTML =
+      `<div class="terminal-title"><div aria-hidden="true"><i></i><i></i><i></i></div>${profile.handle} ~ status</div>
+      <div class="term-body">
+        <div class="cmd">cat status.yaml</div>
+        ${profile.meters.map(([label, n, note]) => `<div class="meter" title="${note}"><span>${label}</span><span class="bar" style="--value:${n}%"></span><b>${n}%</b></div>`).join("")}
+        <div class="cmd">./save_the_world.sh --with-ai</div>
+        <div class="output"># 正在请 AI 帮忙阻止 AI…<span class="blink"></span></div>
+      </div>`;
+    const role = $("#role");
+    let i = 0;
+    const nextRole = () => {
+      if (
+        reduce.matches ||
+        document.hidden ||
+        !role.getBoundingClientRect().width ||
+        role.getBoundingClientRect().bottom < 0
+      )
+        return;
+      i = (i + 1) % profile.roles.length;
+      role.textContent = profile.roles[i];
+      role.animate?.(
+        [
+          { opacity: 0, transform: "translateY(3px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 270 },
+      );
+    };
+    setInterval(nextRole, 5500);
+  }
+
+  // 每页只创建一个播放器，点击封面、播放键或章节后才请求 MP4。
+  function player(container, list) {
+    container.innerHTML = `<div class="screen">
+        <video playsinline preload="none" width="1440" height="984" controls></video>
+        <button type="button" class="start-video">${icon("play")}</button>
+        <div class="media-error" hidden>视频未加载。<button type="button" class="text-link">重试</button><a class="text-link" download>下载演示视频</a></div>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true"><span></span><p></p></div>
+      <div class="playlist" role="group" aria-label="视频与章节">
+        ${list
+          .map(
+            (app, i) => `<div class="episode">
+          <button type="button" class="episode-title" data-index="${i}" aria-controls="chapters-${app.id}" aria-expanded="false">
+            ${appIcon(app)}<span><strong>${app.name}</strong><small>${app.demo.label}</small></span>
+            <time>${clock(Math.round(app.demo.duration))}</time>${icon("play")}
+          </button>
+          <div class="chapters" id="chapters-${app.id}" hidden>
+            ${app.demo.steps.map(([time, title]) => `<button class="chapter" data-time="${time}"><time>${clock(time)}</time>${title}</button>`).join("")}
+            <p>${app.demo.detail}</p>
+          </div>
+        </div>`,
+          )
+          .join("")}
+      </div>`;
+    const screen = $(".screen", container);
+    const video = $("video", screen);
+    const start = $(".start-video", screen);
+    const error = $(".media-error", screen);
+    const episodes = $$(".episode", container);
+    let current;
+    let chapters = [];
+    let highlighted = -1;
+    const captions = video.addTextTrack("captions", "中文操作说明", "zh-CN");
+    captions.mode = "hidden";
+    let file;
+    function highlight(t) {
+      const target = chapters.filter((b) => Number(b.dataset.time) <= t + 0.01).length - 1;
+      if (target === highlighted) return;
+      chapters[highlighted]?.removeAttribute("aria-current");
+      chapters[target]?.setAttribute("aria-current", "step");
+      highlighted = target;
+      if (target >= 0 && current) {
+        $(".caption span", container).textContent =
+          `${String(target + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
+        $(".caption p", container).textContent = current.demo.steps[target][2];
+      }
+    }
+    function select(app) {
+      if (current === app) return;
+      if (current) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      current = app;
+      chapters[highlighted]?.removeAttribute("aria-current");
+      highlighted = -1;
+      episodes.forEach((row, index) => {
+        const active = list[index] === app;
+        row.classList.toggle("selected", active);
+        $(".episode-title", row).setAttribute("aria-expanded", String(active));
+        $(".chapters", row).hidden = !active;
+        if (active) chapters = $$(".chapter", row);
+      });
+      file = `assets/demos/${app.id}.mp4`;
+      if (window.VTTCue) {
+        for (const cue of [...(captions.cues || [])]) captions.removeCue(cue);
+        app.demo.steps.forEach(([time, , description], index, steps) => {
+          const end = steps[index + 1]?.[0] ?? app.demo.duration;
+          captions.addCue(new VTTCue(time, end, description));
+        });
+      }
+      video.poster = `assets/demos/${app.id}.webp`;
+      video.setAttribute("aria-label", app.name + " · " + app.demo.label);
+      video.setAttribute("aria-describedby", "chapters-" + app.id);
+      start.setAttribute("aria-label", "播放 " + app.name + " 演示");
+      $("a", error).href = file;
+      video.controls = false;
+      error.hidden = true;
+      start.hidden = false;
+      highlight(0);
+    }
+    function play(time) {
+      if (!video.getAttribute("src")) video.src = file;
+      video.controls = true;
+      start.hidden = true;
+      error.hidden = true;
+      if (time != null) {
+        video.currentTime = time;
+        highlight(time);
+      }
+      video.play().catch((e) => {
+        if (e.name === "AbortError") return;
+        if (!video.error) {
+          start.hidden = false;
+          video.controls = false;
         }
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    }
+    const reveal = () =>
+      screen.scrollIntoView({
+        block: matchMedia("(max-width:850px)").matches ? "start" : "center",
+        behavior: reduce.matches ? "instant" : "smooth",
+      });
+    start.onclick = () => {
+      play();
+      video.focus({ preventScroll: true });
+    };
+    $("button", error).onclick = () => {
+      video.src = file;
+      play();
+    };
+    video.addEventListener("error", () => {
+      if (!video.getAttribute("src")) return;
+      video.controls = false;
+      start.hidden = true;
+      error.hidden = false;
+    });
+    video.addEventListener("timeupdate", () => highlight(video.currentTime));
+    video.addEventListener("ended", () => {
+      start.hidden = false;
+      video.controls = false;
+    });
+    video.addEventListener("play", () => {
+      start.hidden = true;
+      video.controls = true;
+    });
+    $$(".episode-title", container).forEach(
+      (button) =>
+        (button.onclick = () => {
+          const app = list[Number(button.dataset.index)];
+          if (current !== app) select(app);
+          play(0);
+          if (matchMedia("(max-width: 850px)").matches) reveal();
+        }),
+    );
+    $$(".chapter", container).forEach(
+      (button) =>
+        (button.onclick = () => {
+          play(Number(button.dataset.time));
+          if (screen.getBoundingClientRect().top < 0) reveal();
+        }),
+    );
+    select(list[0]);
+    return (app) => {
+      select(app);
+      play(0);
+      video.focus({ preventScroll: true });
+      reveal();
+    };
   }
 
-  /* ---------------- 启动 ---------------- */
-  document.addEventListener("DOMContentLoaded", () => {
-    initTheme();
-    initCommon();
-    renderIndex();
-    renderProject();
-    initReveal();
-    initSpotlight();
-    initActiveNav();
-  });
+  function projects(watch) {
+    const grid = $("#project-grid");
+    const filters = $("#filters");
+    const search = $("#project-search");
+    const all = "全部";
+    const labels = [all, ...new Set(software.map((app) => app.category))];
+    let category = all;
+    filters.innerHTML = labels
+      .map((x) => `<button type="button" aria-pressed="false">${x}</button>`)
+      .join("");
+    grid.innerHTML = software
+      .map(
+        (app) => `<article class="card">
+      <button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
+        <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
+        <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
+        <span class="hover-play">${icon("play")}</span>
+      </button>
+      <div class="card-body">
+        <div class="card-heading">
+          <h3><a href="${detailUrl(app)}">${app.name}</a></h3>
+          <span class="version">v${app.version}</span>
+        </div>
+        <p>${app.summary}</p>
+        <div class="card-bottom">
+          <button type="button" data-video="${app.id}" aria-label="观看演示 · ${app.name}">${icon("play")}观看演示</button>
+          <a href="${detailUrl(app)}" aria-label="${app.name} 详情与下载">详情与下载 ${icon("next")}</a>
+        </div>
+      </div>
+    </article>`,
+      )
+      .join("");
+    $$("[data-video]").forEach(
+      (b) => (b.onclick = () => watch(software.find((app) => app.id === b.dataset.video))),
+    );
+    const cards = $$(".card", grid);
+    const buttons = $$("button", filters);
+    function render() {
+      const query = search.value.trim().toLowerCase().split(/\s+/);
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(category === b.textContent)));
+      let count = 0;
+      software.forEach((app, i) => {
+        const text = [
+          app.name,
+          app.title,
+          app.version,
+          app.summary,
+          app.category,
+          ...app.tags,
+          "ubuntu macos linux",
+          ...app.files.map((f) => f[1]),
+        ]
+          .join(" ")
+          .toLowerCase();
+        const show = (category === all || app.category === category) && query.every((q) => text.includes(q));
+        cards[i].hidden = !show;
+        if (show) count++;
+      });
+      $("#empty").hidden = count > 0;
+      $("#count").textContent = `找到 ${count} 个软件项目`;
+    }
+    buttons.forEach(
+      (button) =>
+        (button.onclick = () => {
+          category = button.textContent;
+          render();
+        }),
+    );
+    search.addEventListener("input", render);
+    $("#clear").onclick = () => {
+      category = all;
+      search.value = "";
+      render();
+      search.focus();
+    };
+    render();
+  }
+
+  function packages(app) {
+    return app.files
+      .map(([filename, arch, bytes, hash, volumes]) => {
+        const mac = filename.endsWith(".dmg");
+        const os = mac ? "macOS" : "Ubuntu";
+        const size = bytes < 1e6 ? (bytes / 1024).toFixed(1) + " KiB" : (bytes / 1048576).toFixed(1) + " MiB";
+        const url = volumes ? installers.filesPage(app) + "#" + filename : installers.asset(app, filename);
+        const command = `sudo apt install ./${filename}`;
+        return `<article class="package">
+        <div class="package-top">
+          <div><h3>${os} <span>${arch}</span></h3><p class="filename">${filename}</p></div>
+          <a class="button primary package-download" href="${url}" aria-label="下载 ${size} · ${filename}">${icon("download")}下载 <span>${size}</span></a>
+        </div>
+        <div class="transfer" hidden>
+          <progress aria-label="下载进度" value="0"></progress>
+          <span class="transfer-status" role="status"></span>
+          <button type="button" class="text-link">取消下载</button>
+          <a class="text-link" hidden>再次保存</a>
+        </div>
+        <p class="requirement">${mac ? "macOS " + app.mac + "。打开 DMG，将应用拖入“应用程序”。应用使用本地签名，未经 Apple 公证。" : "Ubuntu " + app.ubuntu + "。下载后在安装包所在目录执行以下命令。"}</p>
+        ${mac ? "" : `<div class="command"><code>${command}</code><button class="icon-button" data-copy="${command}" aria-label="复制 Ubuntu 安装命令" title="复制命令">${icon("copy")}</button></div>`}
+        <details class="hash">
+          <summary>查看 SHA-256 校验值</summary>
+          <div class="command"><code>${hash}</code><button class="icon-button" data-copy="${hash}" aria-label="复制校验值">${icon("copy")}</button></div>
+        </details>
+      </article>`;
+      })
+      .join("");
+  }
+
+  function detail(app) {
+    if (!app) {
+      document.title = "项目未找到 · Kun Chen";
+      $("#project").innerHTML =
+        `<div class="missing"><h1>这个项目已下架或链接有误</h1><a class="button primary" href="./#projects">浏览最新软件 ${icon("next")}</a></div>`;
+      return;
+    }
+    document.title = app.name + " · " + app.title + " | Kun Chen";
+    $('meta[name="description"]').content = app.summary;
+    $("#project").innerHTML = `<a href="./#projects" class="return">${icon("back")}全部软件项目</a>
+      <div class="detail-head">
+        ${appIcon(app)}<div><h1>${app.name}<span class="version">v${app.version}</span></h1><p>${app.title}</p></div>
+        <a class="button primary" href="#download">${icon("download")}下载安装包</a>
+      </div>
+      <p class="detail-desc">${app.description}</p>
+      <section id="demos" aria-label="${app.name} 使用演示"><div class="theater"></div></section>
+      <section class="section features" aria-labelledby="features-title"><h2 id="features-title" class="sr">软件功能</h2>
+        ${app.features.map(([title, copy], i) => `<div><span class="index">0${i + 1}</span><h3>${title}</h3><p>${copy}</p></div>`).join("")}
+      </section>
+      <section class="section ruled" id="download" aria-labelledby="download-title">
+        <div class="section-top">
+          <h2 id="download-title"><span class="pixel">${pixel("box")}</span>下载与安装</h2>
+          <a class="text-link" href="${installers.filesPage(app)}" ${external}>GitHub 文件目录 ${icon("out")}</a>
+        </div>
+        <p class="notice">${app.note}</p>
+        ${app.id === "r1" ? `<a class="sample text-link" href="assets/demos/R1-Demo.mcap" download>${icon("download")}下载实录中的模拟 MCAP（288 KiB）</a>` : ""}
+        <div class="packages">${packages(app)}</div>
+        <p class="muted after-download">Ubuntu 可运行 <code>dpkg --print-architecture</code> 查看架构。安装完成后，从应用菜单或终端运行 <code>${app.command}</code>。</p>
+      </section>
+      <nav class="others" aria-label="其他软件">${software
+        .filter((x) => x !== app)
+        .map((x) => `<a href="${detailUrl(x)}">${appIcon(x)}${x.name} ${icon("next")}</a>`)
+        .join("")}</nav>`;
+    player($(".theater"), [app]);
+    $$(".package").forEach((el, i) => installers.bind(el, app, app.files[i]));
+    $$("[data-copy]").forEach(
+      (button) =>
+        (button.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            message("已复制到剪贴板");
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(button.previousElementSibling);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            message("已选中文本，可以手动复制");
+          }
+        }),
+    );
+  }
+
+  const app = home ? null : software.find((x) => x.id === new URLSearchParams(location.search).get("id"));
+  support(app);
+
+  $$("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+  $$("[data-pixel]").forEach((el) => (el.innerHTML = pixel(el.dataset.pixel)));
+  if (home) {
+    about();
+    projects(player($("#demo-grid"), software));
+  } else detail(app);
+  navigation();
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+  }
 })();

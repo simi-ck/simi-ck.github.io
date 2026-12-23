@@ -1,81 +1,41 @@
-# 个人项目主页（GitHub Pages）
+# Kun Chen 的机器人工作台
 
-纯静态网站（HTML + CSS + JS），无需构建，直接部署到 GitHub Pages。
+[个人主页](https://simi-ck.github.io/) · [使用演示](https://simi-ck.github.io/#demos) · [交流与支持](https://simi-ck.github.io/#contact) · [反馈问题](https://github.com/simi-ck/simi-ck.github.io/issues)
 
-## 功能
+这是一个静态 GitHub Pages 站点。首页和项目详情页共用软件资料、操作实录、安装包校验信息和打赏入口。
 
-- **个人介绍**：头像、简介、技能、社交链接
-- **软件项目**：卡片展示，支持搜索、按标签筛选，推荐项目置顶
-- **项目详情页**：介绍、功能特性、技术栈、安装命令（一键复制）、下载 / 源码 / 反馈按钮、更新日志
-- **在线 Demo**：`demos/` 目录下的网页 demo，首页集中展示，详情页内嵌预览
-- **交流讨论**：基于 [Giscus](https://giscus.app)（GitHub Discussions）的留言板和每个项目的独立评论区
-- 深色 / 浅色主题自动切换，适配手机
+| 软件 | 这段实录演示了什么 | 安装包 |
+| --- | --- | --- |
+| [Fairino Upgrader 1.5.0](https://simi-ck.github.io/project.html?id=fairino) | 用示例配置检查版本、选择机械臂、离线预览计划，未连接控制器 | Ubuntu amd64 和 arm64 通用、Apple 芯片 Mac |
+| [译读 Folio 1.3.3](https://simi-ck.github.io/project.html?id=folio) | 用本机 Qwen4 翻译示例论文第一页，核对译文并保存高亮笔记 | Ubuntu amd64、Apple 芯片 Mac |
+| [R1 DataViewer Studio 1.7.0](https://simi-ck.github.io/project.html?id=r1) | 回放三维姿态，定位第 241 帧的异常，修改后再次检查 | Ubuntu amd64 和 arm64 分包、Apple 芯片 Mac |
 
-## 目录结构
-
-```
-GithubPage/
-├── index.html            # 首页：介绍 / 项目 / Demo / 交流
-├── project.html          # 项目详情页（project.html?id=项目id）
-├── 404.html
-├── .nojekyll             # 让 GitHub Pages 跳过 Jekyll 处理
-├── assets/
-│   ├── css/style.css
-│   ├── js/data.js        # ★ 网站内容配置（个人信息、项目列表、评论区）
-│   ├── js/main.js        # 页面渲染逻辑
-│   └── img/              # 头像、favicon
-└── demos/                # 在线 demo，每个 demo 一个文件夹
-    ├── pomodoro/
-    └── particles/
-```
+[下载 R1 模拟录制](assets/demos/R1-Demo.mcap) 可跟着视频操作。数据为 30 Hz 的 ROS 2 JointState，共 481 帧，含一个特意设置的跳变点，仅供离线回放。
 
 ## 本地预览
 
+在项目根目录运行以下命令，然后访问 [本地首页](http://127.0.0.1:8537/)。
+
 ```bash
-cd /home/ck/Code/GithubPage
-python3 -m http.server 8000
-# 浏览器打开 http://localhost:8000
+python3 -m http.server 8537 --bind 127.0.0.1
 ```
 
-> 也可以直接双击 `index.html` 打开，但 404 页面需要通过服务器访问才能正常显示样式。
+正式站点使用 HTTPS。安装包校验使用浏览器的 Web Crypto API。本地测试请优先使用 127.0.0.1 或 localhost。要测试视频任意拖动，请使用支持字节范围请求的静态服务器或线上页面。
 
-## 修改内容
+## 更新内容
 
-日常维护基本只需改 **`assets/js/data.js`**：
+- `assets/js/data.js` 维护个人资料、项目、支持平台、视频时长、章节和安装包。章节包含起始秒数、标题和操作说明。
+- `assets/demos/` 保存真实软件的静音 MP4、WebP 预览图及模拟录制。视频使用 H.264、yuv420p 和 faststart，访客点击播放后才加载视频。
+- `assets/img/projects/` 保存三张插画封面与安装包自带图标。[插画记录](docs/artwork.md) 包含五张插画的路径与提示词。
+- `assets/img/support/` 保存站长提供的两张原图。页面用 CSS 限定二维码显示区域。更换照片后，需要检查预览、原图和保存按钮是否指向同一张码。
+- `assets/css/style.css` 管理主题和响应式布局。`assets/js/main.js` 管理导航、搜索、实录、项目详情和打赏弹窗。
 
-1. 修改 `profile` 里的名字、简介、邮箱、GitHub 链接等。
-2. 替换头像：把图片放到 `assets/img/`，修改 `profile.avatar`。
-3. 新增项目：在 `projects` 数组里添加一项（字段说明见文件内注释）。
-4. 新增 demo：在 `demos/` 下新建文件夹放 `index.html`，然后把项目的 `demo` 字段设为 `"demos/文件夹名/"`。
+## 安装包管理
 
-软件包的安装文件建议放在各项目仓库的 **GitHub Releases** 中，把 `download` 设为
-`https://github.com/用户名/仓库名/releases/latest`。
+[downloads 分支](https://github.com/simi-ck/simi-ck.github.io/tree/downloads) 单独存放安装文件和每个版本的 SHA256SUMS。主页分支仅存放展示所需资源。下载地址固定到已验证的安装包提交。
 
-## 部署到 GitHub Pages
+更新安装包时，先将新版本目录和校验值提交到 `downloads`，再将 `assets/js/downloads.js` 里的 `revision` 指向包含全部展示版本的提交。更新 `data.js` 中的版本号、原文件名、架构、字节数和 SHA-256。Folio 分卷的最后一个字段记录每卷的字节上限。
 
-1. 在 GitHub 新建仓库，仓库名必须是 **`你的用户名.github.io`**（公开仓库）。
-2. 推送代码：
+访客点击下载后，浏览器依次读取对应文件，自动合并分卷，核对文件大小与 SHA-256 后保存。网络异常或校验失败时会停止保存。也可从 [Folio 文件目录](https://github.com/simi-ck/simi-ck.github.io/tree/downloads/folio-v1.3.3) 查看手动合并和校验方法。
 
-   ```bash
-   cd /home/ck/Code/GithubPage
-   git init
-   git add .
-   git commit -m "init site"
-   git branch -M main
-   git remote add origin git@github.com:你的用户名/你的用户名.github.io.git
-   git push -u origin main
-   ```
-
-3. 仓库 **Settings → Pages** → Source 选择 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`。
-4. 等待 1～2 分钟，访问 `https://你的用户名.github.io`。
-
-## 启用评论区（Giscus）
-
-1. 仓库 **Settings → General → Features** 中勾选 **Discussions**。
-2. 安装 [Giscus App](https://github.com/apps/giscus) 并授权给该仓库。
-3. 打开 <https://giscus.app/zh-CN>，填入仓库名，分类建议选 `Announcements`（只有你能新建话题，访客只能回复，避免垃圾帖）。
-4. 从页面底部生成的代码中复制 `data-repo-id` 和 `data-category-id`，填到 `data.js` 的 `giscus` 配置里，并设置 `enabled: true`。
-
-首页留言板对应话题 `guestbook`，每个项目对应话题 `project:项目id`，首次有人评论时会自动创建。
-# simi-ck.github.io
-# simi-ck.github.io
+发布前检查首页与详情页的深浅色、窄屏布局、视频播放与跳转，使用原始 SHA256SUMS 核对下载结果。

@@ -1,185 +1,207 @@
-/**
- * ============================================================
- *  网站内容配置 —— 日常维护基本只需要改这个文件
- * ============================================================
- *  - profile：个人信息
- *  - giscus ：评论区配置（基于 GitHub Discussions，见 README）
- *  - projects：软件项目列表，新增项目就往数组里加一项
- */
+// 软件版本、实录章节和公开发行文件在这里维护。时间单位为秒，文件大小为字节。
 window.SITE = {
+  repo: "https://github.com/simi-ck/simi-ck.github.io",
+  github: "https://github.com/simi-ck",
   profile: {
     name: "Kun Chen",
     handle: "simi-ck",
-    title: "机器人算法工程师 · Vibe Coder",
-    avatar: "assets/img/avatar.svg",
-    // 头像旁边的小状态
-    status: "正在和 AI 结对编程中",
-    // 首页打字机轮播的头衔
-    roles: ["机器人算法工程师", "AI 重度依赖者", "AI 末日担忧者", "Vibe Coder"],
-    tagline: "一个担忧 AI 毁灭世界、但又每天离不开 AI 的机器人算法工程师。",
-    location: "China",
-    // 交流区入口（GitHub Discussions 地址）
-    discussions: "https://github.com/simi-ck/simi-ck.github.io/discussions",
-    // 需要的话可以添加：{ label: "Email", url: "mailto:xxx@xx.com", icon: "mail" }、{ label: "Blog", url: "...", icon: "link" }
-    links: [
-      { label: "GitHub", url: "https://github.com/simi-ck", icon: "github" }
-    ],
+    status: "正在和 AI 结对编程",
+    tagline: "一边担心 AI 会毁灭世界，一边每天都离不开它。",
+    roles: ["Vibe Coder", "AI 重度依赖者", "AI 末日担忧者"],
     about: [
-      "你好，我是 Kun Chen，一名机器人算法工程师。白天教机器人感知世界、规划路径、稳稳地把东西抓起来；晚上和 AI 一起 vibe coding，把脑子里奇奇怪怪的点子变成能用的小工具。",
-      "我一边认真地担心 AI 哪天会毁灭世界，一边每天都离不开它：写代码、读论文、debug，都要先问问它。",
-      "这里收集了我（和 AI 一起）做的软件包和在线 Demo，全部开源。欢迎下载试用、提 Issue，或者在每个项目下面留言交流。"
+      "你好，我是 Kun Chen。白天教机器人感知环境、规划路径，把东西稳稳抓起来。晚上和 AI 结对编程，把工作里反复碰到的小麻烦写成工具。",
+      "想读懂一篇英文论文时，我用 Folio 对照原文。机械臂动作不对劲时，我用 R1 回看关节曲线。把这些工具放在这里，希望也能帮到你。",
     ],
-    skills: ["Python", "C++", "ROS 2", "PyTorch", "Motion Planning", "SLAM", "Reinforcement Learning", "MuJoCo / Isaac Sim", "Docker", "Linux", "LLM / Agents"],
-    // 关于我 —— 趣味指数（0~100）
+    skills: [
+      "Python",
+      "C++",
+      "ROS 2",
+      "PyTorch",
+      "运动规划",
+      "SLAM",
+      "强化学习",
+      "MuJoCo",
+      "Isaac Sim",
+      "LLM / Agents",
+      "Docker",
+      "Linux",
+    ],
     meters: [
-      { label: "对 AI 的依赖程度", value: 98, note: "写代码、读论文、debug 全靠它" },
-      { label: "对 AI 毁灭世界的担忧", value: 87, note: "每次它答得太好，这个数字就涨一点" },
-      { label: "机器人的听话程度", value: 62, note: "还在努力调参中……" }
+      ["对 AI 的依赖程度", 98, "写代码、读论文、排查问题"],
+      ["对 AI 毁灭世界的担忧", 87, "每次它答得太好，这个数字就涨一点"],
+      ["机器人的听话程度", 62, "还在调参中"],
     ],
-    // 首页终端卡片内容：以 "$ " 开头的是命令，# 后面是注释，key: value 会高亮
-    terminal: [
-      "$ whoami",
-      "kun-chen  # robotics algorithm engineer",
-      "$ cat status.yaml",
-      "ai_usage_today: 100%",
-      "fear_of_agi: 87%  # 稳定上升中",
-      "robots_tamed: 3 / 5",
-      "coffee: ☕☕☕",
-      "$ ./save_the_world.sh --with-ai",
-      "# 正在请 AI 帮忙阻止 AI……"
-    ],
-    footerNote: "本站由人类与 AI 共同打造（暂时还是人类说了算）"
+    footerNote: "本站由人类与 AI 共同打造，暂时还是人类说了算。",
   },
-
-  /**
-   * Giscus 评论区：到 https://giscus.app 填写仓库后，
-   * 把生成的 repoId / categoryId 填到这里，并把 enabled 改为 true。
-   */
-  giscus: {
-    enabled: false,
-    repo: "simi-ck/simi-ck.github.io",
-    repoId: "",
-    category: "Announcements",
-    categoryId: "",
-    lang: "zh-CN"
-  },
-
-  /**
-   * 项目字段说明：
-   *  id        唯一标识（英文、无空格），详情页地址为 project.html?id=xxx
-   *  emoji     封面图标；color 为封面渐变的两种颜色
-   *  status    active | beta | stable | archived
-   *  repo      源码仓库地址
-   *  download  下载地址（推荐用 GitHub Releases：.../releases/latest）
-   *  demo      在线演示地址（可以是本站 demos/ 下的相对路径）
-   *  install   安装命令（可选，详情页会显示一键复制）
-   *  featured  是否置顶
-   */
-  projects: [
+  software: [
     {
-      id: "pomodoro",
-      name: "Focus Pomodoro",
-      emoji: "🍅",
-      color: ["#f97316", "#ef4444"],
-      summary: "极简番茄钟，纯前端实现，支持自定义时长与提示音。",
-      description: [
-        "一个在浏览器里就能用的番茄工作法计时器。专注 25 分钟，休息 5 分钟，循环往复。",
-        "完全离线运行，不收集任何数据，适合放在副屏上一直开着。"
+      id: "fairino",
+      name: "Fairino Upgrader",
+      title: "法奥机械臂升级助手",
+      version: "1.5.0",
+      category: "机器人",
+      tags: ["Fairino", "法奥", "控制器", "SSH", "ROS 2", "Python", "固件", "YAML"],
+      summary: "一键升级法奥控制器。先核对插件和配置版本，再按步骤更新固件与 Lua 协议。",
+      description:
+        "把法奥机械臂控制器的升级流程放在同一个工作台。选好升级文件与目标机械臂，先在本地检查执行计划，再根据现场条件分阶段操作。",
+      features: [
+        ["版本核对", "对照 ART 插件和 YAML 配置的文件名，发现版本不匹配时给出提示。"],
+        ["分段执行", "可以指定左臂或右臂，按需选择 SDK 服务端。各阶段列出对应的重启提示。"],
+        ["日志与续跑", "保留阶段进度与运行日志，便于复核中断位置和逐项验收。"],
       ],
-      features: ["专注 / 短休息 / 长休息 三种模式", "自定义每种模式的时长", "结束时播放提示音", "自动统计今日完成的番茄数"],
-      tags: ["效率工具", "Web"],
-      tech: ["HTML", "CSS", "JavaScript"],
-      status: "stable",
-      version: "v1.2.0",
-      updated: "2026-12-10",
-      repo: "https://github.com/simi-ck/focus-pomodoro",
-      download: "https://github.com/simi-ck/focus-pomodoro/releases/latest",
-      demo: "demos/pomodoro/",
-      featured: true,
-      changelog: [
-        { version: "v1.2.0", date: "2026-12-10", notes: "新增长休息模式和今日统计" },
-        { version: "v1.0.0", date: "2026-11-02", notes: "首个版本发布" }
-      ]
+      note: "本次仅验证了界面和模拟流程，未连接控制器或进行实机升级。安装包不含固件、SDK 升级文件或机器人备份。",
+      demo: {
+        duration: 18.64,
+        label: "离线预览升级计划",
+        detail: "使用示例文件名，未连接控制器，也没有执行升级。",
+        steps: [
+          [0, "发现版本冲突", "核对插件与 YAML 文件名，发现版本不匹配"],
+          [3.1, "匹配配置", "切换到配套示例，确认版本提示变绿"],
+          [6.76, "选择机械臂与 SDK", "指定升级的机械臂，按需包含 SDK"],
+          [10.88, "预览执行计划", "离线预览执行计划，逐项查看重启提示"],
+        ],
+      },
+      ubuntu: "22.04 / 24.04",
+      mac: "建议 26 或更新版本",
+      command: "fairino-upgrader",
+      files: [
+        [
+          "fairino-upgrader_1.5.0_all.deb",
+          "amd64 / arm64",
+          33682,
+          "58cccceee7197356ea06cd84b721164abdb28e7bc92c268812cd6c6484553f9e",
+        ],
+        [
+          "Fairino-Upgrader-1.5.0-macOS-arm64.dmg",
+          "Apple 芯片",
+          19776346,
+          "3ade8d014183758806b9f5d0a8bae0f5059b936ca8934aa5d337c34d06cee1c0",
+        ],
+      ],
     },
     {
-      id: "particles",
-      name: "Particle Playground",
-      emoji: "✨",
-      color: ["#6366f1", "#06b6d4"],
-      summary: "交互式粒子动画，鼠标靠近粒子会被吸引并连成线。",
-      description: [
-        "用 Canvas 2D 写的粒子系统小实验，可以当作网页背景，也可以拿来学习动画循环和简单的物理模拟。",
-        "参数可以实时调整，调到满意后可一键复制配置。"
+      id: "folio",
+      name: "Folio",
+      title: "译读 · 双语文献阅读器",
+      version: "1.3.3",
+      category: "AI 工具",
+      tags: [
+        "AI",
+        "译读",
+        "论文",
+        "文献",
+        "PDF",
+        "双语",
+        "翻译",
+        "OCR",
+        "Qwen4",
+        "Ollama",
+        "Python",
+        "效率工具",
       ],
-      features: ["鼠标交互：吸引 / 排斥", "实时调整粒子数量、速度和连线距离", "自适应高分屏 (DPR)", "零依赖，单文件"],
-      tags: ["创意编程", "Web"],
-      tech: ["Canvas", "JavaScript"],
-      status: "beta",
-      version: "v0.3.0",
-      updated: "2026-12-18",
-      repo: "https://github.com/simi-ck/particle-playground",
-      download: "",
-      demo: "demos/particles/",
-      featured: true
+      summary: "用本地部署的 Qwen4 量化模型翻译英文论文。左右对照阅读，保留原文图表和公式。",
+      description:
+        "在左侧读英文 PDF，在右侧逐段核对中文译文。对照论文里的图表和公式时，可以同步滚动两边的页面，再把想法写在对应的段落旁。",
+      features: [
+        ["本机翻译", "支持本机 Qwen4、Ollama 和 OpenAI 兼容接口，也可以使用随包提供的离线英译中模型。"],
+        ["双语对照", "同步缩放和滚动原文与译页，点击段落查看双语文本。有扫描件时可另装 Tesseract 使用 OCR。"],
+        ["批注与导出", "选择高亮颜色，给段落或页面添加笔记，可将笔记导出为 Markdown。"],
+      ],
+      note: "演示使用随软件附带的示例 PDF 第一页，以及本机的 qwen4-35b-a3b 服务。Qwen4 权重需要另行部署。当前公开的 Ubuntu 包仅适用于 amd64。",
+      demo: {
+        duration: 17.68,
+        label: "用本机 Qwen4 读论文",
+        detail: "示例论文 Reading the Gait Cycle，演示第一页的翻译与批注。",
+        steps: [
+          [0, "启动翻译", "打开示例论文，启动本机 Qwen4 翻译"],
+          [4.14, "中英对照", "左右对照原文与译文，图表和公式保留在原位"],
+          [7.46, "选择高亮", "点开摘要，核对段落翻译并选择高亮颜色"],
+          [11.25, "保存笔记", "添加阅读笔记，保存到这篇论文"],
+        ],
+      },
+      ubuntu: "22.04 或更新版本",
+      mac: "14 或更新版本",
+      command: "folio-zh",
+      files: [
+        [
+          "folio-zh_1.3.3_amd64.deb",
+          "amd64",
+          125788970,
+          "c3bdd11be4821c58400dae8c7398c6d5388534f0cc1c77b746adeb5602d5ca18",
+          { size: 41943040 },
+        ],
+        [
+          "Folio-1.3.3-macOS-arm64.dmg",
+          "Apple 芯片",
+          118054209,
+          "42c1bd6eb1b474ec865f0ade9439cfdad4c2cd7545940c602a9bf6b61814c98c",
+          { size: 41943040 },
+        ],
+      ],
     },
     {
-      id: "clip-sync",
-      name: "ClipSync CLI",
-      emoji: "📋",
-      color: ["#10b981", "#14b8a6"],
-      summary: "跨设备同步剪贴板的命令行工具，局域网内点对点传输。",
-      description: [
-        "在多台电脑之间同步剪贴板内容，不经过任何云服务器。",
-        "基于 mDNS 自动发现局域网内的设备，内容端到端加密。"
+      id: "r1",
+      name: "R1 DataViewer Studio",
+      title: "机器人运动数据工作台",
+      version: "1.7.0",
+      category: "机器人",
+      tags: [
+        "机器人",
+        "ROS 2",
+        "MCAP",
+        "mocap",
+        "动作捕捉",
+        "可视化",
+        "关节",
+        "URDF",
+        "Python",
+        "轨迹",
+        "3D",
       ],
-      features: ["局域网自动发现设备", "端到端加密", "支持文本与图片", "Linux / macOS / Windows"],
-      tags: ["命令行", "效率工具"],
-      tech: ["Rust", "mDNS"],
-      status: "active",
-      version: "v0.5.1",
-      updated: "2026-12-05",
-      repo: "https://github.com/simi-ck/clip-sync",
-      download: "https://github.com/simi-ck/clip-sync/releases/latest",
-      install: "cargo install clip-sync",
-      demo: ""
-    },
-    {
-      id: "md-notes",
-      name: "AI Markdown Notes",
-      emoji: "📝",
-      color: ["#8b5cf6", "#ec4899"],
-      summary: "本地优先的 Markdown 笔记应用，内置 AI 摘要和标签建议。",
-      description: [
-        "笔记全部以 Markdown 文件保存在本地文件夹中，可以随时迁移。",
-        "可选接入本地或云端大模型，自动生成摘要、推荐标签。"
+      summary: "回放 ROS 2 的 MCAP 运动数据。联动查看三维姿态与关节曲线，定位并修正异常帧。",
+      description:
+        "把录制中的相机画面、关节反馈和三维姿态放在同一条时间轴上。看到曲线突变时，可以直接跳到对应帧，比较修改前后的轨迹。",
+      features: [
+        ["同步回放", "联动查看关节反馈、机器人三维姿态和录制中的相机画面。支持内置 R1 模型与自定义 URDF。"],
+        ["逐帧排查", "扫描关节位置、速度和疑似几何干涉，从检查结果定位到曲线中的异常点。"],
+        ["修改与导出", "调整指定帧的字段，撤销或重做修改，复查原始曲线并另存为 MCAP 文件。"],
       ],
-      features: ["本地文件存储，无锁定", "AI 摘要与标签推荐", "全文搜索", "深色模式"],
-      tags: ["AI", "桌面应用"],
-      tech: ["Electron", "React", "TypeScript"],
-      status: "active",
-      version: "v0.9.0",
-      updated: "2026-11-20",
-      repo: "https://github.com/simi-ck/md-notes",
-      download: "https://github.com/simi-ck/md-notes/releases/latest",
-      demo: ""
+      note: "实录使用 16 个关节、30 Hz 的模拟数据，故意设置了一个异常点。演示仅处理录制文件，不控制真实机器人。",
+      demo: {
+        duration: 25.72,
+        label: "找到并修正轨迹突变",
+        detail: "模拟 MCAP 数据，共 481 帧。修正第 241 帧后重新检查并回放。",
+        steps: [
+          [0, "三维回放", "回放模拟 MCAP，观察关节数据和三维姿态"],
+          [7.16, "定位超速帧", "点击轨迹超速提示，定位第 241 帧"],
+          [10.65, "修改关节值", "把异常点改回模拟轨迹的原值 −0.5"],
+          [14.91, "对比曲线", "对照原始曲线，查看重新检查的结果"],
+          [18.5, "复看动作", "回到时间轴，复看修正后的动作"],
+        ],
+      },
+      ubuntu: "24.04",
+      mac: "建议 26 或更新版本",
+      command: "r1-dataviewer",
+      files: [
+        [
+          "r1-dataviewer_1.7.0_amd64.deb",
+          "amd64",
+          8735620,
+          "c397bd647d8d707ef2e055f9b730918a8bad27212c489353b2820921c0cfae04",
+        ],
+        [
+          "r1-dataviewer_1.7.0_arm64.deb",
+          "arm64",
+          8732412,
+          "58c9c35218ae01d49460c1dd01edab3e45e5104d2823782e1fdf39ce8a776fcb",
+        ],
+        [
+          "R1-DataViewer-Studio-1.7.0-macOS-arm64.dmg",
+          "Apple 芯片",
+          42629263,
+          "4b6eef59cc200c895971e00ccb723d425ac0ebf7ff9be4ec67ab2e5cc027a2c7",
+        ],
+      ],
     },
-    {
-      id: "pyinfo",
-      name: "pysysinfo",
-      emoji: "🐍",
-      color: ["#3b82f6", "#eab308"],
-      summary: "一行命令打印漂亮的系统信息面板的 Python 包。",
-      description: ["类似 neofetch 的 Python 实现，可以作为库在自己的脚本里调用。"],
-      features: ["CPU / 内存 / 磁盘 / GPU 信息", "彩色终端输出", "JSON 输出模式"],
-      tags: ["命令行", "Python 包"],
-      tech: ["Python", "Rich"],
-      status: "archived",
-      version: "v1.0.3",
-      updated: "2026-06-01",
-      repo: "https://github.com/simi-ck/pysysinfo",
-      download: "https://pypi.org/project/pysysinfo/",
-      install: "pip install pysysinfo",
-      demo: ""
-    }
-  ]
+  ],
 };
