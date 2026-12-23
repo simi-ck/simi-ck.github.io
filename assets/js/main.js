@@ -32,6 +32,7 @@
       ["hero", "首页"],
       ["projects", "软件项目"],
       ["demos", "使用演示"],
+      ["downloads", "下载统计"],
       ["about", "关于我"],
     ];
     $("#header").innerHTML = `<nav class="wrap nav" aria-label="主导航">
@@ -87,11 +88,13 @@
     let current;
     function update() {
       const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-      const visible = anchors.filter(
-        (a) =>
+      const visible = anchors.filter((a) => {
+        const target = document.getElementById(a.dataset.section);
+        return (
           (home || a.dataset.section === "contact") &&
-          $("#" + a.dataset.section)?.getBoundingClientRect().top <= 120,
-      );
+          target && !target.hidden && target.getBoundingClientRect().top <= 120
+        );
+      });
       let active = visible.at(-1)?.dataset.section || (home ? "hero" : "projects");
       if (atEnd) active = "contact";
       if (active === current) return;
@@ -394,12 +397,14 @@
       .join("");
     grid.innerHTML = software
       .map(
-        (app) => `<article class="card">
-      <button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
-        <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
-        <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
-        <span class="hover-play">${icon("play")}</span>
-      </button>
+        (app) => `<article class="card" data-app="${app.id}">
+      <div class="cover-wrap">
+        <button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
+          <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
+          <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
+          <span class="hover-play">${icon("play")}</span>
+        </button>
+      </div>
       <div class="card-body">
         <div class="card-heading">
           <h3><a href="${detailUrl(app)}">${app.name}</a></h3>
@@ -468,7 +473,7 @@
         const size = bytes < 1e6 ? (bytes / 1024).toFixed(1) + " KiB" : (bytes / 1048576).toFixed(1) + " MiB";
         const url = volumes ? installers.filesPage(app) + "#" + filename : installers.asset(app, filename);
         const command = `sudo apt install ./${filename}`;
-        return `<article class="package">
+        return `<article class="package" id="pkg-${hash.slice(0, 12)}" data-file="${hash}">
         <div class="package-top">
           <div><h3>${os} <span>${arch}</span></h3><p class="filename">${filename}</p></div>
           <a class="button primary package-download" href="${url}" aria-label="下载 ${size} · ${filename}">${icon("download")}下载 <span>${size}</span></a>
@@ -516,6 +521,7 @@
         </div>
         <p class="notice">${app.note}</p>
         ${app.id === "r1" ? `<a class="sample text-link" href="assets/demos/R1-Demo.mcap" download>${icon("download")}下载实录中的模拟 MCAP（288 KiB）</a>` : ""}
+        <div class="stats-foot" hidden></div>
         <div class="packages">${packages(app)}</div>
         <p class="muted after-download">Ubuntu 可运行 <code>dpkg --print-architecture</code> 查看架构。安装完成后，从应用菜单或终端运行 <code>${app.command}</code>。</p>
       </section>

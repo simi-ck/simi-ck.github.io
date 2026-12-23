@@ -22,10 +22,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261223" />
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <script src="assets/js/theme.js?v=20261223"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261223" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261223b" />
+    <link rel="stylesheet" href="assets/css/impact.css?v=20261223b" />
     <script defer src="assets/js/data.js?v=20261223"></script>
-    <script defer src="assets/js/icons.js?v=20261223"></script>
-    <script defer src="assets/js/main.js?v=20261223"></script>
+    <script defer src="assets/js/icons.js?v=20261223b"></script>
+    <script defer src="assets/js/main.js?v=20261223b"></script>
+    <script defer src="assets/js/stats.js?v=20261223b"></script>
+    <script defer src="assets/js/thanks.js?v=20261223b"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
@@ -97,6 +100,18 @@
           <span class="muted hint">Ubuntu 实机录屏 · 点击章节跳转</span>
         </div>
         <div class="theater" id="demo-grid"></div>
+      </section>
+
+      <section class="wrap section ruled" id="downloads" aria-labelledby="stats-title" hidden>
+        <div class="section-top">
+          <h2 id="stats-title"><span class="pixel" data-pixel="chart"></span>下载统计</h2>
+          <div class="filters" role="group" aria-label="下载统计视图">
+            <button type="button" data-view="apps" aria-pressed="true">按软件</button>
+            <button type="button" data-view="files" aria-pressed="false">按安装包</button>
+          </div>
+        </div>
+        <div class="stats-board"></div>
+        <div class="stats-foot"></div>
       </section>
 
       <section class="wrap section ruled about" id="about" aria-labelledby="about-title">

@@ -1241,7 +1241,7 @@ h3 {
 .qr {
   position: relative;
   overflow: hidden;
-  width: min(100%, 305px, 47dvh);
+  width: min(100%, 300px, 47dvh);
   aspect-ratio: 1;
   margin: 0 auto;
   background: #fff;
@@ -1853,7 +1853,6 @@ h3 {
   }
   .nav-tools {
     gap: 4px;
-    margin-right: -6px;
   }
   .icon-button {
     height: 38px;
@@ -2176,7 +2175,7 @@ h3 {
 }
 @media (max-width: 380px) {
   .qr {
-    width: min(100%, 280px, 47dvh);
+    width: min(100%, 286px, 47dvh);
   }
   .wrap {
     width: calc(100% - 32px);
@@ -2239,7 +2238,7 @@ h3 {
 }
 @media (max-width: 340px) {
   .qr {
-    width: min(100%, 240px, 47dvh);
+    width: min(100%, 238px, 47dvh);
   }
 }
 @media (max-height: 555px) and (orientation: landscape) {
@@ -2277,6 +2276,11 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .card:hover,
+  .button:hover,
+  .cover:is(:hover, :focus-visible) img {
+    transform: none;
   }
   *,
   *::before,

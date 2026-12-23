@@ -113,6 +113,8 @@ const installers = (() => {
         saved.download = name;
         saved.hidden = false;
         saved.click();
+        // 一个完整、校验通过的安装包只通知一次。重新保存已有 Blob 不会经过这里。
+        document.dispatchEvent(new CustomEvent("installer:verified", { detail: { hash } }));
         status.textContent = "文件校验通过，已请求浏览器保存。";
         expiry = setTimeout(clearObject, 60000);
       } catch (err) {

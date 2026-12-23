@@ -1,5 +1,6 @@
 // 导航和按钮共用的线框图标。
 const icons = {
+  refresh: '<path d="M20 5v5h-5M4 19v-5h5M5 9a7.5 7.5 0 0 1 13-2l2 3M4 14l2 3a7.5 7.5 0 0 0 13-2"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   close: '<path d="M6 6l12 12M6 18 18 6"/>',
   out: '<path d="M5 19 19 5M6 5h13v13"/>',
@@ -34,6 +35,7 @@ function icon(id) {
 }
 
 const pixels = {
+  chart: '<path fill="#49dfcc" d="M1 11h5v7H1zm13-9h5v16h-5z"/><path fill="#ac9bff" d="M7 7h5v11H7z"/><path fill="#aefff2" d="M1 11h5v2H1zm13-9h5v2h-5z"/><path fill="#e6dfff" d="M7 7h5v2H7z"/>',
   box: '<path d="M1 4h8v2h10v11H1z" fill="#247eae"/><path d="M1 2h7v2h10v3H2v6H1z" fill="#8feaff"/><path d="M3 7h17v4h-1v4h-1v2H1v-3h1v-4h1Z" fill="currentColor"/><path d="M3 7h17v2H3z" fill="#afffed"/>',
   pad: '<path d="M3 4h14v2h2v4h1v7h-4v-2h-2v-2H6v2H4v2H0v-7h1V6h2Z" fill="#a9a6ff"/><path d="M4 4h12v2H4z" fill="#e7d6ff"/><path fill="#241951" d="M5 6h2v2h2v2H7v2H5v-2H3V8h2zM13 9h2v2h-2zm3-2h2v2h-2z"/>',
   bot: '<path fill="#76eee2" d="M9 0h2v4H9zM0 8h2v5H0zm18 0h2v5h-2z"/><path d="M4 4h12v2h2v9h-2v2H4v-2H2V6h2Z" fill="#7cc1ff"/><path fill="#15274c" d="M4 7h12v7H4z"/><path fill="#81feff" d="M6 9h2v3H6zm6 0h2v3h-2z"/>',
