@@ -150,8 +150,58 @@ main.detail.wrap {
 
 /* Festive banner toast enhancement */
 body.xmas-off .xmas-lights,
-body.xmas-off .snow-canvas {
+body.xmas-off .snow-canvas,
+body.xmas-off .xmas-bg-tree {
   display: none !important;
+}
+
+/* ---------------- Luminous Background Christmas Tree Silhouette & Ornaments ---------------- */
+.xmas-bg-tree {
+  position: fixed;
+  right: clamp(-14px, 1vw, 22px);
+  bottom: -6px;
+  width: clamp(210px, 21vw, 320px);
+  height: auto;
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.22));
+  transform-origin: bottom center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  will-change: transform;
+}
+[data-theme="light"] .xmas-bg-tree {
+  opacity: 0.88;
+  filter: drop-shadow(0 8px 24px rgba(15, 35, 68, 0.22));
+}
+.xmas-bg-tree svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.xmas-tree-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-pulse 2.6s ease-in-out infinite alternate;
+}
+.xmas-orn {
+  animation: orn-twinkle var(--od, 2.2s) ease-in-out infinite alternate;
+  animation-delay: var(--odel, 0s);
+}
+@keyframes star-pulse {
+  0% { filter: drop-shadow(0 0 6px #fde047); transform: scale(0.95) rotate(-4deg); }
+  100% { filter: drop-shadow(0 0 18px #fef08a); transform: scale(1.08) rotate(4deg); }
+}
+@keyframes orn-twinkle {
+  0% { opacity: 0.48; }
+  100% { opacity: 1; }
+}
+@media (max-width: 900px) {
+  .xmas-bg-tree {
+    width: 170px;
+    right: -18px;
+    opacity: 0.7;
+  }
 }
 
 @media (max-width: 680px) {

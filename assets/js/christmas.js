@@ -41,6 +41,94 @@
   }).join("");
   document.body.append(lights);
 
+  // ---------------- 1.5 Luminous Background Christmas Tree ----------------
+  const bgTree = document.createElement("div");
+  bgTree.className = "xmas-bg-tree";
+  bgTree.setAttribute("aria-hidden", "true");
+  bgTree.innerHTML = `<svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="treeHalo" cx="0.5" cy="0.52" r="0.5">
+        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+        <stop offset="55%" stop-color="#10b981" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#061224" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pine1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#166534"/>
+        <stop offset="100%" stop-color="#0a3b2c"/>
+      </linearGradient>
+      <linearGradient id="pine2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#15803d"/>
+        <stop offset="100%" stop-color="#0d4a35"/>
+      </linearGradient>
+      <linearGradient id="pine3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e9c50"/>
+        <stop offset="100%" stop-color="#115e40"/>
+      </linearGradient>
+      <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <!-- Soft warm halo behind tree -->
+    <ellipse cx="160" cy="230" rx="145" ry="175" fill="url(#treeHalo)"/>
+    <!-- Snowy ground mound -->
+    <ellipse cx="160" cy="404" rx="126" ry="22" fill="#e0f2fe" fill-opacity="0.28"/>
+    <!-- Tree trunk -->
+    <rect x="144" y="346" width="32" height="54" rx="5" fill="#5c3a21"/>
+    <rect x="150" y="346" width="10" height="54" fill="#7c4f2d" opacity="0.55"/>
+    <!-- Pine Tiers (bottom to top) with frost snow-dusted rims -->
+    <path d="M160 198 L286 356 Q224 370 160 364 Q96 370 34 356 Z" fill="url(#pine1)"/>
+    <path d="M40 354 Q96 367 160 361 Q224 367 280 354" stroke="#e0f2fe" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M160 128 L262 276 Q210 290 160 284 Q110 290 58 276 Z" fill="url(#pine2)"/>
+    <path d="M64 274 Q110 287 160 281 Q210 287 256 274" stroke="#e0f2fe" stroke-opacity="0.62" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M160 64 L234 198 Q196 210 160 205 Q124 210 86 198 Z" fill="url(#pine3)"/>
+    <path d="M92 196 Q125 207 160 202 Q195 207 228 196" stroke="#f0f9ff" stroke-opacity="0.7" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Draped Golden Garland Ribbons -->
+    <path d="M114 148 Q160 174 206 146" stroke="#fde047" stroke-opacity="0.72" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+    <path d="M84 224 Q160 258 236 222" stroke="#fde047" stroke-opacity="0.75" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <path d="M58 304 Q160 346 262 302" stroke="#fde047" stroke-opacity="0.78" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <!-- Twinkling Ornaments & Fairy Lights -->
+    <g>
+      <circle class="xmas-orn" style="--od:1.9s;--odel:-0.2s" cx="142" cy="128" r="6" fill="#f87171"/>
+      <circle class="xmas-orn" style="--od:2.4s;--odel:-1.1s" cx="182" cy="144" r="5.5" fill="#fde047"/>
+      <circle class="xmas-orn" style="--od:2.1s;--odel:-0.6s" cx="122" cy="176" r="6.5" fill="#38bdf8"/>
+      <circle class="xmas-orn" style="--od:2.7s;--odel:-1.5s" cx="196" cy="182" r="6" fill="#fb7185"/>
+      <circle class="xmas-orn" style="--od:1.8s;--odel:-0.4s" cx="158" cy="192" r="5" fill="#fef08a"/>
+      <circle class="xmas-orn" style="--od:2.5s;--odel:-0.9s" cx="104" cy="242" r="7" fill="#ef4444"/>
+      <circle class="xmas-orn" style="--od:2.0s;--odel:-1.7s" cx="152" cy="232" r="6" fill="#69ecdd"/>
+      <circle class="xmas-orn" style="--od:2.6s;--odel:-0.3s" cx="210" cy="248" r="7" fill="#fbbf24"/>
+      <circle class="xmas-orn" style="--od:2.2s;--odel:-1.2s" cx="182" cy="268" r="5.5" fill="#f472b6"/>
+      <circle class="xmas-orn" style="--od:1.9s;--odel:-0.7s" cx="84" cy="316" r="7.5" fill="#fbbf24"/>
+      <circle class="xmas-orn" style="--od:2.4s;--odel:-1.4s" cx="132" cy="306" r="6.5" fill="#f87171"/>
+      <circle class="xmas-orn" style="--od:2.1s;--odel:-0.1s" cx="176" cy="322" r="7" fill="#38bdf8"/>
+      <circle class="xmas-orn" style="--od:2.8s;--odel:-1.9s" cx="232" cy="326" r="7.5" fill="#ef4444"/>
+      <circle class="xmas-orn" style="--od:2.0s;--odel:-0.8s" cx="112" cy="344" r="5.5" fill="#34d399"/>
+      <circle class="xmas-orn" style="--od:2.3s;--odel:-1.6s" cx="204" cy="348" r="6" fill="#fde047"/>
+    </g>
+    <!-- Glowing Star Topper -->
+    <polygon class="xmas-tree-star" points="160,26 168,46 190,48 173,61 178,82 160,70 142,82 147,61 130,48 152,46" fill="url(#starGold)"/>
+    <!-- Cozy Gift Boxes at Base -->
+    <g>
+      <rect x="86" y="366" width="42" height="34" rx="5" fill="#dc2626"/>
+      <rect x="103" y="366" width="8" height="34" fill="#fde047"/>
+      <rect x="86" y="379" width="42" height="7" fill="#fde047"/>
+      <rect x="192" y="372" width="38" height="28" rx="5" fill="#0284c7"/>
+      <rect x="208" y="372" width="6" height="28" fill="#fef08a"/>
+      <rect x="192" y="383" width="38" height="6" fill="#fef08a"/>
+    </g>
+  </svg>`;
+  document.body.append(bgTree);
+
+  // Subtle parallax depth on background Christmas tree
+  if (!reduce.matches) {
+    document.addEventListener("pointermove", (e) => {
+      if (!snowEnabled) return;
+      const dx = (e.clientX / (W || 1440) - 0.5) * -10;
+      const dy = (e.clientY / (H || 900) - 0.5) * -6;
+      bgTree.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    }, { passive: true });
+  }
+
   // ---------------- 2. Multi-Layer Realistic Snowfall + Interactive Wind Canvas ----------------
   const canvas = document.createElement("canvas");
   canvas.className = "snow-canvas";
