@@ -6,7 +6,7 @@
 - [Folio 1.3.3](folio-v1.3.3/)
 - [R1 DataViewer Studio 1.7.0](r1-v1.7.0/)
 - [URDF Viewer 1.1.0](urdfviewer-v1.1.0/)
-- [CleanDesk 净盘大师 1.1.0](cleandesk-v1.1.0/)
+- [CleanDesk 净盘大师 1.1.1](cleandesk-v1.1.1/)
 - [AppImage & 压缩包安装器 2.0.0](appimage-v2.0.0/)
 - [墨页 Moye 1.1.1](moye-v1.1.1/)
 
