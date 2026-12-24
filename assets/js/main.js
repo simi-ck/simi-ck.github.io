@@ -32,6 +32,7 @@
       ["hero", "首页"],
       ["projects", "软件项目"],
       ["demos", "使用演示"],
+      ["gallery", "自然视界"],
       ["downloads", "下载统计"],
       ["about", "关于我"],
     ];
@@ -399,11 +400,19 @@
       .map(
         (app) => `<article class="card" data-app="${app.id}">
       <div class="cover-wrap">
-        <button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
-          <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
-          <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
-          <span class="hover-play">${icon("play")}</span>
-        </button>
+        ${
+          app.demo
+            ? `<button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
+                <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
+                <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
+                <span class="hover-play">${icon("play")}</span>
+              </button>`
+            : `<a class="cover" href="${detailUrl(app)}#demos" aria-label="体验 ${app.name} 交互预览">
+                <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
+                <span class="duration card-badge-live">✦ 交互预览</span>
+                <span class="hover-play">${icon("expand")}</span>
+              </a>`
+        }
       </div>
       <div class="card-body">
         <div class="card-heading">
@@ -412,7 +421,11 @@
         </div>
         <p>${app.summary}</p>
         <div class="card-bottom">
-          <button type="button" data-video="${app.id}" aria-label="观看演示 · ${app.name}">${icon("play")}观看演示</button>
+          ${
+            app.demo
+              ? `<button type="button" data-video="${app.id}" aria-label="观看演示 · ${app.name}">${icon("play")}观看演示</button>`
+              : `<a href="${detailUrl(app)}#demos" aria-label="交互预览 · ${app.name}" style="color:var(--copy);">✦ 交互体验</a>`
+          }
           <a href="${detailUrl(app)}" aria-label="${app.name} 详情与下载">详情与下载 ${icon("next")}</a>
         </div>
       </div>
@@ -469,10 +482,14 @@
     return app.files
       .map(([filename, arch, bytes, hash, volumes]) => {
         const mac = filename.endsWith(".dmg");
+        const targz = filename.endsWith(".tar.gz");
         const os = mac ? "macOS" : "Ubuntu";
         const size = bytes < 1e6 ? (bytes / 1024).toFixed(1) + " KiB" : (bytes / 1048576).toFixed(1) + " MiB";
         const url = volumes ? installers.filesPage(app) + "#" + filename : installers.asset(app, filename);
-        const command = `sudo apt install ./${filename}`;
+        const dirName = filename.replace(/-ubuntu\.tar\.gz$/i, "").replace(/\.tar\.gz$/i, "");
+        const command = targz
+          ? `tar -xzf ${filename} && cd ${dirName} && ./install.sh`
+          : `sudo apt install ./${filename}`;
         return `<article class="package" id="pkg-${hash.slice(0, 12)}" data-file="${hash}">
         <div class="package-top">
           <div><h3>${os} <span>${arch}</span></h3><p class="filename">${filename}</p></div>
@@ -484,7 +501,7 @@
           <button type="button" class="text-link">取消下载</button>
           <a class="text-link" hidden>再次保存</a>
         </div>
-        <p class="requirement">${mac ? "macOS " + app.mac + "。打开 DMG，将应用拖入“应用程序”。应用使用本地签名，未经 Apple 公证。" : "Ubuntu " + app.ubuntu + "。下载后在安装包所在目录执行以下命令。"}</p>
+        <p class="requirement">${mac ? "macOS " + app.mac + "。打开 DMG，将应用拖入“应用程序”。应用使用本地签名，未经 Apple 公证。" : targz ? "Ubuntu " + app.ubuntu + "。下载压缩包后解压并运行安装脚本即可完成用户级安装。" : "Ubuntu " + app.ubuntu + "。下载后在安装包所在目录执行以下命令。"}</p>
         ${mac ? "" : `<div class="command"><code>${command}</code><button class="icon-button" data-copy="${command}" aria-label="复制 Ubuntu 安装命令" title="复制命令">${icon("copy")}</button></div>`}
         <details class="hash">
           <summary>查看 SHA-256 校验值</summary>
@@ -529,7 +546,13 @@
         .filter((x) => x !== app)
         .map((x) => `<a href="${detailUrl(x)}">${appIcon(x)}${x.name} ${icon("next")}</a>`)
         .join("")}</nav>`;
-    player($(".theater"), [app]);
+    if (app.demo) {
+      player($(".theater"), [app]);
+    } else {
+      const mount = () => window.mountInteractivePreview?.($(".theater"), app);
+      if (window.mountInteractivePreview) mount();
+      else window.addEventListener("load", mount, { once: true });
+    }
     $$(".package").forEach((el, i) => installers.bind(el, app, app.files[i]));
     $$("[data-copy]").forEach(
       (button) =>
@@ -556,7 +579,7 @@
   $$("[data-pixel]").forEach((el) => (el.innerHTML = pixel(el.dataset.pixel)));
   if (home) {
     about();
-    projects(player($("#demo-grid"), software));
+    projects(player($("#demo-grid"), software.filter((x) => x.demo)));
   } else detail(app);
   navigation();
   if (location.hash) {
