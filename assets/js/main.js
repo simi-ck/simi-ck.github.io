@@ -420,6 +420,7 @@
           <span class="version">v${app.version}</span>
         </div>
         <p>${app.summary}</p>
+        <div class="card-tags">${app.tags.slice(0, 4).map((t) => `<button type="button" class="card-tag" data-tag="${t}">#${t}</button>`).join("")}</div>
         <div class="card-bottom">
           ${
             app.demo
@@ -435,12 +436,20 @@
     $$("[data-video]").forEach(
       (b) => (b.onclick = () => watch(software.find((app) => app.id === b.dataset.video))),
     );
+    $$(".card-tag", grid).forEach((b) => {
+      b.onclick = () => {
+        category = all;
+        search.value = b.dataset.tag;
+        render();
+        search.focus();
+      };
+    });
     const cards = $$(".card", grid);
     const buttons = $$("button", filters);
     function render() {
       const query = search.value.trim().toLowerCase().split(/\s+/);
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(category === b.textContent)));
-      let count = 0;
+      const visible = [];
       software.forEach((app, i) => {
         const text = [
           app.name,
@@ -456,8 +465,14 @@
           .toLowerCase();
         const show = (category === all || app.category === category) && query.every((q) => text.includes(q));
         cards[i].hidden = !show;
-        if (show) count++;
+        cards[i].classList.remove("card-featured");
+        if (show) visible.push(cards[i]);
       });
+      const count = visible.length;
+      grid.dataset.count = String(count);
+      if (count === 7 || count === 5 || count === 1) {
+        visible[0].classList.add("card-featured");
+      }
       $("#empty").hidden = count > 0;
       $("#count").textContent = `找到 ${count} 个软件项目`;
     }

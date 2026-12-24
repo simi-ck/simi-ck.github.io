@@ -1,5 +1,6 @@
-// simi-ck.github.io — Global Interactive Click Starburst/Ripple FX, Ambient Orbs,
-// Cursor Aura, 3D Card Tilt, Nature Photo Carousel + Filmstrip & Live Software Sandboxes
+// simi-ck.github.io — World-Famous Scenic Backdrops, Interactive Switcher Dock,
+// Global Click Fireworks + Stardust Trail, Magnetic Buttons, Orbital Back-to-Top,
+// 3D Card Tilt, Nature Photo Carousel + Filmstrip & Live Software Sandboxes
 (() => {
   "use strict";
   const $ = (s, b = document) => b.querySelector(s);
@@ -11,26 +12,138 @@
     if (localStorage.getItem("fx") === "off") fxEnabled = false;
   } catch {}
 
-  // ---------------- 1. Reading Progress Ribbon ----------------
+  // ---------------- 1. World-Famous Scenic Wallpaper Backdrop + Floating Switcher Dock ----------------
+  function mountWorldBackdrops() {
+    const list = window.SITE?.backdrops || [];
+    if (!list.length) return;
+
+    const bgWrap = document.createElement("div");
+    bgWrap.className = "world-backdrop";
+    bgWrap.setAttribute("aria-hidden", "true");
+    bgWrap.innerHTML = `<img class="wb-layer active" alt="" /><img class="wb-layer" alt="" />`;
+    document.body.prepend(bgWrap);
+
+    const layers = $$(".wb-layer", bgWrap);
+    let activeLayer = 0;
+    let curIdx = 0;
+    let autoScrollSync = true;
+    try {
+      const saved = localStorage.getItem("world_bg_idx");
+      if (saved !== null && list[Number(saved)]) {
+        curIdx = Number(saved);
+        autoScrollSync = false;
+      }
+    } catch {}
+
+    // Floating compact bottom-left switcher dock
+    const dock = document.createElement("div");
+    dock.className = "world-dock";
+    dock.innerHTML = `
+      <span class="world-dock-label" id="wd-label">🌍 ${list[curIdx].place}</span>
+      <button type="button" class="world-dock-btn" id="wd-prev" title="上一处世界风景" aria-label="上一处世界风景">‹</button>
+      <button type="button" class="world-dock-btn" id="wd-next" title="下一处世界风景" aria-label="下一处世界风景">›</button>
+      <button type="button" class="world-dock-btn ${autoScrollSync ? "active" : ""}" id="wd-auto" title="随滚动自动切换风景" aria-label="随滚动自动切换风景">⟳</button>`;
+    document.body.append(dock);
+
+    const labelEl = $("#wd-label", dock);
+    const autoBtn = $("#wd-auto", dock);
+
+    function applyBackdrop(nextIdx, persist = false) {
+      nextIdx = (nextIdx + list.length) % list.length;
+      if (nextIdx === curIdx && layers[activeLayer].getAttribute("src")) return;
+      curIdx = nextIdx;
+      const item = list[curIdx];
+      const nextLayer = 1 - activeLayer;
+      const img = layers[nextLayer];
+
+      const commit = () => {
+        layers[activeLayer].classList.remove("active");
+        img.classList.add("active");
+        activeLayer = nextLayer;
+        labelEl.textContent = `🌍 ${item.place}`;
+      };
+      if (img.getAttribute("src") === item.src) {
+        commit();
+      } else {
+        img.onload = commit;
+        img.src = item.src;
+      }
+      // Preload next landmark silently
+      const pre = new Image();
+      pre.src = list[(curIdx + 1) % list.length].src;
+      if (persist) {
+        try { localStorage.setItem("world_bg_idx", String(curIdx)); } catch {}
+      }
+    }
+
+    // Initialize first layer immediately
+    layers[0].src = list[curIdx].src;
+    labelEl.textContent = `🌍 ${list[curIdx].place}`;
+    const preNext = new Image();
+    preNext.src = list[(curIdx + 1) % list.length].src;
+
+    $("#wd-prev", dock).onclick = () => {
+      autoScrollSync = false;
+      autoBtn.classList.remove("active");
+      applyBackdrop(curIdx - 1, true);
+    };
+    $("#wd-next", dock).onclick = () => {
+      autoScrollSync = false;
+      autoBtn.classList.remove("active");
+      applyBackdrop(curIdx + 1, true);
+    };
+    autoBtn.onclick = () => {
+      autoScrollSync = !autoScrollSync;
+      autoBtn.classList.toggle("active", autoScrollSync);
+      if (autoScrollSync) {
+        try { localStorage.removeItem("world_bg_idx"); } catch {}
+        syncByScroll();
+      }
+    };
+
+    // Gently shift world landmark as user scrolls across major page sections
+    function syncByScroll() {
+      if (!autoScrollSync) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const frac = Math.min(0.999, Math.max(0, window.scrollY / max));
+      const target = Math.floor(frac * list.length);
+      if (target !== curIdx) applyBackdrop(target, false);
+    }
+    window.addEventListener("scroll", syncByScroll, { passive: true });
+  }
+
+  // ---------------- 2. Top Reading Progress Ribbon + Orbital Back-to-Top Button ----------------
   const bar = document.createElement("div");
   bar.className = "scroll-progress";
   document.body.prepend(bar);
-  function updateScrollBar() {
+
+  const topOrb = document.createElement("button");
+  topOrb.type = "button";
+  topOrb.className = "top-orb";
+  topOrb.setAttribute("aria-label", "回到顶部");
+  topOrb.title = "回到顶部";
+  topOrb.innerHTML = `
+    <svg viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="orb-track" cx="23" cy="23" r="20"/>
+      <circle class="orb-fill" id="orb-fill" cx="23" cy="23" r="20" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+    </svg>
+    <span>↑</span>`;
+  document.body.append(topOrb);
+  topOrb.onclick = () => window.scrollTo({ top: 0, behavior: reduce.matches ? "instant" : "smooth" });
+
+  function updateScrollWidgets() {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    bar.style.transform = `scaleX(${ratio})`;
+    const fill = $("#orb-fill", topOrb);
+    if (fill) fill.style.strokeDashoffset = (125.66 * (1 - ratio)).toFixed(1);
+    topOrb.classList.toggle("show", window.scrollY > 280);
   }
-  window.addEventListener("scroll", updateScrollBar, { passive: true });
-  window.addEventListener("resize", updateScrollBar, { passive: true });
-  updateScrollBar();
+  window.addEventListener("scroll", updateScrollWidgets, { passive: true });
+  window.addEventListener("resize", updateScrollWidgets, { passive: true });
+  updateScrollWidgets();
 
-  // ---------------- 2. Whole-Page Ambient Drifting Orbs ----------------
-  const orbs = document.createElement("div");
-  orbs.className = "ambient-orbs";
-  orbs.setAttribute("aria-hidden", "true");
-  orbs.innerHTML = "<i></i><i></i><i></i>";
-  document.body.prepend(orbs);
-
-  // ---------------- 3. Global Click Particle Burst & Luminous Ripple Canvas ----------------
+  // ---------------- 3. Global Click Fireworks + Stardust Pointer Trail Canvas ----------------
   const fxCanvas = document.createElement("canvas");
   fxCanvas.className = "fx-canvas";
   fxCanvas.setAttribute("aria-hidden", "true");
@@ -53,6 +166,20 @@
   const ripples = [];
   let fxRunning = false;
 
+  function palette() {
+    const isLight = document.documentElement.dataset.theme === "light";
+    return isLight
+      ? ["#008e81", "#6366f1", "#0284c7", "#d97706", "#ec4899"]
+      : ["#69ecdd", "#ac9fff", "#38bdf8", "#ffd49b", "#f472b6"];
+  }
+
+  function ensureFxLoop() {
+    if (!fxRunning) {
+      fxRunning = true;
+      requestAnimationFrame(tickFx);
+    }
+  }
+
   function drawStar(ctx, x, y, r, rot) {
     ctx.save();
     ctx.translate(x, y);
@@ -71,43 +198,53 @@
 
   function spawnClickBurst(x, y) {
     if (!fxEnabled || reduce.matches) return;
-    const isLight = document.documentElement.dataset.theme === "light";
-    const colors = isLight
-      ? ["#008e81", "#6366f1", "#0284c7", "#d97706", "#ec4899"]
-      : ["#69ecdd", "#ac9fff", "#38bdf8", "#ffd49b", "#f472b6"];
+    const colors = palette();
 
-    // Dual expanding luminous rings
-    ripples.push({
-      x, y, r: 4, maxR: 54, alpha: 0.78, width: 2.2,
-      color: colors[0],
-    });
-    ripples.push({
-      x, y, r: 1, maxR: 82, alpha: 0.45, width: 1.4,
-      color: colors[1],
-    });
+    ripples.push({ x, y, r: 4, maxR: 58, alpha: 0.82, width: 2.3, color: colors[0] });
+    ripples.push({ x, y, r: 1, maxR: 90, alpha: 0.48, width: 1.4, color: colors[1] });
 
-    // 14 crisp stars & glowing sparks
-    const count = 14;
+    const count = 16;
     for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.38;
-      const spd = 2.1 + Math.random() * 3.8;
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.36;
+      const spd = 2.2 + Math.random() * 4.2;
       particles.push({
         x, y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.45,
-        r: 2.4 + Math.random() * 3.8,
+        vy: Math.sin(ang) * spd - 0.5,
+        r: 2.5 + Math.random() * 3.8,
         alpha: 1,
-        decay: 0.02 + Math.random() * 0.016,
+        decay: 0.019 + Math.random() * 0.015,
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.18,
+        vrot: (Math.random() - 0.5) * 0.2,
         shape: i % 3 === 0 ? "star" : i % 3 === 1 ? "diamond" : "dot",
         color: colors[i % colors.length],
       });
     }
-    if (!fxRunning) {
-      fxRunning = true;
-      requestAnimationFrame(tickFx);
-    }
+    ensureFxLoop();
+  }
+
+  // Gentle stardust mouse trail on pointer move
+  let lastTrailTs = 0;
+  function spawnTrailSpark(x, y) {
+    if (!fxEnabled || reduce.matches) return;
+    const now = performance.now();
+    if (now - lastTrailTs < 34) return;
+    lastTrailTs = now;
+    const colors = palette();
+    particles.push({
+      x: x + (Math.random() - 0.5) * 6,
+      y: y + (Math.random() - 0.5) * 6,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: -0.35 - Math.random() * 0.45,
+      r: 1.6 + Math.random() * 2.1,
+      alpha: 0.72,
+      decay: 0.032 + Math.random() * 0.018,
+      rot: Math.random() * Math.PI,
+      vrot: 0.08,
+      shape: Math.random() > 0.55 ? "star" : "dot",
+      color: colors[Math.floor(Math.random() * 3)],
+    });
+    ensureFxLoop();
   }
 
   function tickFx() {
@@ -136,7 +273,7 @@
       p.x += p.vx;
       p.y += p.vy;
       p.vx *= 0.94;
-      p.vy = p.vy * 0.94 + 0.055;
+      p.vy = p.vy * 0.94 + 0.045;
       p.rot += p.vrot;
       p.alpha -= p.decay;
       if (p.alpha <= 0.02) {
@@ -167,13 +304,12 @@
     }
   }
 
-  // Trigger on every click / tap anywhere on the page!
   document.addEventListener("pointerdown", (e) => {
-    if (e.button === 2) return; // skip right-click context menu
+    if (e.button === 2) return;
     spawnClickBurst(e.clientX, e.clientY);
   }, { passive: true });
 
-  // ---------------- 4. Soft Desktop Pointer Halo ----------------
+  // ---------------- 4. Soft Desktop Pointer Halo + Stardust Trail ----------------
   if (!reduce.matches && !matchMedia("(pointer: coarse)").matches) {
     const halo = document.createElement("div");
     halo.className = "cursor-halo";
@@ -196,6 +332,7 @@
       ty = e.clientY;
       if (cx < -500) { cx = tx; cy = ty; }
       halo.classList.add("visible");
+      spawnTrailSpark(tx, ty);
       if (!haloActive) {
         haloActive = true;
         requestAnimationFrame(moveHalo);
@@ -204,7 +341,26 @@
     document.addEventListener("pointerleave", () => halo.classList.remove("visible"));
   }
 
-  // Add subtle FX toggle button next to theme button in nav bar
+  // Magnetic pull on primary buttons
+  function bindMagneticButtons() {
+    if (reduce.matches || matchMedia("(pointer: coarse)").matches) return;
+    $$(".intro .button, .detail-head .button, .top-orb").forEach((el) => {
+      if (el.dataset.magBound) return;
+      el.dataset.magBound = "1";
+      el.addEventListener("pointermove", (e) => {
+        if (!fxEnabled) return;
+        const r = el.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 8;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    });
+  }
+
+  // FX toggle button in top nav bar
   function mountFxToggle() {
     const tools = $(".nav-tools");
     if (!tools || $("#fx-toggle")) return;
@@ -215,9 +371,8 @@
     btn.textContent = "✦";
     const sync = () => {
       btn.classList.toggle("off", !fxEnabled);
-      btn.title = fxEnabled ? "点击动效已开启（点击关闭）" : "点击动效已关闭（点击开启）";
+      btn.title = fxEnabled ? "网页动效已开启（点击关闭）" : "网页动效已关闭（点击开启）";
       btn.setAttribute("aria-label", btn.title);
-      orbs.style.display = fxEnabled ? "" : "none";
     };
     sync();
     btn.onclick = () => {
@@ -312,12 +467,13 @@
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left;
         const y = e.clientY - r.top;
-        const rx = ((y / r.height) - 0.5) * -6.5;
-        const ry = ((x / r.width) - 0.5) * 6.5;
+        const maxTilt = card.classList.contains("card-featured") ? 3.2 : 6.2;
+        const rx = ((y / r.height) - 0.5) * -maxTilt;
+        const ry = ((x / r.width) - 0.5) * maxTilt;
         card.classList.add("tilting");
         card.style.setProperty("--mx", `${x.toFixed(1)}px`);
         card.style.setProperty("--my", `${y.toFixed(1)}px`);
-        card.style.transform = `perspective(920px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        card.style.transform = `perspective(960px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
       });
       card.addEventListener("pointerleave", () => {
         card.classList.remove("tilting");
@@ -408,7 +564,6 @@
     const playBtn = $("#car-play-btn", wrap);
     const filmstrip = $("#car-filmstrip", wrap);
 
-    // Lightbox dialog
     const dlg = document.createElement("dialog");
     dlg.className = "lightbox";
     dlg.setAttribute("aria-label", "自然风景大图浏览");
@@ -455,7 +610,6 @@
       pbar.style.width = "0%";
       const p = list[idx];
 
-      // Preload neighbors silently for zero-lag transitions
       const nextP = list[(idx + 1) % list.length];
       if (nextP) { const pre = new Image(); pre.src = nextP.src; }
 
@@ -477,7 +631,6 @@
         setTimeout(apply, 140);
       }
 
-      // Sync filmstrip active thumbnail & center it smoothly
       const thumbs = $$(".car-thumb", filmstrip);
       thumbs.forEach((t, ti) => {
         const active = ti === idx;
@@ -505,7 +658,6 @@
       });
     }
 
-    // Category filter click
     $$("button", filters).forEach((btn) => {
       btn.onclick = () => {
         curCat = btn.dataset.ncat;
@@ -523,11 +675,9 @@
     $("#car-fg-wrap", wrap).onclick = () => showLightbox(idx);
     playBtn.onclick = () => { playing = !playing; syncPlayBtn(); };
 
-    // Hover pause
     stage.addEventListener("pointerenter", () => { hovering = true; });
     stage.addEventListener("pointerleave", () => { hovering = false; });
 
-    // Touch / drag swipe support
     let swipeX = null;
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
@@ -540,7 +690,6 @@
       if (Math.abs(dx) > 48) showSlide(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    // Lightbox controls
     $("#lb-prev", dlg).onclick = () => showLightbox(idx - 1);
     $("#lb-next", dlg).onclick = () => showLightbox(idx + 1);
     $("#lb-close", dlg).onclick = () => dlg.close();
@@ -552,7 +701,6 @@
       }
     });
 
-    // Smooth auto-play RAF progress loop (pauses off-screen, on hover, or when lightbox open)
     let stageVisible = false;
     new IntersectionObserver((entries) => {
       stageVisible = entries[0]?.isIntersecting ?? false;
@@ -814,11 +962,12 @@
     }
   };
 
-  // Run after main.js populates the DOM
   requestAnimationFrame(() => {
+    mountWorldBackdrops();
     mountFxToggle();
     mountNatureCarousel();
     bindCardTilt();
+    bindMagneticButtons();
     bindReveals();
   });
 })();

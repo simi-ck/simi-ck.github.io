@@ -520,4 +520,42 @@ window.SITE = {
       desc: "两岸垂柳依依，平静河水笔直通向远处的洁白拱桥。",
     },
   ],
+  backdrops: [
+    {
+      id: "moraine-canada",
+      src: "assets/img/backdrops/moraine-canada.webp",
+      place: "加拿大 · 梦莲湖十峰谷",
+      country: "CA",
+    },
+    {
+      id: "matterhorn-swiss",
+      src: "assets/img/backdrops/matterhorn-swiss.webp",
+      place: "瑞士 · 马特洪峰",
+      country: "CH",
+    },
+    {
+      id: "yosemite-usa",
+      src: "assets/img/backdrops/yosemite-usa.webp",
+      place: "美国 · 优胜美地山谷",
+      country: "US",
+    },
+    {
+      id: "iceland-falls",
+      src: "assets/img/backdrops/iceland-falls.webp",
+      place: "冰岛 · 塞里雅兰瀑布",
+      country: "IS",
+    },
+    {
+      id: "fuji-japan",
+      src: "assets/img/backdrops/fuji-japan.webp",
+      place: "日本 · 富士山晨光",
+      country: "JP",
+    },
+    {
+      id: "aurora-norway",
+      src: "assets/img/backdrops/aurora-norway.webp",
+      place: "挪威 · 特罗姆瑟极光",
+      country: "NO",
+    },
+  ],
 };
