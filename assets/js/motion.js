@@ -1,10 +1,15 @@
-// CleanDesk / simi-ck.github.io — Interactive Software Animations, Card 3D Tilt,
-// Hero Ambient Particles, Live UI Preview Sandboxes & Nature Photography Gallery
+// simi-ck.github.io — Global Interactive Click Starburst/Ripple FX, Ambient Orbs,
+// Cursor Aura, 3D Card Tilt, Nature Photo Carousel + Filmstrip & Live Software Sandboxes
 (() => {
   "use strict";
   const $ = (s, b = document) => b.querySelector(s);
   const $$ = (s, b = document) => [...b.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  let fxEnabled = true;
+  try {
+    if (localStorage.getItem("fx") === "off") fxEnabled = false;
+  } catch {}
 
   // ---------------- 1. Reading Progress Ribbon ----------------
   const bar = document.createElement("div");
@@ -18,7 +23,216 @@
   window.addEventListener("resize", updateScrollBar, { passive: true });
   updateScrollBar();
 
-  // ---------------- 2. Hero Ambient Firefly Canvas & Subtle Parallax ----------------
+  // ---------------- 2. Whole-Page Ambient Drifting Orbs ----------------
+  const orbs = document.createElement("div");
+  orbs.className = "ambient-orbs";
+  orbs.setAttribute("aria-hidden", "true");
+  orbs.innerHTML = "<i></i><i></i><i></i>";
+  document.body.prepend(orbs);
+
+  // ---------------- 3. Global Click Particle Burst & Luminous Ripple Canvas ----------------
+  const fxCanvas = document.createElement("canvas");
+  fxCanvas.className = "fx-canvas";
+  fxCanvas.setAttribute("aria-hidden", "true");
+  document.body.append(fxCanvas);
+  const fxCtx = fxCanvas.getContext("2d");
+
+  let fxW = 0, fxH = 0;
+  function resizeFx() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth;
+    fxH = window.innerHeight;
+    fxCanvas.width = Math.round(fxW * dpr);
+    fxCanvas.height = Math.round(fxH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeFx();
+  window.addEventListener("resize", resizeFx, { passive: true });
+
+  const particles = [];
+  const ripples = [];
+  let fxRunning = false;
+
+  function drawStar(ctx, x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      const b = a + Math.PI / 4;
+      ctx.lineTo(Math.cos(b) * (r * 0.34), Math.sin(b) * (r * 0.34));
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnClickBurst(x, y) {
+    if (!fxEnabled || reduce.matches) return;
+    const isLight = document.documentElement.dataset.theme === "light";
+    const colors = isLight
+      ? ["#008e81", "#6366f1", "#0284c7", "#d97706", "#ec4899"]
+      : ["#69ecdd", "#ac9fff", "#38bdf8", "#ffd49b", "#f472b6"];
+
+    // Dual expanding luminous rings
+    ripples.push({
+      x, y, r: 4, maxR: 54, alpha: 0.78, width: 2.2,
+      color: colors[0],
+    });
+    ripples.push({
+      x, y, r: 1, maxR: 82, alpha: 0.45, width: 1.4,
+      color: colors[1],
+    });
+
+    // 14 crisp stars & glowing sparks
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.38;
+      const spd = 2.1 + Math.random() * 3.8;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.45,
+        r: 2.4 + Math.random() * 3.8,
+        alpha: 1,
+        decay: 0.02 + Math.random() * 0.016,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.18,
+        shape: i % 3 === 0 ? "star" : i % 3 === 1 ? "diamond" : "dot",
+        color: colors[i % colors.length],
+      });
+    }
+    if (!fxRunning) {
+      fxRunning = true;
+      requestAnimationFrame(tickFx);
+    }
+  }
+
+  function tickFx() {
+    fxCtx.clearRect(0, 0, fxW, fxH);
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += (rp.maxR - rp.r) * 0.14 + 0.9;
+      rp.alpha *= 0.91;
+      if (rp.alpha < 0.02 || rp.r >= rp.maxR) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      fxCtx.save();
+      fxCtx.globalAlpha = rp.alpha;
+      fxCtx.strokeStyle = rp.color;
+      fxCtx.lineWidth = rp.width;
+      fxCtx.beginPath();
+      fxCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      fxCtx.stroke();
+      fxCtx.restore();
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.94;
+      p.vy = p.vy * 0.94 + 0.055;
+      p.rot += p.vrot;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0.02) {
+        particles.splice(i, 1);
+        continue;
+      }
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.alpha);
+      fxCtx.fillStyle = p.color;
+      if (p.shape === "star") {
+        drawStar(fxCtx, p.x, p.y, p.r * 1.45, p.rot);
+      } else if (p.shape === "diamond") {
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillRect(-p.r * 0.7, -p.r * 0.7, p.r * 1.4, p.r * 1.4);
+      } else {
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r * 0.68, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.restore();
+    }
+
+    if (particles.length || ripples.length) {
+      requestAnimationFrame(tickFx);
+    } else {
+      fxRunning = false;
+    }
+  }
+
+  // Trigger on every click / tap anywhere on the page!
+  document.addEventListener("pointerdown", (e) => {
+    if (e.button === 2) return; // skip right-click context menu
+    spawnClickBurst(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // ---------------- 4. Soft Desktop Pointer Halo ----------------
+  if (!reduce.matches && !matchMedia("(pointer: coarse)").matches) {
+    const halo = document.createElement("div");
+    halo.className = "cursor-halo";
+    halo.setAttribute("aria-hidden", "true");
+    document.body.prepend(halo);
+    let tx = -999, ty = -999, cx = -999, cy = -999, haloActive = false;
+    function moveHalo() {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      halo.style.transform = `translate3d(${(cx - 170).toFixed(1)}px, ${(cy - 170).toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        requestAnimationFrame(moveHalo);
+      } else {
+        haloActive = false;
+      }
+    }
+    document.addEventListener("pointermove", (e) => {
+      if (!fxEnabled) { halo.classList.remove("visible"); return; }
+      tx = e.clientX;
+      ty = e.clientY;
+      if (cx < -500) { cx = tx; cy = ty; }
+      halo.classList.add("visible");
+      if (!haloActive) {
+        haloActive = true;
+        requestAnimationFrame(moveHalo);
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => halo.classList.remove("visible"));
+  }
+
+  // Add subtle FX toggle button next to theme button in nav bar
+  function mountFxToggle() {
+    const tools = $(".nav-tools");
+    if (!tools || $("#fx-toggle")) return;
+    const btn = document.createElement("button");
+    btn.id = "fx-toggle";
+    btn.type = "button";
+    btn.className = "icon-button fx-toggle-btn" + (fxEnabled ? "" : " off");
+    btn.textContent = "✦";
+    const sync = () => {
+      btn.classList.toggle("off", !fxEnabled);
+      btn.title = fxEnabled ? "点击动效已开启（点击关闭）" : "点击动效已关闭（点击开启）";
+      btn.setAttribute("aria-label", btn.title);
+      orbs.style.display = fxEnabled ? "" : "none";
+    };
+    sync();
+    btn.onclick = () => {
+      fxEnabled = !fxEnabled;
+      try { localStorage.setItem("fx", fxEnabled ? "on" : "off"); } catch {}
+      sync();
+      if (fxEnabled) {
+        const r = btn.getBoundingClientRect();
+        spawnClickBurst(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    };
+    tools.prepend(btn);
+  }
+
+  // ---------------- 5. Hero Ambient Firefly Canvas & Parallax ----------------
   const hero = $("#hero");
   if (hero && !reduce.matches) {
     const canvas = document.createElement("canvas");
@@ -50,23 +264,21 @@
     window.addEventListener("resize", resize, { passive: true });
 
     let heroVisible = true;
-    const obs = new IntersectionObserver((entries) => {
+    new IntersectionObserver((entries) => {
       heroVisible = entries[0]?.isIntersecting ?? true;
-    });
-    obs.observe(hero);
+    }).observe(hero);
 
     let tick = 0;
     function frame() {
-      if (heroVisible && !document.hidden) {
+      if (heroVisible && !document.hidden && fxEnabled) {
         tick += 0.018;
         ctx.clearRect(0, 0, W, H);
         for (const p of pts) {
           p.x = (p.x + p.vx + 1) % 1;
           p.y = (p.y + p.vy + 1) % 1;
           const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(tick + p.phase));
-          const px = p.x * W, py = p.y * H;
           ctx.beginPath();
-          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.hue;
           ctx.globalAlpha = alpha;
           ctx.fill();
@@ -79,24 +291,24 @@
 
     if (scene) {
       hero.addEventListener("pointermove", (e) => {
+        if (!fxEnabled) return;
         const r = hero.getBoundingClientRect();
         const dx = (e.clientX - r.left) / r.width - 0.5;
         const dy = (e.clientY - r.top) / r.height - 0.5;
         scene.style.transform = `scale(1.04) translate3d(${(-dx * 14).toFixed(1)}px, ${(-dy * 8).toFixed(1)}px, 0)`;
       }, { passive: true });
-      hero.addEventListener("pointerleave", () => {
-        scene.style.transform = "";
-      });
+      hero.addEventListener("pointerleave", () => { scene.style.transform = ""; });
     }
   }
 
-  // ---------------- 3. 3D Magnetic Tilt + Cursor Spotlight on Project Cards ----------------
+  // ---------------- 6. 3D Magnetic Tilt + Cursor Spotlight on Project Cards ----------------
   function bindCardTilt() {
     if (reduce.matches || matchMedia("(pointer: coarse)").matches) return;
     $$(".card").forEach((card) => {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = "1";
       card.addEventListener("pointermove", (e) => {
+        if (!fxEnabled) return;
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left;
         const y = e.clientY - r.top;
@@ -114,9 +326,9 @@
     });
   }
 
-  // ---------------- 4. Scroll-Triggered Reveal Observer ----------------
+  // ---------------- 7. Scroll-Triggered Reveal Observer ----------------
   function bindReveals() {
-    const items = $$(".card, .nature-card, .features > div, .scenic-interlude, .live-sandbox");
+    const items = $$(".card, .nature-carousel, .features > div, .live-sandbox, .stats-board");
     if (reduce.matches || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("revealed"));
       return;
@@ -141,41 +353,60 @@
     });
   }
 
-  // ---------------- 5. Interactive Nature Photography Gallery + Lightbox ----------------
-  function mountNatureGallery() {
-    const gallerySec = $("#gallery");
-    const photos = window.SITE?.nature || [];
-    if (!gallerySec || !photos.length) return;
-
-    const interlude = $("#scenic-interlude");
-    let heroIdx = 0;
-    function renderInterlude() {
-      if (!interlude) return;
-      const p = photos[heroIdx % photos.length];
-      interlude.innerHTML = `
-        <img src="${p.src}" alt="${p.title}" loading="lazy" />
-        <div class="scenic-caption">
-          <div>
-            <h3>${p.quote || p.title}</h3>
-            <p>${p.title} · ${p.desc}</p>
-          </div>
-          <button type="button" class="button glass" id="btn-next-vista">换一处风景</button>
-        </div>`;
-      $("#btn-next-vista", interlude).onclick = () => {
-        heroIdx = (heroIdx + 1) % photos.length;
-        renderInterlude();
-      };
-    }
-    renderInterlude();
-
+  // ---------------- 8. Nature Photo Carousel + Filmstrip + Lightbox ----------------
+  function mountNatureCarousel() {
+    const wrap = $("#nature-carousel");
     const filters = $("#nature-filters");
-    const grid = $("#nature-grid");
-    const cats = ["全部", ...new Set(photos.map((p) => p.category))];
+    const allPhotos = window.SITE?.nature || [];
+    if (!wrap || !allPhotos.length) return;
+
+    const cats = ["全部", ...new Set(allPhotos.map((p) => p.category))];
     let curCat = "全部";
+    let list = allPhotos.slice();
+    let idx = 0;
+    let playing = !reduce.matches;
+    let hovering = false;
+    const INTERVAL = 4600;
+    let elapsed = 0;
+    let lastTs = performance.now();
 
     filters.innerHTML = cats
-      .map((c) => `<button type="button" aria-pressed="${c === "全部"}">${c}</button>`)
+      .map((c) => {
+        const cnt = c === "全部" ? allPhotos.length : allPhotos.filter((p) => p.category === c).length;
+        return `<button type="button" data-ncat="${c}" aria-pressed="${c === "全部"}">${c} (${cnt})</button>`;
+      })
       .join("");
+
+    wrap.innerHTML = `
+      <div class="car-stage" id="car-stage">
+        <img class="car-bg" id="car-bg" alt="" />
+        <div class="car-fg-wrap" id="car-fg-wrap" title="点击查看大图">
+          <img class="car-fg" id="car-fg" alt="" />
+        </div>
+        <span class="car-top-badge" id="car-cat-badge"></span>
+        <div class="car-top-actions">
+          <button type="button" class="car-pill-btn" id="car-play-btn"></button>
+          <button type="button" class="car-pill-btn" id="car-zoom-btn">⛶ 全屏大图</button>
+        </div>
+        <button type="button" class="car-nav car-prev" id="car-prev" aria-label="上一张">‹</button>
+        <button type="button" class="car-nav car-next" id="car-next" aria-label="下一张">›</button>
+        <div class="car-footer">
+          <div class="car-caption">
+            <strong id="car-title"></strong>
+            <p id="car-desc"></p>
+          </div>
+          <span class="car-counter" id="car-counter"></span>
+        </div>
+        <div class="car-progress"><div class="car-progress-bar" id="car-pbar"></div></div>
+      </div>
+      <div class="car-filmstrip" id="car-filmstrip" role="listbox" aria-label="选择风景照片"></div>`;
+
+    const stage = $("#car-stage", wrap);
+    const bgImg = $("#car-bg", wrap);
+    const fgImg = $("#car-fg", wrap);
+    const pbar = $("#car-pbar", wrap);
+    const playBtn = $("#car-play-btn", wrap);
+    const filmstrip = $("#car-filmstrip", wrap);
 
     // Lightbox dialog
     const dlg = document.createElement("dialog");
@@ -194,19 +425,18 @@
           <span id="lb-desc"></span>
         </div>
         <div class="lb-actions">
-          <button type="button" class="button glass" id="lb-auto" style="min-height:36px;padding:6px 14px;font-size:13px;">幻灯片播放</button>
           <span id="lb-idx" style="font:500 13px var(--mono);color:#9db2cf;"></span>
         </div>
       </div>`;
     document.body.append(dlg);
 
-    let visibleList = photos.slice();
-    let lbIndex = 0;
-    let autoTimer = null;
+    function syncPlayBtn() {
+      playBtn.textContent = playing ? "⏸ 暂停轮播" : "▶ 自动轮播";
+    }
 
     function showLightbox(i) {
-      lbIndex = (i + visibleList.length) % visibleList.length;
-      const p = visibleList[lbIndex];
+      idx = (i + list.length) % list.length;
+      const p = list[idx];
       const img = $("#lb-img", dlg);
       img.style.opacity = "0.25";
       img.onload = () => { img.style.opacity = "1"; };
@@ -214,63 +444,140 @@
       img.alt = p.title;
       $("#lb-title", dlg).textContent = `${p.title} · ${p.category}`;
       $("#lb-desc", dlg).textContent = p.desc;
-      $("#lb-idx", dlg).textContent = `${lbIndex + 1} / ${visibleList.length}`;
+      $("#lb-idx", dlg).textContent = `${idx + 1} / ${list.length}`;
       if (!dlg.open) dlg.showModal();
+      showSlide(idx, 0, true);
     }
-    function stopAuto() {
-      clearInterval(autoTimer);
-      autoTimer = null;
-      $("#lb-auto", dlg).textContent = "幻灯片播放";
-    }
-    $("#lb-prev", dlg).onclick = () => showLightbox(lbIndex - 1);
-    $("#lb-next", dlg).onclick = () => showLightbox(lbIndex + 1);
-    $("#lb-close", dlg).onclick = () => { stopAuto(); dlg.close(); };
-    $("#lb-auto", dlg).onclick = () => {
-      if (autoTimer) { stopAuto(); return; }
-      $("#lb-auto", dlg).textContent = "停止轮播";
-      autoTimer = setInterval(() => showLightbox(lbIndex + 1), 3600);
-    };
-    dlg.addEventListener("close", stopAuto);
-    dlg.addEventListener("click", (e) => {
-      if (e.target === dlg) { stopAuto(); dlg.close(); }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (!dlg.open) return;
-      if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
-      else if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
-    });
 
-    function renderGrid() {
-      visibleList = curCat === "全部" ? photos : photos.filter((p) => p.category === curCat);
-      $$("button", filters).forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === curCat)));
-      grid.innerHTML = visibleList
-        .map((p, idx) => {
-          const isWide = visibleList.length >= 5 && (idx === 0 || idx === 1);
-          return `<figure class="nature-card ${isWide ? "wide" : ""}" data-nidx="${idx}" tabindex="0" role="button" aria-label="查看大图：${p.title}">
-            <img src="${p.src}" alt="${p.title}" loading="lazy" />
-            <span class="nature-tag">${p.category}</span>
-            <figcaption class="nature-overlay">
-              <div class="nature-title">${p.title}</div>
-              <div class="nature-desc">${p.desc}</div>
-            </figcaption>
-          </figure>`;
-        })
-        .join("");
-      $$(".nature-card", grid).forEach((el) => {
-        const open = () => showLightbox(Number(el.dataset.nidx));
-        el.onclick = open;
-        el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+    function showSlide(nextIdx, dir = 1, instant = false) {
+      idx = (nextIdx + list.length) % list.length;
+      elapsed = 0;
+      pbar.style.width = "0%";
+      const p = list[idx];
+
+      // Preload neighbors silently for zero-lag transitions
+      const nextP = list[(idx + 1) % list.length];
+      if (nextP) { const pre = new Image(); pre.src = nextP.src; }
+
+      const apply = () => {
+        bgImg.src = p.src;
+        fgImg.src = p.src;
+        fgImg.alt = p.title;
+        $("#car-cat-badge", wrap).textContent = p.category;
+        $("#car-title", wrap).textContent = p.title;
+        $("#car-desc", wrap).textContent = p.desc;
+        $("#car-counter", wrap).textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+        fgImg.classList.remove("switching-next", "switching-prev");
+      };
+
+      if (instant || reduce.matches) {
+        apply();
+      } else {
+        fgImg.classList.add(dir >= 0 ? "switching-next" : "switching-prev");
+        setTimeout(apply, 140);
+      }
+
+      // Sync filmstrip active thumbnail & center it smoothly
+      const thumbs = $$(".car-thumb", filmstrip);
+      thumbs.forEach((t, ti) => {
+        const active = ti === idx;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+        if (active) {
+          const targetLeft = t.offsetLeft - filmstrip.clientWidth / 2 + t.clientWidth / 2;
+          filmstrip.scrollTo({ left: Math.max(0, targetLeft), behavior: instant ? "instant" : "smooth" });
+        }
       });
-      bindReveals();
     }
 
-    $$("button", filters).forEach((b) => {
-      b.onclick = () => { curCat = b.textContent; renderGrid(); };
+    function renderFilmstrip() {
+      filmstrip.innerHTML = list
+        .map((p, i) => `
+          <button type="button" class="car-thumb ${i === idx ? "active" : ""}" data-ti="${i}" role="option" aria-selected="${i === idx}" title="${p.title}">
+            <img src="${p.thumb || p.src}" alt="${p.title}" loading="lazy" />
+          </button>`)
+        .join("");
+      $$(".car-thumb", filmstrip).forEach((btn) => {
+        btn.onclick = () => {
+          const ti = Number(btn.dataset.ti);
+          showSlide(ti, ti >= idx ? 1 : -1);
+        };
+      });
+    }
+
+    // Category filter click
+    $$("button", filters).forEach((btn) => {
+      btn.onclick = () => {
+        curCat = btn.dataset.ncat;
+        $$("button", filters).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        list = curCat === "全部" ? allPhotos.slice() : allPhotos.filter((p) => p.category === curCat);
+        idx = 0;
+        renderFilmstrip();
+        showSlide(0, 1, true);
+      };
     });
-    renderGrid();
+
+    $("#car-prev", wrap).onclick = () => showSlide(idx - 1, -1);
+    $("#car-next", wrap).onclick = () => showSlide(idx + 1, 1);
+    $("#car-zoom-btn", wrap).onclick = () => showLightbox(idx);
+    $("#car-fg-wrap", wrap).onclick = () => showLightbox(idx);
+    playBtn.onclick = () => { playing = !playing; syncPlayBtn(); };
+
+    // Hover pause
+    stage.addEventListener("pointerenter", () => { hovering = true; });
+    stage.addEventListener("pointerleave", () => { hovering = false; });
+
+    // Touch / drag swipe support
+    let swipeX = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      swipeX = e.clientX;
+    }, { passive: true });
+    stage.addEventListener("pointerup", (e) => {
+      if (swipeX === null) return;
+      const dx = e.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 48) showSlide(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Lightbox controls
+    $("#lb-prev", dlg).onclick = () => showLightbox(idx - 1);
+    $("#lb-next", dlg).onclick = () => showLightbox(idx + 1);
+    $("#lb-close", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("keydown", (e) => {
+      if (dlg.open) {
+        if (e.key === "ArrowLeft") showLightbox(idx - 1);
+        else if (e.key === "ArrowRight") showLightbox(idx + 1);
+      }
+    });
+
+    // Smooth auto-play RAF progress loop (pauses off-screen, on hover, or when lightbox open)
+    let stageVisible = false;
+    new IntersectionObserver((entries) => {
+      stageVisible = entries[0]?.isIntersecting ?? false;
+    }, { threshold: 0.2 }).observe(stage);
+
+    function autoLoop(now) {
+      const dt = Math.min(120, now - lastTs);
+      lastTs = now;
+      if (playing && !hovering && !dlg.open && !document.hidden && stageVisible && list.length > 1) {
+        elapsed += dt;
+        pbar.style.width = `${Math.min(100, (elapsed / INTERVAL) * 100).toFixed(1)}%`;
+        if (elapsed >= INTERVAL) {
+          showSlide(idx + 1, 1);
+        }
+      }
+      requestAnimationFrame(autoLoop);
+    }
+
+    syncPlayBtn();
+    renderFilmstrip();
+    showSlide(0, 1, true);
+    requestAnimationFrame(autoLoop);
   }
 
-  // ---------------- 6. Interactive Live Software Preview Sandboxes (for detail page) ----------------
+  // ---------------- 9. Interactive Live Software Preview Sandboxes (detail page) ----------------
   window.mountInteractivePreview = function mountInteractivePreview(container, app) {
     if (!container || !app) return;
 
@@ -509,7 +816,8 @@
 
   // Run after main.js populates the DOM
   requestAnimationFrame(() => {
-    mountNatureGallery();
+    mountFxToggle();
+    mountNatureCarousel();
     bindCardTilt();
     bindReveals();
   });

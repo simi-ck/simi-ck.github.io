@@ -1,0 +1,3 @@
+# Keep raw unoptimized camera originals local only (optimized WebP lives in assets/img/nature/)
+pictures/
+.DS_Store
