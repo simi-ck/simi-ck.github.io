@@ -1,7 +1,7 @@
 // 将每个版本固定到公开的安装包快照，避免分支更新后页面读到其他版本。
 const installers = (() => {
   const repo = window.SITE.repo;
-  const revision = "b8f87f0d5be10fb4ffc2cc55e6b6fdaa1da95e7b";
+  const revision = "8070bd664c1c7d7e914bb0311aa06e255361621c";
   const raw = repo.replace("https://github.com/", "https://raw.githubusercontent.com/");
   const folder = (app) => app.id + "-v" + app.version;
   const filesPage = (app) => `${repo}/tree/${revision}/${folder(app)}`;

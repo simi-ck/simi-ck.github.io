@@ -277,7 +277,7 @@
     if (app.id === "cleandesk") {
       container.innerHTML = `<div class="live-sandbox">
         <div class="sb-bar">
-          <div class="sb-dots"><i></i><i></i><i></i><span class="sb-title">CleanDesk 1.1.0 · C++20 交互演示</span></div>
+          <div class="sb-dots"><i></i><i></i><i></i><span class="sb-title">CleanDesk 1.1.1 · C++20 交互演示</span></div>
           <div class="sb-tabs">
             <button type="button" class="sb-tab active" data-cdtab="monitor">系统总览与实时曲线</button>
             <button type="button" class="sb-tab" data-cdtab="disk">C++20 磁盘扫描</button>

@@ -7,7 +7,7 @@
 | 软件 | 这段实录 / 交互预览演示了什么 | 安装包 |
 | --- | --- | --- |
 | [URDF Viewer 1.1.0](https://simi-ck.github.io/project.html?id=urdfviewer) | 直接拖动机械臂末端实时求解逆运动学、双夹爪聚焦与工具轴旋转 | Ubuntu amd64 |
-| [CleanDesk 净盘大师 1.1.0](https://simi-ck.github.io/project.html?id=cleandesk) | 系统总览与实时曲线、C++20 磁盘扫描与系统服务开关交互预览 | Ubuntu amd64 |
+| [CleanDesk 净盘大师 1.1.1](https://simi-ck.github.io/project.html?id=cleandesk) | 系统总览与实时曲线、C++20 磁盘扫描与系统服务开关交互预览 | Ubuntu amd64 |
 | [AppImage & 压缩包安装器 2.0.0](https://simi-ck.github.io/project.html?id=appimage) | 拖入 `.AppImage` / `.tar.xz` / `.zip` 一键提取图标并集成到应用菜单 | Ubuntu amd64 / arm64 通用 |
 | [墨页 Moye 1.1.1](https://simi-ck.github.io/project.html?id=moye) | 五款东方护眼主题切换、即时 Markdown 排版与模拟导出 PDF | Ubuntu amd64 / arm64 压缩包 |
 | [Fairino Upgrader 1.5.0](https://simi-ck.github.io/project.html?id=fairino) | 用示例配置检查版本、选择机械臂、离线预览计划，未连接控制器 | Ubuntu amd64 和 arm64 通用、Apple 芯片 Mac |

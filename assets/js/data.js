@@ -76,7 +76,7 @@ window.SITE = {
       id: "cleandesk",
       name: "CleanDesk 净盘大师",
       title: "C++20 系统监控、磁盘分析与清理卸载工具",
-      version: "1.1.0",
+      version: "1.1.1",
       category: "系统工具",
       tags: ["Ubuntu", "清理", "磁盘分析", "C++20", "系统监控", "进程管理", "systemd", "Stacer", "卸载", "GPU"],
       summary: "集系统总览、60 秒实时资源曲线、进程/服务管理、16 线程磁盘旭日图与 18 模块垃圾清理于一体。",
@@ -93,10 +93,10 @@ window.SITE = {
       command: "cleandesk",
       files: [
         [
-          "cleandesk_1.1.0_amd64.deb",
+          "cleandesk_1.1.1_amd64.deb",
           "amd64",
-          211214,
-          "8313f29e3a4a1ab326ffe9beeea0c28e37e5fc3ec04453a82ecf76303c6f4ea0",
+          211610,
+          "42a088485021750f584fc77651fc0b93813605232c84f3b0e43bdfe66a08555a",
         ],
       ],
     },
