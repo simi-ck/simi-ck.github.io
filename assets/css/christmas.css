@@ -1,0 +1,177 @@
+/* simi-ck.github.io — Christmas Eve & Realistic Snowfall Atmosphere */
+
+/* ---------------- Multi-Layer Realistic Snowfall Canvas ---------------- */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9990;
+  pointer-events: none;
+}
+
+/* ---------------- Twinkling Fairy String Lights under Sticky Header ---------------- */
+.xmas-lights {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  overflow: hidden;
+  padding-inline: 10px;
+}
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2%;
+  right: -2%;
+  height: 10px;
+  border-bottom: 1.5px solid rgba(148, 180, 215, 0.28);
+  border-radius: 50%;
+}
+.xmas-bulb {
+  position: relative;
+  width: 8px;
+  height: 13px;
+  margin-top: 5px;
+  border-radius: 50% 50% 55% 55% / 40% 40% 60% 60%;
+  background: var(--bulb-col);
+  box-shadow:
+    0 0 8px var(--bulb-col),
+    0 2px 16px var(--bulb-col);
+  transform-origin: top center;
+  animation:
+    bulb-glow var(--bulb-dur, 2.4s) ease-in-out infinite alternate,
+    bulb-sway 4.5s ease-in-out infinite alternate;
+  animation-delay: var(--bulb-delay, 0s);
+}
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #334155;
+}
+@keyframes bulb-glow {
+  0% { opacity: 0.42; filter: brightness(0.8); }
+  100% { opacity: 1; filter: brightness(1.28); }
+}
+@keyframes bulb-sway {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
+/* ---------------- Subtle Frosted Ice Rim on Main Frosted-Glass Sections ---------------- */
+main > .section.wrap,
+main.detail.wrap {
+  box-shadow:
+    inset 0 1px 0 rgba(224, 244, 255, 0.42),
+    0 22px 60px rgba(2, 8, 22, 0.38);
+}
+
+/* ---------------- Festive Christmas Eve Greeting Pill in Hero ---------------- */
+.xmas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff6e5;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.72), rgba(217, 119, 6, 0.72));
+  border: 1px solid rgba(255, 224, 160, 0.52);
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.32);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.xmas-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 24px rgba(251, 191, 36, 0.45);
+}
+.xmas-pill-icon {
+  display: inline-block;
+  animation: xmas-bob 2.2s ease-in-out infinite;
+}
+@keyframes xmas-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-2px) rotate(5deg); }
+}
+
+/* ---------------- Floating Festive Celebration Tree Button (Bottom-Right above Top Orb) ---------------- */
+.xmas-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: linear-gradient(135deg, rgba(16, 85, 62, 0.88), rgba(185, 28, 28, 0.85));
+  border: 1px solid rgba(255, 228, 168, 0.55);
+  box-shadow: 0 10px 26px rgba(2, 8, 22, 0.42), 0 0 18px rgba(251, 191, 36, 0.25);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+.xmas-fab:hover {
+  transform: translateY(-3px) scale(1.09) rotate(-6deg);
+  box-shadow: 0 14px 30px rgba(2, 8, 22, 0.5), 0 0 26px rgba(251, 191, 36, 0.5);
+}
+.xmas-fab:active {
+  transform: scale(0.92);
+}
+
+/* Snow toggle button state in header */
+.snow-toggle-btn {
+  font-size: 16px;
+  color: #bae6fd !important;
+}
+.snow-toggle-btn.off {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+
+/* Festive banner toast enhancement */
+body.xmas-off .xmas-lights,
+body.xmas-off .snow-canvas {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .xmas-pill {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  .presence {
+    flex-wrap: wrap;
+  }
+  .xmas-fab {
+    right: 12px;
+    bottom: 64px;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas, .xmas-lights { display: none !important; }
+  .xmas-pill-icon { animation: none; }
+}
