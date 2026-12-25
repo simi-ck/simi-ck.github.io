@@ -39,7 +39,7 @@ test("news.json 结构合法且同时包含具身智能与大模型条目", () =
       assert.equal(item.category, category);
       assert.ok(item.title && item.title.length > 3, `标题异常: ${item.id}`);
       assert.match(item.url, /^https?:\/\//, `链接异常: ${item.url}`);
-      assert.ok(["paper", "media", "blog"].includes(item.kind), `类型异常: ${item.kind}`);
+      assert.ok(["paper", "media", "blog", "video"].includes(item.kind), `类型异常: ${item.kind}`);
       assert.match(item.published, /^\d{4}-\d{2}-\d{2}$/, `日期格式异常: ${item.published}`);
     }
   }

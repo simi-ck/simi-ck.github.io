@@ -14,6 +14,7 @@
     paper: "arXiv 论文",
     media: "公众号 · 资讯",
     blog: "官方博客",
+    video: "YouTube 视频",
   };
   const STATUS_LABELS = {
     rss_active: "已自动同步",
@@ -94,13 +95,14 @@
       .map((key) => {
         const items = issue[key] || [];
         const papers = items.filter((x) => x.kind === "paper").length;
-        const others = items.length - papers;
+        const videos = items.filter((x) => x.kind === "video").length;
+        const others = items.length - papers - videos;
         const tags = topTopics(items, 4);
         const active = state.track === key ? " active" : "";
         return `<button type="button" class="news-brief-card${active}" data-track="${key}" aria-pressed="${state.track === key}">
           <div class="news-brief-head">
             <span class="news-brief-title"><span class="news-dot" aria-hidden="true"></span>${DOMAIN_META[key].label}</span>
-            <span class="news-brief-stats">${items.length} 条 · 论文 ${papers} / 资讯 ${others}</span>
+            <span class="news-brief-stats">${items.length} 条 · 论文 ${papers} / 资讯 ${others}${videos ? ` / 视频 ${videos}` : ""}</span>
           </div>
           <p class="news-brief-text">${esc(issue.briefs?.[key] || DOMAIN_META[key].sub)}</p>
           <div class="news-brief-tags">${tags.map((t) => `<span class="news-mini-tag">#${esc(t)}</span>`).join("")}</div>
@@ -189,7 +191,7 @@
       <div class="news-card-meta">
         <div class="news-badges">
           <span class="news-badge news-badge-domain">${domainLabel}</span>
-          <span class="news-badge news-badge-kind">${kindLabel}</span>
+          <span class="news-badge news-badge-kind${item.kind === "video" ? " news-badge-video" : ""}">${kindLabel}</span>
         </div>
         <time class="news-date">${esc(item.published || "")}</time>
       </div>
@@ -206,7 +208,7 @@
         <div class="news-card-links">
           ${codeUrl ? `<a href="${esc(codeUrl)}" target="_blank" rel="noopener noreferrer">代码 ${outSvg}</a>` : ""}
           ${pdfUrl ? `<a href="${esc(pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF ${outSvg}</a>` : ""}
-          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">原文 ${outSvg}</a>` : ""}
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${item.kind === "video" ? "看视频" : "原文"} ${outSvg}</a>` : ""}
         </div>
       </div>
     </article>`;

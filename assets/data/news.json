@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:16",
+  "updated_at": "2026-12-25 17:29",
   "schedule": "每周一 09:00（北京时间）自动更新",
   "site_url": "https://simi-ck.github.io/#news",
   "sources": {
@@ -42,19 +42,19 @@
       },
       {
         "name": "YouTube · Boston Dynamics",
-        "type": "media"
+        "type": "video"
       },
       {
         "name": "YouTube · Unitree Robotics",
-        "type": "media"
+        "type": "video"
       },
       {
         "name": "YouTube · AI Explained",
-        "type": "media"
+        "type": "video"
       },
       {
         "name": "YouTube · Yannic Kilcher",
-        "type": "media"
+        "type": "video"
       }
     ],
     "wechat_watchlist": [
@@ -134,10 +134,10 @@
     {
       "week_id": "2026-W52",
       "date": "2026-12-25",
-      "updated_at": "2026-12-25 17:16",
+      "updated_at": "2026-12-25 17:29",
       "briefs": {
-        "embodied": "本期收录 16 条具身智能最新进展（arXiv/HF 论文 10 篇、资讯与博客 6 篇），重点聚焦 灵巧操作、人形机器人、多模态、具身前沿 等方向。",
-        "llm": "本期收录 16 条大模型最新进展（arXiv/HF 论文 10 篇、资讯与博客 6 篇），重点聚焦 AI Agent、多模态、大模型前沿、推理与后训练 等方向。"
+        "embodied": "本期收录 16 条具身智能最新进展（arXiv/HF 论文 7 篇、资讯与博客 5 篇、YouTube 视频 4 条），重点聚焦 灵巧操作、具身前沿、人形机器人、多模态 等方向。",
+        "llm": "本期收录 16 条大模型最新进展（arXiv/HF 论文 7 篇、资讯与博客 6 篇、YouTube 视频 3 条），重点聚焦 AI Agent、推理与后训练、大模型前沿、架构与效率 等方向。"
       },
       "embodied": [
         {
@@ -182,56 +182,6 @@
             "灵巧操作"
           ],
           "score": 15
-        },
-        {
-          "id": "arxiv:2612.41209",
-          "category": "embodied",
-          "kind": "paper",
-          "title": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
-          "summary": "Humanoids must coordinate locomotion, balance, and object manipulation throughout long-horizon tasks. To guide policy improvement and selection, simulation benchmarks must reveal differences in performance that…",
-          "source": "arXiv cs.RO",
-          "url": "https://arxiv.org/abs/2612.41209",
-          "pdf_url": "https://arxiv.org/pdf/2612.41209.pdf",
-          "code_url": "",
-          "authors": [
-            "Haoyin Fan",
-            "Yifan Zhang",
-            "Xu Yang",
-            "Zilong Huang"
-          ],
-          "published": "2026-12-25",
-          "timestamp": 1798129492,
-          "topics": [
-            "人形机器人",
-            "全身运控",
-            "灵巧操作"
-          ],
-          "score": 10
-        },
-        {
-          "id": "arxiv:2612.40796",
-          "category": "embodied",
-          "kind": "paper",
-          "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
-          "summary": "While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and…",
-          "source": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.40796",
-          "pdf_url": "https://arxiv.org/pdf/2612.40796.pdf",
-          "code_url": "",
-          "authors": [
-            "Zikang Zhou",
-            "Chantong Wang",
-            "Hongxin Chen",
-            "Liang Zhong"
-          ],
-          "published": "2026-12-24",
-          "timestamp": 1798111087,
-          "topics": [
-            "VLA / 具身策略",
-            "灵巧操作",
-            "世界模型"
-          ],
-          "score": 12
         },
         {
           "id": "arxiv:2612.41454",
@@ -361,33 +311,9 @@
           "score": 24
         },
         {
-          "id": "arxiv:2612.39800",
-          "category": "embodied",
-          "kind": "paper",
-          "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
-          "summary": "A bottom-up autoregressive model jointly generates geometry, articulation, and physical attributes for simulation-ready articulated 3D assets, with co-training on part-aware and simulation data, achieving…",
-          "source": "HF Daily Papers · ▲7",
-          "url": "https://arxiv.org/abs/2612.39800",
-          "pdf_url": "https://arxiv.org/pdf/2612.39800.pdf",
-          "code_url": "",
-          "authors": [
-            "Xinyu Lian",
-            "Jian Mao",
-            "Wanshui Gan",
-            "Jinghao Yan"
-          ],
-          "published": "2026-12-23",
-          "timestamp": 1797966000,
-          "topics": [
-            "Sim-to-Real"
-          ],
-          "upvotes": 7,
-          "score": 13
-        },
-        {
           "id": "rss:https://www.youtube.com/shorts/jEkPH-bhyNg",
           "category": "embodied",
-          "kind": "media",
+          "kind": "video",
           "title": "Happy Holidays from Boston Dynamics | 2026",
           "summary": "Happy Holidays, from our family to yours!",
           "source": "YouTube · Boston Dynamics",
@@ -428,7 +354,7 @@
         {
           "id": "rss:https://www.youtube.com/watch?v=icy5PYYiqi8",
           "category": "embodied",
-          "kind": "media",
+          "kind": "video",
           "title": "Atlas Doing End-to-End Work at HMGMA | Boston Dynamics",
           "summary": "Atlas recently completed another POC deployment at HMGMA, conducting full end to end sequencing workflows. For this pilot, Atlas was ingesting work from Manufacturing Execution Systems, finding and…",
           "source": "YouTube · Boston Dynamics",
@@ -465,7 +391,7 @@
         {
           "id": "rss:https://www.youtube.com/shorts/TLqau9UtSAY",
           "category": "embodied",
-          "kind": "media",
+          "kind": "video",
           "title": "Spot 🤝 Veho for Last Mile Delivery #bostondynamics",
           "summary": "Every day, millions of packages make the trip from a delivery vehicle to someone's front door. Boston Dynamics is partnering with Veho to explore what’s possible.",
           "source": "YouTube · Boston Dynamics",
@@ -483,7 +409,7 @@
         {
           "id": "rss:https://www.youtube.com/watch?v=-fgTYV2K5ZQ",
           "category": "embodied",
-          "kind": "media",
+          "kind": "video",
           "title": "Unitree RobotSkills: Fully Open-Sourced, Continuously Updated",
           "summary": "Unitree RobotSkills, Unitree’s open-source robot skill framework, supports robots including the R1-A7-D to fully autonomously complete a variety of tasks in open, complex real-world environments and…",
           "source": "YouTube · Unitree Robotics",
@@ -496,6 +422,62 @@
           "topics": [
             "人形机器人",
             "开源发布"
+          ],
+          "score": 7
+        },
+        {
+          "id": "rss:https://huggingface.co/blog/evaleval-eu-ai-office",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+          "summary": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-10",
+          "timestamp": 1796860800,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 4
+        },
+        {
+          "id": "rss:https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+          "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel…",
+          "source": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-08",
+          "timestamp": 1796684746,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 5
+        },
+        {
+          "id": "rss:https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Fantastic ML Discoveries and Where to Find Them",
+          "summary": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine…",
+          "source": "BAIR Blog",
+          "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-05",
+          "timestamp": 1796461200,
+          "topics": [
+            "人形机器人",
+            "VLA / 具身策略",
+            "推理与后训练"
           ],
           "score": 7
         }
@@ -604,7 +586,7 @@
           "kind": "paper",
           "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
           "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken…",
-          "source": "HF Daily Papers · ▲9",
+          "source": "HF Daily Papers · ▲16",
           "url": "https://arxiv.org/abs/2612.41291",
           "pdf_url": "https://arxiv.org/pdf/2612.41291.pdf",
           "code_url": "https://github.com/suyoumo/3DGameAgentBench",
@@ -619,82 +601,8 @@
           "topics": [
             "AI Agent"
           ],
-          "upvotes": 9,
-          "score": 17
-        },
-        {
-          "id": "arxiv:2612.41368",
-          "category": "llm",
-          "kind": "paper",
-          "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-          "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We…",
-          "source": "HF Daily Papers · ▲25",
-          "url": "https://arxiv.org/abs/2612.41368",
-          "pdf_url": "https://arxiv.org/pdf/2612.41368.pdf",
-          "code_url": "",
-          "authors": [
-            "Yingxin Li",
-            "Mingqiao Liu",
-            "Kaiyu Jiang",
-            "Yiyang Fan"
-          ],
-          "published": "2026-12-24",
-          "timestamp": 1798052400,
-          "topics": [
-            "AI Agent",
-            "开源发布"
-          ],
-          "upvotes": 25,
-          "score": 17
-        },
-        {
-          "id": "arxiv:2612.41332",
-          "category": "llm",
-          "kind": "paper",
-          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-          "summary": "A benchmark of 130 professional computer-aided design tasks shows that even the best multimodal large language model agents struggle to complete long-horizon workflows and meet professional assembly and manufacturing…",
-          "source": "HF Daily Papers · ▲6",
-          "url": "https://arxiv.org/abs/2612.41332",
-          "pdf_url": "https://arxiv.org/pdf/2612.41332.pdf",
-          "code_url": "https://github.com/wangyuchi369/CADFlow_Bench",
-          "authors": [
-            "Yuchi Wang",
-            "Xinyu Fang",
-            "Rongyao Fang",
-            "Tiancheng Gu"
-          ],
-          "published": "2026-12-24",
-          "timestamp": 1798052400,
-          "topics": [
-            "AI Agent",
-            "多模态"
-          ],
-          "upvotes": 6,
-          "score": 17
-        },
-        {
-          "id": "arxiv:2612.41441",
-          "category": "llm",
-          "kind": "paper",
-          "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
-          "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the…",
-          "source": "HF Daily Papers · ▲9",
-          "url": "https://arxiv.org/abs/2612.41441",
-          "pdf_url": "https://arxiv.org/pdf/2612.41441.pdf",
-          "code_url": "https://github.com/VVeiCao/RetakeBench",
-          "authors": [
-            "Wei Cao",
-            "Hao Zhang",
-            "Jiapeng Tang",
-            "Yuxuan Xue"
-          ],
-          "published": "2026-12-24",
-          "timestamp": 1798052400,
-          "topics": [
-            "多模态"
-          ],
-          "upvotes": 9,
-          "score": 17
+          "upvotes": 16,
+          "score": 19
         },
         {
           "id": "rss:https://openai.com/index/surprising-agent-behavior-in-eim1",
@@ -731,6 +639,24 @@
             "大模型前沿"
           ],
           "score": 2
+        },
+        {
+          "id": "rss:https://www.youtube.com/watch?v=VkgAyJrsYdA",
+          "category": "llm",
+          "kind": "video",
+          "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
+          "summary": "https://arxiv.org/abs/2611.37952 Abstract: Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention…",
+          "source": "YouTube · Yannic Kilcher",
+          "url": "https://www.youtube.com/watch?v=VkgAyJrsYdA",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-23",
+          "timestamp": 1797971175,
+          "topics": [
+            "架构与效率"
+          ],
+          "score": 5
         },
         {
           "id": "arxiv:2612.39578",
@@ -836,7 +762,7 @@
           "kind": "paper",
           "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
           "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states…",
-          "source": "HF Daily Papers · ▲54",
+          "source": "HF Daily Papers · ▲55",
           "url": "https://arxiv.org/abs/2612.32186",
           "pdf_url": "https://arxiv.org/pdf/2612.32186.pdf",
           "code_url": "",
@@ -853,8 +779,48 @@
             "多模态",
             "架构与效率"
           ],
-          "upvotes": 54,
-          "score": 22
+          "upvotes": 55,
+          "score": 23
+        },
+        {
+          "id": "rss:https://www.youtube.com/watch?v=7GZkLqD6qJg",
+          "category": "llm",
+          "kind": "video",
+          "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+          "summary": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays…",
+          "source": "YouTube · AI Explained",
+          "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-18",
+          "timestamp": 1797532747,
+          "topics": [
+            "人形机器人",
+            "推理与后训练",
+            "AI Agent"
+          ],
+          "score": 16
+        },
+        {
+          "id": "rss:https://www.youtube.com/watch?v=S402tNrNeg4",
+          "category": "llm",
+          "kind": "video",
+          "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+          "summary": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to…",
+          "source": "YouTube · AI Explained",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-07",
+          "timestamp": 1796658040,
+          "topics": [
+            "人形机器人",
+            "灵巧操作",
+            "AI Agent"
+          ],
+          "score": 9
         }
       ]
     }

@@ -491,16 +491,20 @@ def merge_and_rank(items: list[dict[str, Any]], max_per_category: int) -> dict[s
 
     result: dict[str, list[dict[str, Any]]] = {}
     for cat, bucket in grouped.items():
-        # 按「论文 + 资讯/博客」均衡排序，确保两个视角都有高质量内容
+        # 按「论文 + 资讯/博客 + YouTube 视频」均衡配额，避免视频被高频快讯挤出列表
         papers = [x for x in bucket if x["kind"] == "paper"]
-        articles = [x for x in bucket if x["kind"] != "paper"]
+        videos = [x for x in bucket if x["kind"] == "video"]
+        articles = [x for x in bucket if x["kind"] not in ("paper", "video")]
         papers.sort(key=lambda x: (x.get("score", 0), x.get("timestamp", 0)), reverse=True)
+        videos.sort(key=lambda x: (x.get("timestamp", 0), x.get("score", 0)), reverse=True)
         articles.sort(key=lambda x: (x.get("timestamp", 0), x.get("score", 0)), reverse=True)
 
-        target_papers = max_per_category // 2 + 2
-        selected = papers[:target_papers] + articles[: max_per_category - min(len(papers), target_papers)]
+        target_videos = min(len(videos), 4)
+        target_papers = min(len(papers), max(6, (max_per_category - target_videos) // 2 + 1))
+        target_articles = max(0, max_per_category - target_videos - target_papers)
+        selected = papers[:target_papers] + articles[:target_articles] + videos[:target_videos]
         if len(selected) < max_per_category:
-            rest = [x for x in papers[target_papers:] + articles if x not in selected]
+            rest = [x for x in papers[target_papers:] + articles[target_articles:] + videos[target_videos:] if x not in selected]
             selected.extend(rest[: max_per_category - len(selected)])
         selected.sort(key=lambda x: (x.get("timestamp", 0), x.get("score", 0)), reverse=True)
         result[cat] = selected[:max_per_category]
@@ -577,15 +581,17 @@ def build_fallback_briefs(grouped: dict[str, list[dict[str, Any]]]) -> dict[str,
     labels = {"embodied": "具身智能", "llm": "大模型"}
     for cat, items in grouped.items():
         papers = sum(1 for x in items if x["kind"] == "paper")
-        media = len(items) - papers
+        videos = sum(1 for x in items if x["kind"] == "video")
+        media = len(items) - papers - videos
         topic_counts: dict[str, int] = {}
         for x in items:
             for t in x.get("topics", []):
                 topic_counts[t] = topic_counts.get(t, 0) + 1
         top_topics = [k for k, _ in sorted(topic_counts.items(), key=lambda kv: kv[1], reverse=True)[:4]]
         topic_str = "、".join(top_topics) if top_topics else labels[cat]
+        video_part = f"、YouTube 视频 {videos} 条" if videos else ""
         briefs[cat] = (
-            f"本期收录 {len(items)} 条{labels[cat]}最新进展（arXiv/HF 论文 {papers} 篇、资讯与博客 {media} 篇），"
+            f"本期收录 {len(items)} 条{labels[cat]}最新进展（arXiv/HF 论文 {papers} 篇、资讯与博客 {media} 篇{video_part}），"
             f"重点聚焦 {topic_str} 等方向。"
         )
     return briefs
