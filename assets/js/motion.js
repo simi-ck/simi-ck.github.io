@@ -434,7 +434,7 @@
     let idx = 0;
     let playing = appearance.motion;
     let hovering = false;
-    const INTERVAL = 4600;
+    const INTERVAL = 2000;
     let elapsed = 0;
     let lastTs = performance.now();
 
