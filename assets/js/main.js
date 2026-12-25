@@ -6,7 +6,7 @@
   const { profile, software, repo } = site;
   const home = !!$("#hero");
   const page = home ? "" : "./";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const appearance = window.Appearance;
   const external = 'target="_blank" rel="noopener noreferrer"';
   const appIcon = (app) =>
     `<img class="app-icon" width="40" height="40" src="assets/img/projects/${app.id}.${app.id === "r1" ? "png" : "svg"}" alt="">`;
@@ -40,8 +40,9 @@
       <a class="brand" href="${page}#top" aria-label="simi-ck 首页"><img src="assets/img/favicon.svg?v=20261223" width="36" height="34" alt="">${profile.handle}</a>
       <div class="links" id="links">${nav.map(([id, title]) => `<a data-section="${id}" href="${page}#${id}">${title}</a>`).join("")}</div>
       <div class="nav-tools">
+        <button id="season-toggle" type="button" aria-haspopup="dialog" aria-controls="season-panel" aria-label="节日主题"></button>
         <button id="theme-toggle" class="icon-button" type="button"></button>
-        <a href="#contact" class="coffee-link" data-section="contact">${icon("coffee")}请我喝咖啡</a>
+        <a href="#contact" class="coffee-link" data-section="contact" aria-label="请我喝咖啡">${icon("coffee")}<span>请我喝咖啡</span></a>
         <button class="icon-button hamburger" type="button" id="menu-toggle" aria-controls="links" aria-expanded="false" aria-label="展开导航">${icon("menu")}</button>
       </div></nav>`;
     const root = document.documentElement;
@@ -113,7 +114,7 @@
   function support(app) {
     const methods = { wechat: "微信", alipay: "支付宝" };
     $("#contact").innerHTML = `<div class="support">
-      <img class="scene" fetchpriority="low" src="assets/img/rooftop.webp" width="2134" height="737" alt="">
+      <img class="scene" loading="lazy" fetchpriority="low" src="${appearance.rooftop}" width="2134" height="737" alt="">
       <div class="wrap support-inner">
         <h2 id="contact-title">交流与支持<span class="pixel">${pixel("heart")}</span></h2>
         <p>如果这些工具帮你省下了时间，欢迎请我喝杯咖啡。</p>
@@ -197,7 +198,7 @@
   }
 
   function about() {
-    $(".intro .glass").href = site.github;
+    $("#profile-link").href = site.github;
     $("#status").textContent = profile.status;
     $("#tagline").textContent = profile.tagline;
     $("#bio").innerHTML =
@@ -215,8 +216,9 @@
     let i = 0;
     const nextRole = () => {
       if (
-        reduce.matches ||
+        !appearance.motion ||
         document.hidden ||
+        $("dialog[open]") ||
         !role.getBoundingClientRect().width ||
         role.getBoundingClientRect().bottom < 0
       )
@@ -336,7 +338,7 @@
     const reveal = () =>
       screen.scrollIntoView({
         block: matchMedia("(max-width:850px)").matches ? "start" : "center",
-        behavior: reduce.matches ? "instant" : "smooth",
+        behavior: !appearance.motion ? "instant" : "smooth",
       });
     start.onclick = () => {
       play();
@@ -416,7 +418,7 @@
       </div>
       <div class="card-body">
         <div class="card-heading">
-          <h3><a href="${detailUrl(app)}">${app.name}</a></h3>
+          <h3><a href="${detailUrl(app)}">${appIcon(app)}${app.name}</a></h3>
           <span class="version">v${app.version}</span>
         </div>
         <p>${app.summary}</p>
@@ -425,7 +427,7 @@
           ${
             app.demo
               ? `<button type="button" data-video="${app.id}" aria-label="观看演示 · ${app.name}">${icon("play")}观看演示</button>`
-              : `<a href="${detailUrl(app)}#demos" aria-label="交互预览 · ${app.name}" style="color:var(--copy);">✦ 交互体验</a>`
+              : `<a href="${detailUrl(app)}#demos" aria-label="交互体验 · ${app.name}" style="color:var(--copy);"><span aria-hidden="true">✦</span> 交互体验</a>`
           }
           <a href="${detailUrl(app)}" aria-label="${app.name} 详情与下载">详情与下载 ${icon("next")}</a>
         </div>
@@ -469,12 +471,21 @@
         if (show) visible.push(cards[i]);
       });
       const count = visible.length;
+      const filtering = !!grid.dataset.count;
       grid.dataset.count = String(count);
       if (count === 7 || count === 5 || count === 1) {
+        // 奇数项首张横向展示。
         visible[0].classList.add("card-featured");
+      }
+      if (filtering && appearance.motion) {
+        visible.forEach((card, index) => {
+          card.animate?.([{ opacity: 0.38, translate: "0 8px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 230, delay: Math.min(index, 3) * 32, easing: "ease-out" });
+        });
       }
       $("#empty").hidden = count > 0;
       $("#count").textContent = `找到 ${count} 个软件项目`;
+      $("#project-count").textContent = String(count).padStart(2, "0");
     }
     buttons.forEach(
       (button) =>

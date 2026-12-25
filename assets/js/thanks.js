@@ -5,7 +5,7 @@
   if (!dialog) return;
   const $ = (s) => dialog.querySelector(s);
   const close = $(".dismiss");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const appearance = window.Appearance;
   const project = new URLSearchParams(location.search).get("id");
   const notes = {
     fairino: "小机器人把这次升级叫作「好心情 2.0」。",
@@ -57,17 +57,17 @@
   let scene, frame, last, started, touched, cat, quip;
   let direct = false;
   function paint(now) {
-    const t = reduced.matches ? 4.4 : Math.min((now - started) / 1000, 6);
+    const t = !appearance.motion ? 4.4 : Math.min((now - started) / 1000, 6);
     const tap = (now - touched) / 1000;
-    if (!last || now - last >= 32 || reduced.matches) {
+    if (!last || now - last >= 32 || !appearance.motion) {
       const energy = 7 + Math.round(93 * ease((t - 0.92) / 1.18));
       charge.style.setProperty("--power", energy + "%");
       power.textContent = energy + "%";
       poke.hidden = t < 3.7 || tap < 1.2;
-      scene(t, reduced.matches ? Infinity : tap, cat);
+      scene(t, !appearance.motion ? Infinity : tap, cat);
       last = now;
     }
-    if (!reduced.matches && (t < 6 || tap < 2.2)) frame = requestAnimationFrame(paint);
+    if (appearance.motion && (t < 6 || tap < 2.2)) frame = requestAnimationFrame(paint);
   }
   function play() {
     cancelAnimationFrame(frame);
@@ -134,7 +134,10 @@
   }
   window.addEventListener("hashchange", checkLink);
   checkLink();
-  reduced.addEventListener("change", () => {
+  let motion = appearance.motion;
+  window.addEventListener("appearancechange", () => {
+    if (motion === appearance.motion) return;
+    motion = appearance.motion;
     if (!reward.hidden) play();
   });
 

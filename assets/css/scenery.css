@@ -1,0 +1,323 @@
+/* 画面两端各保留一座地标，正文衬底与首尾两幅插画共用同一张背景。 */
+.world-backdrop .wb-layer.festival-view {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 28%;
+  transform: none;
+}
+.world-backdrop.is-festival {
+  background: #070f2e;
+}
+.world-backdrop.is-festival::after {
+  background: linear-gradient(180deg, #070b205e, #050d235c 52%, #020a1c91);
+}
+[data-theme="light"] .world-backdrop.is-festival::after {
+  background: linear-gradient(180deg, #111e4019, #29355d33 68%, #11224c52);
+}
+@media (min-width: 1500px) {
+  [data-season]:not([data-season="classic"]) :where(.support),
+  [data-season]:not([data-season="classic"]) #hero {
+    background: var(--season-view) left center / auto 100% no-repeat,
+      var(--season-view) right center / auto 100% no-repeat, #020926;
+  }
+  [data-season]:not([data-season="classic"]) #hero {
+    /* 以树顶星为缩放锚点。在超宽屏只显示两端，避免画面中央的桥出现两次。 */
+    --town-width: max(var(--art-height) * 1.777, 100% - 1410px);
+    background-size: var(--town-width) auto;
+    background-position: left 19.6%, right 12%;
+  }
+  [data-season]:not([data-season="classic"]) #hero .world-art {
+    mask: linear-gradient(90deg, transparent clamp(0px, (100vw - 1500px) / 6, 78px), black min(390px, (100vw - 1240px) / 2));
+  }
+  [data-season]:not([data-season="classic"]) #hero::before {
+    background: linear-gradient(90deg, #0308270d, #03082740 calc(50% - 740px),
+      #03082799 calc(50% - 650px), #0308277d calc(50% - 205px), transparent 53%);
+  }
+}
+@media (min-width: 2036px) {
+  [data-season]:not([data-season="classic"]) #hero .world-art {
+    mask: linear-gradient(90deg, transparent, black 18% 96%, transparent);
+  }
+  [data-season]:not([data-season="classic"]) .support::before {
+    background: linear-gradient(90deg, #02072129, #030b26b3 calc(50% - 714px), transparent 60%);
+  }
+}
+@media (max-width: 740px) {
+  .world-backdrop.is-festival::after { background: #040f295c; }
+}
+
+/* 把暖光引到导航、标题与展架，装饰不会占用卡片和搜索框的点击区域。 */
+[data-season="christmas"] .site-header {
+  background:
+    radial-gradient(ellipse 50% 240% at 8% -40%, #124b483d, transparent),
+    radial-gradient(ellipse 36% 270% at 94% -65%, #ad304332, transparent),
+    #080f23f5;
+  box-shadow: 0 1px #fcc6632b, 0 5px 24px #00092626;
+}
+[data-season="christmas"] #season-toggle {
+  border-color: #f4ba654f;
+  background: linear-gradient(110deg, #8c33275e, #d4744726);
+  color: #ffe7af;
+}
+[data-season="christmas"] #season-toggle:hover { border-color: #ffe298; }
+[data-season="christmas"] :is(.links a[aria-current], #season-toggle .ico-chevron) { color: #ffdc8d; }
+[data-season="christmas"] .links a[aria-current]::after {
+  background: #ffd978;
+  box-shadow: 0 0 12px #ffb0379c;
+}
+[data-season="christmas"] #open-card {
+  color: #fff5d1;
+  background: linear-gradient(115deg, #952534f7, #651829f5);
+  border-color: #ffd584dc;
+  box-shadow: inset 0 0 0 3px #741828, inset 0 0 0 4px #ffd18545, 0 4px 22px #0108227a;
+  padding-inline: 16px;
+}
+[data-season="christmas"] #open-card:hover {
+  box-shadow: inset 0 0 0 3px #791729, inset 0 0 0 4px #ffd18585, 0 0 24px #ffba4487;
+}
+[data-season="christmas"] main > .section.wrap,
+[data-season="christmas"] main.detail.wrap {
+  background-image: radial-gradient(ellipse 520px 155px at 0 0, #16887825, transparent),
+    radial-gradient(ellipse 420px 140px at 100% 0, #bf37441c, transparent);
+  border-top-color: #ffdca855;
+  box-shadow: inset 0 1px #fbfffc10, 0 14px 60px #030b2670;
+}
+[data-season="christmas"][data-theme="light"] main > .section.wrap,
+[data-season="christmas"][data-theme="light"] main.detail.wrap {
+  background-color: #f5f9fff0;
+  background-image: radial-gradient(ellipse 480px 110px at 0 0, #97dbc251, transparent),
+    radial-gradient(ellipse 430px 105px at 100% 0, #ffb69330, transparent);
+  border-top-color: #fff;
+}
+[data-season="christmas"] .card:hover {
+  border-color: color-mix(in srgb, #ffbd61 55%, var(--line));
+}
+[data-season="christmas"] .bottom {
+  background: linear-gradient(100deg, #092128, #060e22 42%, #161326);
+  border-top: 1px solid #ffd28430;
+}
+
+
+/* 卷过首屏和露台时，让窗边的近景过渡到背景远景。 */
+.scene-transition { position: relative; pointer-events: none; }
+.railway, [data-season="classic"] .scene-transition { display: none; }
+.footer { position: relative; }
+.scene-transition::before,
+[data-season]:not([data-season="classic"]) .footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(55vh, 480px);
+  background: linear-gradient(to bottom, #050e28 0, #050e28d9 17%, #08123269 68%, transparent);
+  pointer-events: none;
+}
+[data-season]:not([data-season="classic"]) .footer::before {
+  bottom: 100%;
+  top: auto;
+  transform: rotate(180deg);
+}
+@media (min-width: 1500px) {
+  [data-season]:not([data-season="classic"]) .support .scene {
+    object-position: center 22%;
+    max-width: 1840px;
+  }
+}
+@media (min-width: 1820px) {
+  [data-season]:not([data-season="classic"]) .support {
+    --sky-width: max(942px, 100vw - 1570px);
+    background-size: var(--sky-width) auto;
+    background-position: left 19.6%, right 11.6%;
+  }
+  [data-season="christmas"] #contact .support {
+    /* 露台本身已有月亮，压暗远景对应的小块天空。 */
+    background-image: radial-gradient(ellipse calc(var(--sky-width) * 0.09) calc(var(--sky-width) * 0.057)
+        at right calc(var(--sky-width) * 0.275) top 11.6%, #020926 0% 31%, transparent 95%),
+      var(--season-view), var(--season-view);
+    background-size: 100% 100%, var(--sky-width) auto, var(--sky-width) auto;
+    background-position: center, left 19.6%, right 11.6%;
+    background-repeat: no-repeat;
+  }
+}
+
+/* 微型蒸汽列车。轮轴、前灯、蒸汽均与车身等比缩放。 */
+[data-season="christmas"] .railway {
+  --engine: clamp(43px, 3.4vw, 64px);
+  display: block;
+  position: relative;
+  height: calc(var(--engine) + 13px);
+  margin-top: -14px;
+  padding-top: 1px;
+  overflow-x: clip;
+  background: url("../img/festivals/woodland.svg") center bottom 9px / auto calc(var(--engine) * 0.77) repeat-x,
+    linear-gradient(transparent, #040d28 14px, #071630 80%, #123459);
+}
+[data-season="christmas"] .scene-transition::before { top: 100%; }
+[data-season="christmas"] #open-card { z-index: 1; }
+.railway::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background:
+    linear-gradient(#daedff 0 2px, #80a2c7 2px 4px, transparent 4px 7px, #253958 7px 9px, #0b152a 9px),
+    repeating-linear-gradient(90deg, #27304a 0 11px, #9a655a 11px 22px, #633939 22px 26px, #27304a 26px 30px);
+}
+.express {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  height: var(--engine);
+  width: calc(var(--engine) * 5.375);
+  background: url("../img/festivals/express.svg") center / 100% no-repeat;
+  transform: translateX(15vw);
+  animation: express-crossing 26s linear -6s infinite;
+}
+.express::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 93%;
+  width: 4%;
+  height: 9%;
+  border-radius: 50%;
+  background: #fffdd5;
+  box-shadow: 3px 0 9px 2px #ffdc6a, 10px 0 22px 7px #ff9b4380;
+}
+.express::after {
+  content: "";
+  position: absolute;
+  top: 81%;
+  left: 67%;
+  width: 16%;
+  height: 6%;
+  background: #ffe4ac;
+  box-shadow: 0 1px #7e4043;
+  animation: drive-rod 0.67s linear infinite;
+}
+.express i {
+  pointer-events: none;
+  position: absolute;
+  left: 85%;
+  bottom: 92%;
+  width: 3.2%;
+  aspect-ratio: 1;
+  opacity: 0;
+  background: #e3faff;
+  clip-path: polygon(0 27%, 24% 27%, 24% 0, 72% 0, 72% 20%, 100% 20%, 100% 78%, 78% 78%, 78% 100%, 23% 100%, 23% 80%, 0 80%);
+  animation: chimney-steam 2s ease-out infinite;
+}
+.express i:nth-child(2) { animation-delay: -0.5s; }
+.express i:nth-child(3) { animation-delay: -1s; }
+.express i:nth-child(4) { animation-delay: -1.5s; }
+@keyframes express-crossing {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(calc(100vw + 40px), 0, 0); }
+}
+@keyframes chimney-steam {
+  0% { transform: translate(0, 0) scale(0.55); opacity: 0.9; }
+  25% { opacity: 0.63; }
+  100% { transform: translate(-800%, -290%) scale(2.6); opacity: 0; }
+}
+@keyframes drive-rod {
+  0%, 100% { transform: translateY(-100%); }
+  25% { transform: translateX(5%); }
+  50% { transform: translateY(100%); }
+  75% { transform: translateX(-5%); }
+}
+#hero.scene-paused + .scene-transition .express,
+#hero.scene-paused + .scene-transition .express::after,
+#hero.scene-paused + .scene-transition .express i { animation-play-state: paused; }
+@media (max-width: 740px) {
+  [data-season="christmas"] .railway { --engine: 35px; margin-top: -8px; }
+  .express { animation-duration: 14s; animation-delay: -6s; }
+}
+
+/* 小镇左侧的树与右侧的室内圣诞树分别响应，热区只覆盖画中的松树。 */
+@media (min-width: 1660px) {
+  [data-season="christmas"][data-motion="on"] #town-tree {
+    display: block;
+    position: absolute;
+    top: 11%;
+    left: 0;
+    height: 75%;
+    width: calc(var(--town-width) * 0.152);
+    border-radius: 42%;
+  }
+  #town-tree i {
+    position: absolute;
+    top: 12%;
+    left: 52%;
+    width: 68%;
+    aspect-ratio: 1;
+    margin: -34%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #fffddc, #ffcb4987 22%, transparent);
+    mix-blend-mode: screen;
+    animation: light-flicker 3.8s ease-in-out infinite;
+  }
+  #town-tree span { top: 26%; right: auto; left: 26%; }
+  #hero.scene-paused #town-tree i { animation-play-state: paused; }
+}
+
+.pendant {
+  transform-origin: 0 0;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.pendant g { filter: drop-shadow(0 1px 6px #ffbe4361); }
+.scene-paused .pendant { animation-play-state: paused; }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (min-width: 512px) and (max-width: 740px) {
+  [data-season="christmas"] #hero .intro { padding-top: 83px; }
+}
+@media (max-width: 511px) {
+  [data-season="christmas"] #hero .intro { padding-top: max(56px, 14vw); }
+}
+
+/* 页眉两端的冬青与正文两侧的慢雪，窄屏给操作区完整让位。 */
+@media (min-width: 1460px) {
+  [data-season="christmas"] .site-header::before,
+  [data-season="christmas"] .site-header::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(258px, (100% - 1320px) / 2);
+    height: 100%;
+    background: url("../img/festivals/bough.svg") left top / contain no-repeat;
+  }
+  [data-season="christmas"] .site-header::after {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+@media (min-width: 1200px) {
+  [data-season="christmas"][data-motion="on"] .is-festival .flurries {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+  [data-season="christmas"][data-motion="on"] .is-festival .flurries::before,
+  [data-season="christmas"][data-motion="on"] .is-festival .flurries::after {
+    content: "";
+    position: absolute;
+    width: max(4%, (100% - 1280px) / 2);
+    inset: -308px auto 0 0;
+    background: url("../img/festivals/flurries.svg") repeat;
+    opacity: 0.64;
+    animation: flurries 10s linear infinite;
+  }
+  [data-season="christmas"][data-motion="on"] .is-festival .flurries::after {
+    left: auto;
+    right: 0;
+    background-position: -71px 0;
+    animation-delay: -4.5s;
+    animation-duration: 12s;
+  }
+  body:has(dialog[open]) .world-backdrop .flurries::before,
+  body:has(dialog[open]) .world-backdrop .flurries::after { animation-play-state: paused; }
+}
+@keyframes flurries { to { transform: translateY(308px); } }

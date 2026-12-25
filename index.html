@@ -18,37 +18,44 @@
     <meta property="og:image" content="https://simi-ck.github.io/assets/img/workbench.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://simi-ck.github.io/" />
-    <link rel="preload" href="assets/img/workbench.webp" as="image" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261224d" />
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="assets/js/theme.js?v=20261224d"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261224d" />
-    <link rel="stylesheet" href="assets/css/impact.css?v=20261224d" />
-    <link rel="stylesheet" href="assets/css/motion.css?v=20261224h" />
-    <link rel="stylesheet" href="assets/css/christmas.css?v=20261224h" />
+    <script src="assets/js/festivals.js?v=20261225b"></script>
+    <script data-hero src="assets/js/theme.js?v=20261225b"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20261225b" />
+    <link rel="stylesheet" href="assets/css/impact.css?v=20261225b" />
+    <link rel="stylesheet" href="assets/css/motion.css?v=20261225b" />
+    <link rel="stylesheet" href="assets/css/seasons.css?v=20261225b" />
+    <link rel="stylesheet" href="assets/css/scenery.css?v=20261225b" />
     <script defer src="assets/js/data.js?v=20261224d"></script>
-    <script defer src="assets/js/icons.js?v=20261224d"></script>
-    <script defer src="assets/js/main.js?v=20261224d"></script>
+    <script defer src="assets/js/icons.js?v=20261225b"></script>
+    <script defer src="assets/js/main.js?v=20261225b"></script>
     <script defer src="assets/js/stats.js?v=20261224d"></script>
-    <script defer src="assets/js/thanks.js?v=20261224d"></script>
-    <script defer src="assets/js/motion.js?v=20261224h"></script>
-    <script defer src="assets/js/christmas.js?v=20261224h"></script>
+    <script defer src="assets/js/thanks.js?v=20261225b"></script>
+    <script defer src="assets/js/seasons.js?v=20261225b"></script>
+    <script defer src="assets/js/weather.js?v=20261225b"></script>
+    <script defer src="assets/js/postcard.js?v=20261225b"></script>
+    <script defer src="assets/js/motion.js?v=20261225b"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
     <header class="site-header" id="header"></header>
     <main id="main">
       <section id="hero" class="hero" aria-labelledby="name">
-        <img
-          class="scene"
-          src="assets/img/workbench.webp"
-          width="2079"
-          height="756"
-          alt=""
-          fetchpriority="high"
-        />
+        <div class="world-art" id="workshop">
+          <img class="scene" width="2079" height="756" alt="" fetchpriority="high" />
+          <noscript><img class="scene" src="assets/img/workbench.webp" alt="" /></noscript>
+          <div class="art-lights" aria-hidden="true"></div>
+          <button class="tree-button" id="shake-tree" type="button" aria-label="点亮圣诞树，洒下星雪">
+            <span>点亮圣诞树</span>
+          </button>
+        </div>
+        <button class="tree-button" id="town-tree" type="button" aria-label="点亮小镇的圣诞树，洒下星雪">
+          <i aria-hidden="true"></i><span>点亮小镇</span>
+        </button>
         <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="wrap intro">
+          <div id="season-greeting" hidden></div>
           <div class="presence"><span class="online"></span><span id="status">正在和 AI 结对编程</span></div>
           <h1 id="name">Kun Chen<span class="cursor" aria-hidden="true"></span></h1>
           <div class="roles">
@@ -59,6 +66,7 @@
             <a class="button primary" href="#projects">浏览软件 <span data-icon="down"></span></a>
             <a class="button glass" href="#gallery">自然视界</a>
             <a
+              id="profile-link"
               class="button glass"
               href="https://github.com/simi-ck"
               target="_blank"
@@ -67,11 +75,18 @@
             ></a>
           </div>
         </div>
+        <button type="button" id="open-card" aria-haspopup="dialog" hidden></button>
       </section>
+
+      <div class="scene-transition" aria-hidden="true">
+        <div class="railway">
+          <div class="express"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
 
       <section class="wrap section projects" id="projects" aria-labelledby="projects-title">
         <div class="section-top">
-          <h2 id="projects-title"><span class="pixel" data-pixel="box"></span>软件项目</h2>
+          <h2 id="projects-title"><span class="pixel" data-pixel="box"></span>软件项目<span id="project-count" aria-hidden="true"></span></h2>
           <div class="tools">
             <div class="filters" id="filters" role="group" aria-label="筛选项目"></div>
             <label class="search"

@@ -1,5 +1,7 @@
 # 主页插画
 
+[节日工作台与露台插画](season-art.md) · [八张节日风景和提示词](landscapes.md)
+
 以下五张像素插画由内置 imagegen 工具按下列提示词生成，转为 WebP 在本站使用。软件演示由实际运行的软件录制，图标来自安装包，收款码由站长提供。
 
 ## `assets/img/workbench.webp`

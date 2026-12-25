@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="64" viewBox="0 0 172 32" shape-rendering="crispEdges">
+  <defs>
+    <g id="axle">
+      <path fill="#0b122b" d="M-3-5h6v1h1v1h1v6H4v1H3v1h-6V4h-1V3h-1v-6h1v-1h1z"/>
+      <path fill="#a73338" d="M-2-4h4v1h1v1h1v4H3v1H2v1h-4V3h-1V2h-1v-4h1v-1h1z"/>
+      <path fill="#f89448" d="M-3-2h1v-1h4v1h1v1h-6zM-3 1h1v1h4V1h1v1H2v1h-4V2h-1z"/>
+      <path fill="#ffe49b" d="M-1-1h2v2h-2z"/>
+    </g>
+    <g id="window">
+      <path fill="#1b2544" d="M0 0h7v9H0z"/>
+      <path fill="#ffad42" d="M1 1h5v7H1z"/>
+      <path fill="#fff2af" d="M2 1h3v5H2z"/>
+      <path fill="#995744" d="M1 3h5v1H1z"/>
+    </g>
+    <g id="present">
+      <path fill="#401d3c" d="M-1 0H9v10H-1z"/>
+      <path fill="currentColor" d="M-1 0H9v2H-1zM0 3h8v6H0z"/>
+      <path fill="#ffcc4b" d="M3-1h2V9H3zM1-2h2v2H1zM5-2h2v2H5z"/>
+      <path fill="#ffee9d" d="M0 0h4v1H0zM3 4h1v4H3z"/>
+    </g>
+  </defs>
+  <!-- 客车 -->
+  <path fill="#12162c" d="M0 22h8v3H0zM47 23h17v2H47zM96 23h19v2H96zM2 7h49v20H2z"/>
+  <path fill="#146052" d="M4 8h45v15H4z"/>
+  <path fill="#349174" d="M4 8h45v2H4zm0 11h45v3H4z"/>
+  <path fill="#ffc665" d="M3 9h47v1H3zm0 10h47v1H3zm0 4h47v1H3z"/>
+  <path fill="#af2337" d="M1 6h51v3H1zM3 21h47v2H3z"/>
+  <path fill="#edfaff" d="M1 6h2V5h7V4h20v1h7V4h8v1h5v1h2v1H1z"/>
+  <path fill="#a9caf5" d="M4 7h14v1H4zm17 0h28v1H21zM8 8h3v1H8zm23 0h4v1h-4z"/>
+  <use href="#window" x="6" y="10"/><use href="#window" x="14" y="10"/>
+  <use href="#window" x="23" y="10"/><use href="#window" x="32" y="10"/><use href="#window" x="40" y="10"/>
+  <use href="#axle" x="11" y="27"/><use href="#axle" x="42" y="27"/>
+  <!-- 礼物车 -->
+  <use href="#present" x="61" y="11" color="#18b2ad"/><use href="#present" x="71" y="7" color="#ed3b44"/>
+  <use href="#present" x="86" y="9" color="#338cd9"/><use href="#present" x="94" y="12" color="#ffd58b"/>
+  <use href="#present" x="67" y="14" color="#4c9d61"/><use href="#present" x="77" y="11" color="#ffac42"/>
+  <use href="#present" x="88" y="14" color="#ee2e43"/>
+  <path fill="#19213b" d="M56 17h49v8h-2v2H58v-2h-2z"/>
+  <path fill="#af263e" d="M57 18h47v5H57z"/>
+  <path fill="#ff6e4e" d="M57 18h47v2H57z"/>
+  <path fill="#ffcf73" d="M57 23h47v1H57zm2-5h2v5h-2zm13 0h2v5h-2zm14 0h2v5h-2zm13 0h2v5h-2z"/>
+  <path fill="#e3f5ff" d="M56 17h14v1H56zm36 0h13v1H92zm6-1h5v1h-5z"/>
+  <use href="#axle" x="65" y="27"/><use href="#axle" x="96" y="27"/>
+  <!-- 机车 -->
+  <path fill="#151933" d="M108 4h22v7h15V6h-2V2h12v4h-2v5h5v2h2v8h4v5h-55V9h-1z"/>
+  <path fill="#ba263b" d="M110 5h18v16h-18z"/>
+  <path fill="#fe5f43" d="M110 5h18v3h-18zm0 12h18v3h-18z"/>
+  <path fill="#fff8e3" d="M107 4h2V3h5V2h9v1h6v1h2v1h-24z"/>
+  <path fill="#90b7dc" d="M108 5h22v1h-22zm3 1h4v1h-4z"/>
+  <use href="#window" x="112" y="8"/><use href="#window" x="120" y="8"/>
+  <path fill="#258274" d="M129 12h28v8h-28zM146 6h6v5h-6z"/>
+  <path fill="#55b99c" d="M129 13h27v2h-27zm17-6h2v4h-2z"/>
+  <path fill="#10465a" d="M129 17h28v3h-28z"/>
+  <path fill="#ffbc4d" d="M129 11h28v1h-28zm3 1h2v8h-2zm11 0h2v8h-2zm12 0h2v8h-2zM144 3h10v2h-10zm2 6h6v1h-6zM108 20h55v2h-55zM134 9h7v2h-7zm2-2h3v2h-3z"/>
+  <path fill="#ffef9b" d="M144 3h7v1h-7zm-8 4h1v3h-1zm-27 13h47v1h-47zM132 12h1v4h-1zm11 0h1v4h-1z"/>
+  <path fill="#e03c38" d="M108 22h55v2h-55zm54 2h2v2h2v2h2v1h2v2h-10v-2h2zM109 8h2v9h-2z"/>
+  <path fill="#c58533" d="M158 13h4v6h-4z"/>
+  <path fill="#fffab4" d="M159 14h4v4h-4z"/>
+  <use href="#axle" x="116" y="27"/><use href="#axle" x="129" y="27"/>
+  <use href="#axle" x="142" y="27"/><use href="#axle" x="155" y="27"/>
+</svg>

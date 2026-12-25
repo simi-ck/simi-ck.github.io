@@ -26,6 +26,45 @@ python3 -m http.server 8537 --bind 127.0.0.1
 
 正式站点使用 HTTPS。安装包校验使用浏览器的 Web Crypto API。本地测试请优先使用 127.0.0.1 或 localhost。要测试视频任意拖动，请使用支持字节范围请求的静态服务器或线上页面。
 
+## 节日主题
+
+点击右上角当前节日名或「节日主题」，可在日常工作台和八个节日场景中切换。默认按北京时间跟随节日。选择具体场景后，当前浏览器会记住这个选择，点击「跟随节日」即可恢复自动切换。停留在页面跨过午夜，或从后台切回页面，也会重新检查日期。
+
+| 场景 | 默认显示日期 | 线上预览 |
+| --- | --- | --- |
+| 圣诞季 | 12 月 20 至 26 日 | [雪夜工作台](https://simi-ck.github.io/?festival=christmas) |
+| 元旦 | 12 月 31 日至次年 1 月 3 日 | [跨年烟花](https://simi-ck.github.io/?festival=new-year) |
+| 春节 | 除夕至正月初七 | [梅花与红包](https://simi-ck.github.io/?festival=spring) |
+| 元宵 | 正月十五 | [水乡鱼灯](https://simi-ck.github.io/?festival=lantern) |
+| 端午 | 五月初五 | [龙舟竞渡](https://simi-ck.github.io/?festival=dragon-boat) |
+| 中秋 | 八月十五 | [桂树赏月](https://simi-ck.github.io/?festival=mid-autumn) |
+| 国庆 | 10 月 1 至 7 日，中秋当天优先展示中秋 | [长城晚霞](https://simi-ck.github.io/?festival=national) |
+| 万圣夜 | 10 月 31 日 | [南瓜与黑猫](https://simi-ck.github.io/?festival=halloween) |
+| 日常 | 其他日期 | [机械工坊](https://simi-ck.github.io/?festival=classic) |
+
+预览链接只覆盖当前访问的主题。项目详情页也可以加参数，例如 [春节版 URDF Viewer](https://simi-ck.github.io/project.html?id=urdfviewer&festival=spring)。要忽略已保存的主题并检查当天的自动选择，可以打开 [自动模式](https://simi-ck.github.io/?festival=auto)。
+
+- 圣诞季的礼物列车从工作台下方经过。点击圣诞树可以洒下星雪。窗口达到 1660 像素宽时，左侧小镇的树也可以点亮。每个场景都有三条祝福语，点击首图礼盒可以换一句或将当前贺卡保存为 1080 × 1260 的 PNG。贺卡与收款、感谢卡互相独立，图像在浏览器本地生成。
+- 每个节日有独立的风景背景，首页与详情页保持一致。在主题面板底部可用左右箭头切换实景照片，选择会按主题单独保存。点回转箭头恢复节日场景，日常模式下则恢复随滚动切换风景。
+- 页面动效可在主题面板内关闭。系统开启「减少动态效果」时，装饰动画和自动轮播默认停止，依然可以切换主题、操作图库和保存贺卡。
+- 农历使用[香港天文台公历与农历对照表](https://www.hko.gov.hk/en/gts/time/conversion.htm)中的 2020 至 2100 年日期，闰月不重复。这样能避免个别运行环境出现一天的误差，例如 [2027 年](https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt)春节为 2 月 6 日。超出对照表后使用浏览器的农历支持。页面运行时无须访问日历服务。
+
+### 维护与测试
+
+当前页面仍是纯静态站点，无构建步骤。在工程目录执行 `node --test tests/festivals.test.js` 可检查节日边界、跨年、重叠日期和图片资源。
+
+| 文件 | 用途 |
+| --- | --- |
+| `assets/js/festivals.js` | 场景名称、颜色、日期匹配、图片路径 |
+| `assets/js/theme.js` | 首屏预加载、手动偏好与自动换日 |
+| `assets/js/seasons.js`、`assets/css/seasons.css` | 主题面板、页头与插画布局、发光点位置 |
+| `assets/css/scenery.css`、`assets/js/motion.js` | [八套节日风景](docs/landscapes.md)、宽屏取景、列车与背景选择 |
+| `assets/js/weather.js` | 天气、烟花、雪橇和点击圣诞树的动画 |
+| `assets/js/postcard.js` | 明信片文案、绘制和本地保存 |
+| `assets/img/festivals/` | [插画、缩略图及提示词记录](docs/season-art.md) |
+
+更换节日日期时同时修改场景的 `dates` 显示文案和 `at()` 规则，并补充日期测试。修改脚本或样式表后，更新 `index.html` 与 `project.html` 中对应的版本参数。
+
 ## 更新内容
 
 - `assets/js/data.js` 维护个人资料、项目、支持平台、视频时长、章节和安装包。章节包含起始秒数、标题和操作说明。
@@ -52,7 +91,7 @@ python3 -m http.server 8537 --bind 127.0.0.1
 
 ## 安装包管理
 
-[downloads 分支](https://github.com/simi-ck/simi-ck.github.io/tree/downloads) 单独存放安装文件和每个版本的 SHA256SUMS。主页分支仅存放展示所需资源。下载地址固定到已验证的安装包提交。
+[downloads 分支](https://github.com/simi-ck/simi-ck.github.io/tree/downloads) 单独存放安装文件和每个版本的 SHA256SUMS。主页分支包含展示资源和 [Ubuntu APT 软件源](https://simi-ck.github.io/apt/)。下载地址固定到已验证的安装包提交。
 
 更新安装包时，先将新版本目录和校验值提交到 `downloads`，再将 `assets/js/downloads.js` 里的 `revision` 指向包含全部展示版本的提交。更新 `data.js` 中的版本号、原文件名、架构、字节数和 SHA-256。Folio 分卷的最后一个字段记录每卷的字节上限。
 

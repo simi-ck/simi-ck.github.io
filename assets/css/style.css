@@ -573,7 +573,7 @@ h3 {
   min-height: 100svh;
 }
 
-/* 三款桌面软件 */
+/* 软件项目 */
 .section {
   padding-block: 54px 64px;
 }
@@ -1475,21 +1475,31 @@ h3 {
 }
 .others {
   border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: 32px;
-  gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 28px 0;
+  gap: 12px;
 }
 .others a {
   display: flex;
-  gap: 13px;
   align-items: center;
-  font-size: 17px;
+  gap: 11px;
+  padding: 13px 14px;
+  font-size: 16px;
   font-weight: 600;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
+.others a:hover { border-color: var(--accent); }
 .others .app-icon {
   width: 32px;
+  height: 32px;
+  flex: none;
+}
+.others .ico { margin-left: auto; }
+@media (max-width: 1000px) {
+  .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .missing {
   padding: 90px 0;
@@ -1717,20 +1727,6 @@ h3 {
   .grid {
     grid-template-columns: 1fr;
     gap: 18px;
-  }
-  .card {
-    flex-direction: row;
-  }
-  .cover {
-    width: 39%;
-    flex: none;
-  }
-  .cover img {
-    height: 100%;
-    object-fit: cover;
-    aspect-ratio: auto;
-    position: absolute;
-    inset: 0;
   }
   .card-body {
     padding: 17px 20px 12px;
@@ -2158,16 +2154,7 @@ h3 {
   .command code {
     font-size: 12px;
   }
-  .others {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .others a {
-    font-size: 16px;
-  }
-  .others .ico {
-    margin-left: auto;
-  }
+  .others { grid-template-columns: minmax(0, 1fr); }
   .requirement,
   .notice {
     font-size: 14px;

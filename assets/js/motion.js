@@ -5,111 +5,106 @@
   "use strict";
   const $ = (s, b = document) => b.querySelector(s);
   const $$ = (s, b = document) => [...b.querySelectorAll(s)];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const appearance = window.Appearance;
 
-  let fxEnabled = true;
-  try {
-    if (localStorage.getItem("fx") === "off") fxEnabled = false;
-  } catch {}
-
-  // ---------------- 1. World-Famous Scenic Wallpaper Backdrop + Floating Switcher Dock ----------------
+  // 日常随滚动切换实景，节日优先显示对应的像素全景。每个主题独立记住手动选片。
   function mountWorldBackdrops() {
-    const list = window.SITE?.backdrops || [];
-    if (!list.length) return;
+    const photos = window.SITE?.backdrops || [];
+    if (!photos.length) return;
 
-    const bgWrap = document.createElement("div");
-    bgWrap.className = "world-backdrop";
-    bgWrap.setAttribute("aria-hidden", "true");
-    bgWrap.innerHTML = `<img class="wb-layer active" alt="" /><img class="wb-layer" alt="" />`;
-    document.body.prepend(bgWrap);
-
-    const layers = $$(".wb-layer", bgWrap);
-    let activeLayer = 0;
-    let curIdx = 0;
-    let autoScrollSync = true;
-    try {
-      const saved = localStorage.getItem("world_bg_idx");
-      if (saved !== null && list[Number(saved)]) {
-        curIdx = Number(saved);
-        autoScrollSync = false;
-      }
-    } catch {}
-
-    // Floating compact bottom-left switcher dock
+    const background = document.createElement("div");
+    background.className = "world-backdrop";
+    background.setAttribute("aria-hidden", "true");
+    background.innerHTML = '<img class="wb-layer" alt=""><img class="wb-layer" alt="">';
+    const snow = document.createElement("div");
+    snow.className = "flurries";
+    background.append(snow);
+    document.body.prepend(background);
+    const layers = $$(".wb-layer", background);
     const dock = document.createElement("div");
     dock.className = "world-dock";
     dock.innerHTML = `
-      <span class="world-dock-label" id="wd-label">🌍 ${list[curIdx].place}</span>
+      <span class="world-dock-label" id="wd-label" aria-live="polite"></span>
       <button type="button" class="world-dock-btn" id="wd-prev" title="上一处世界风景" aria-label="上一处世界风景">‹</button>
       <button type="button" class="world-dock-btn" id="wd-next" title="下一处世界风景" aria-label="下一处世界风景">›</button>
-      <button type="button" class="world-dock-btn ${autoScrollSync ? "active" : ""}" id="wd-auto" title="随滚动自动切换风景" aria-label="随滚动自动切换风景">⟳</button>`;
-    document.body.append(dock);
+      <button type="button" class="world-dock-btn" id="wd-auto">${icon("refresh")}</button>`;
+    $("#scenery").append(dock);
+    const auto = $("#wd-auto", dock);
+    const label = $("#wd-label", dock);
+    let active = 0, selected, sceneId, requested, key;
 
-    const labelEl = $("#wd-label", dock);
-    const autoBtn = $("#wd-auto", dock);
-
-    function applyBackdrop(nextIdx, persist = false) {
-      nextIdx = (nextIdx + list.length) % list.length;
-      if (nextIdx === curIdx && layers[activeLayer].getAttribute("src")) return;
-      curIdx = nextIdx;
-      const item = list[curIdx];
-      const nextLayer = 1 - activeLayer;
-      const img = layers[nextLayer];
-
-      const commit = () => {
-        layers[activeLayer].classList.remove("active");
+    function display(src, festive) {
+      if (src === requested) return;
+      requested = src;
+      // 只复用未显示的图层。快速切换时，不让旧请求的回调覆盖新场景。
+      const next = 1 - active;
+      const img = layers[next];
+      img.onload = () => {
+        if (requested !== src) return;
+        background.classList.toggle("is-festival", festive);
+        layers[active].classList.remove("active");
+        img.classList.toggle("festival-view", festive);
         img.classList.add("active");
-        activeLayer = nextLayer;
-        labelEl.textContent = `🌍 ${item.place}`;
+        active = next;
       };
-      if (img.getAttribute("src") === item.src) {
-        commit();
-      } else {
-        img.onload = commit;
-        img.src = item.src;
-      }
-      // Preload next landmark silently
-      const pre = new Image();
-      pre.src = list[(curIdx + 1) % list.length].src;
-      if (persist) {
-        try { localStorage.setItem("world_bg_idx", String(curIdx)); } catch {}
-      }
+      img.onerror = () => {
+        if (requested === src && festive) display(photos[0].src, false);
+      };
+      img.src = src;
     }
 
-    // Initialize first layer immediately
-    layers[0].src = list[curIdx].src;
-    labelEl.textContent = `🌍 ${list[curIdx].place}`;
-    const preNext = new Image();
-    preNext.src = list[(curIdx + 1) % list.length].src;
-
-    $("#wd-prev", dock).onclick = () => {
-      autoScrollSync = false;
-      autoBtn.classList.remove("active");
-      applyBackdrop(curIdx - 1, true);
-    };
-    $("#wd-next", dock).onclick = () => {
-      autoScrollSync = false;
-      autoBtn.classList.remove("active");
-      applyBackdrop(curIdx + 1, true);
-    };
-    autoBtn.onclick = () => {
-      autoScrollSync = !autoScrollSync;
-      autoBtn.classList.toggle("active", autoScrollSync);
-      if (autoScrollSync) {
-        try { localStorage.removeItem("world_bg_idx"); } catch {}
-        syncByScroll();
-      }
-    };
-
-    // Gently shift world landmark as user scrolls across major page sections
-    function syncByScroll() {
-      if (!autoScrollSync) return;
+    function scrollIndex() {
+      if (!appearance.motion) return 0;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const frac = Math.min(0.999, Math.max(0, window.scrollY / max));
-      const target = Math.floor(frac * list.length);
-      if (target !== curIdx) applyBackdrop(target, false);
+      const progress = Math.min(0.999, Math.max(0, window.scrollY / max));
+      return Math.floor(progress * photos.length);
     }
-    window.addEventListener("scroll", syncByScroll, { passive: true });
+
+    function sync() {
+      if (sceneId !== appearance.id) {
+        sceneId = appearance.id;
+        key = sceneId === "classic" ? "world_bg_idx" : `world_bg_idx_${sceneId}`;
+        selected = null;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved !== null && photos[Number(saved)]) selected = Number(saved);
+        } catch {}
+      }
+      const place = Festivals.scenes[sceneId].place;
+      const follows = selected === null;
+      const festive = follows && !!place;
+      const item = festive ? { src: Festivals.landscape(sceneId), place } : photos[selected ?? scrollIndex()];
+      if (item.src !== requested) {
+        label.textContent = item.place;
+        display(item.src, festive);
+      }
+      auto.disabled = festive;
+      auto.title = place ? `${festive ? "当前节日背景" : "恢复节日背景"} · ${place}` : "随滚动自动切换风景";
+      auto.setAttribute("aria-label", auto.title);
+      auto.setAttribute("aria-pressed", String(follows));
+      auto.classList.toggle("active", follows);
+    }
+
+    function choose(index) {
+      selected = index;
+      try {
+        if (index === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, String(index));
+      } catch {}
+      sync();
+    }
+    function step(direction) {
+      const start = Festivals.landscape(sceneId) ? (direction > 0 ? -1 : 0) : scrollIndex();
+      choose(((selected ?? start) + direction + photos.length) % photos.length);
+    }
+    $("#wd-prev", dock).onclick = () => step(-1);
+    $("#wd-next", dock).onclick = () => step(1);
+    auto.onclick = () => choose(selected === null && sceneId === "classic" ? scrollIndex() : null);
+    window.addEventListener("scroll", () => {
+      if (sceneId === "classic" && selected === null && appearance.motion && requested !== photos[scrollIndex()].src) sync();
+    }, { passive: true });
+    window.addEventListener("appearancechange", sync);
+    sync();
   }
 
   // ---------------- 2. Top Reading Progress Ribbon + Orbital Back-to-Top Button ----------------
@@ -129,10 +124,11 @@
     </svg>
     <span>↑</span>`;
   document.body.append(topOrb);
-  topOrb.onclick = () => window.scrollTo({ top: 0, behavior: reduce.matches ? "instant" : "smooth" });
+  topOrb.onclick = () => window.scrollTo({ top: 0, behavior: !appearance.motion ? "instant" : "smooth" });
 
   function updateScrollWidgets() {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    topOrb.tabIndex = window.scrollY > 280 ? 0 : -1;
     const ratio = Math.min(1, Math.max(0, window.scrollY / max));
     bar.style.transform = `scaleX(${ratio})`;
     const fill = $("#orb-fill", topOrb);
@@ -167,10 +163,8 @@
   let fxRunning = false;
 
   function palette() {
-    const isLight = document.documentElement.dataset.theme === "light";
-    return isLight
-      ? ["#008e81", "#6366f1", "#0284c7", "#d97706", "#ec4899"]
-      : ["#69ecdd", "#ac9fff", "#38bdf8", "#ffd49b", "#f472b6"];
+    const scene = window.Festivals.scenes[appearance.id];
+    return [scene.accent, scene.glow, "#fff2c7", "#fff", "#ff7b82"];
   }
 
   function ensureFxLoop() {
@@ -197,7 +191,7 @@
   }
 
   function spawnClickBurst(x, y) {
-    if (!fxEnabled || reduce.matches) return;
+    if (!appearance.motion) return;
     const colors = palette();
 
     ripples.push({ x, y, r: 4, maxR: 58, alpha: 0.82, width: 2.3, color: colors[0] });
@@ -226,7 +220,7 @@
   // Gentle stardust mouse trail on pointer move
   let lastTrailTs = 0;
   function spawnTrailSpark(x, y) {
-    if (!fxEnabled || reduce.matches) return;
+    if (!appearance.motion) return;
     const now = performance.now();
     if (now - lastTrailTs < 34) return;
     lastTrailTs = now;
@@ -249,6 +243,11 @@
 
   function tickFx() {
     fxCtx.clearRect(0, 0, fxW, fxH);
+    if (!appearance.motion || document.hidden) {
+      ripples.length = particles.length = 0;
+      fxRunning = false;
+      return;
+    }
 
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
@@ -305,12 +304,12 @@
   }
 
   document.addEventListener("pointerdown", (e) => {
-    if (e.button === 2) return;
+    if (e.button !== 0 || e.target.closest("dialog, input, video")) return;
     spawnClickBurst(e.clientX, e.clientY);
   }, { passive: true });
 
   // ---------------- 4. Soft Desktop Pointer Halo + Stardust Trail ----------------
-  if (!reduce.matches && !matchMedia("(pointer: coarse)").matches) {
+  if (!matchMedia("(pointer: coarse)").matches) {
     const halo = document.createElement("div");
     halo.className = "cursor-halo";
     halo.setAttribute("aria-hidden", "true");
@@ -327,7 +326,7 @@
       }
     }
     document.addEventListener("pointermove", (e) => {
-      if (!fxEnabled) { halo.classList.remove("visible"); return; }
+      if (!appearance.motion) { halo.classList.remove("visible"); return; }
       tx = e.clientX;
       ty = e.clientY;
       if (cx < -500) { cx = tx; cy = ty; }
@@ -343,12 +342,12 @@
 
   // Magnetic pull on primary buttons
   function bindMagneticButtons() {
-    if (reduce.matches || matchMedia("(pointer: coarse)").matches) return;
+    if (matchMedia("(pointer: coarse)").matches) return;
     $$(".intro .button, .detail-head .button, .top-orb").forEach((el) => {
       if (el.dataset.magBound) return;
       el.dataset.magBound = "1";
       el.addEventListener("pointermove", (e) => {
-        if (!fxEnabled) return;
+        if (!appearance.motion) return;
         const r = el.getBoundingClientRect();
         const dx = ((e.clientX - r.left) / r.width - 0.5) * 10;
         const dy = ((e.clientY - r.top) / r.height - 0.5) * 8;
@@ -360,110 +359,23 @@
     });
   }
 
-  // FX toggle button in top nav bar
-  function mountFxToggle() {
-    const tools = $(".nav-tools");
-    if (!tools || $("#fx-toggle")) return;
-    const btn = document.createElement("button");
-    btn.id = "fx-toggle";
-    btn.type = "button";
-    btn.className = "icon-button fx-toggle-btn" + (fxEnabled ? "" : " off");
-    btn.textContent = "✦";
-    const sync = () => {
-      btn.classList.toggle("off", !fxEnabled);
-      btn.title = fxEnabled ? "网页动效已开启（点击关闭）" : "网页动效已关闭（点击开启）";
-      btn.setAttribute("aria-label", btn.title);
-    };
-    sync();
-    btn.onclick = () => {
-      fxEnabled = !fxEnabled;
-      try { localStorage.setItem("fx", fxEnabled ? "on" : "off"); } catch {}
-      sync();
-      if (fxEnabled) {
-        const r = btn.getBoundingClientRect();
-        spawnClickBurst(r.left + r.width / 2, r.top + r.height / 2);
-      }
-    };
-    tools.prepend(btn);
-  }
-
-  // ---------------- 5. Hero Ambient Firefly Canvas & Parallax ----------------
-  const hero = $("#hero");
-  if (hero && !reduce.matches) {
-    const canvas = document.createElement("canvas");
-    canvas.className = "hero-particles";
-    canvas.setAttribute("aria-hidden", "true");
-    hero.append(canvas);
-    const ctx = canvas.getContext("2d");
-    const scene = $(".scene", hero);
-    let W = 0, H = 0;
-    const pts = Array.from({ length: 34 }, (_, i) => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1.1 + Math.random() * 2.1,
-      vx: (Math.random() - 0.5) * 0.00022,
-      vy: -0.0001 - Math.random() * 0.00022,
-      phase: Math.random() * Math.PI * 2,
-      hue: i % 3 === 0 ? "#ac9fff" : "#69ecdd",
-    }));
-
-    function resize() {
-      const r = hero.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    let heroVisible = true;
-    new IntersectionObserver((entries) => {
-      heroVisible = entries[0]?.isIntersecting ?? true;
-    }).observe(hero);
-
-    let tick = 0;
-    function frame() {
-      if (heroVisible && !document.hidden && fxEnabled) {
-        tick += 0.018;
-        ctx.clearRect(0, 0, W, H);
-        for (const p of pts) {
-          p.x = (p.x + p.vx + 1) % 1;
-          p.y = (p.y + p.vy + 1) % 1;
-          const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(tick + p.phase));
-          ctx.beginPath();
-          ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.hue;
-          ctx.globalAlpha = alpha;
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-
-    if (scene) {
-      hero.addEventListener("pointermove", (e) => {
-        if (!fxEnabled) return;
-        const r = hero.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - 0.5;
-        const dy = (e.clientY - r.top) / r.height - 0.5;
-        scene.style.transform = `scale(1.04) translate3d(${(-dx * 14).toFixed(1)}px, ${(-dy * 8).toFixed(1)}px, 0)`;
-      }, { passive: true });
-      hero.addEventListener("pointerleave", () => { scene.style.transform = ""; });
-    }
-  }
+  window.addEventListener("appearancechange", () => {
+    if (appearance.motion) return;
+    $(".cursor-halo")?.classList.remove("visible");
+    $$("[data-mag-bound], .card.tilting").forEach((el) => {
+      el.style.transform = "";
+      el.classList.remove("tilting");
+    });
+  });
 
   // ---------------- 6. 3D Magnetic Tilt + Cursor Spotlight on Project Cards ----------------
   function bindCardTilt() {
-    if (reduce.matches || matchMedia("(pointer: coarse)").matches) return;
+    if (matchMedia("(pointer: coarse)").matches) return;
     $$(".card").forEach((card) => {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = "1";
       card.addEventListener("pointermove", (e) => {
-        if (!fxEnabled) return;
+        if (!appearance.motion) return;
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left;
         const y = e.clientY - r.top;
@@ -484,8 +396,8 @@
 
   // ---------------- 7. Scroll-Triggered Reveal Observer ----------------
   function bindReveals() {
-    const items = $$(".card, .nature-carousel, .features > div, .live-sandbox, .stats-board");
-    if (reduce.matches || !("IntersectionObserver" in window)) {
+    const items = $$(".card, .nature-carousel, .features > div, .live-sandbox, .stats-board, .terminal");
+    if (!appearance.motion || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("revealed"));
       return;
     }
@@ -498,7 +410,7 @@
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 36px 0px" },
     );
     items.forEach((el, idx) => {
       if (!el.classList.contains("reveal")) {
@@ -520,7 +432,7 @@
     let curCat = "全部";
     let list = allPhotos.slice();
     let idx = 0;
-    let playing = !reduce.matches;
+    let playing = appearance.motion;
     let hovering = false;
     const INTERVAL = 4600;
     let elapsed = 0;
@@ -586,6 +498,7 @@
     document.body.append(dlg);
 
     function syncPlayBtn() {
+      updateLoop();
       playBtn.textContent = playing ? "⏸ 暂停轮播" : "▶ 自动轮播";
     }
 
@@ -604,7 +517,9 @@
       showSlide(idx, 0, true);
     }
 
+    let slideTimer;
     function showSlide(nextIdx, dir = 1, instant = false) {
+      clearTimeout(slideTimer);
       idx = (nextIdx + list.length) % list.length;
       elapsed = 0;
       pbar.style.width = "0%";
@@ -624,11 +539,11 @@
         fgImg.classList.remove("switching-next", "switching-prev");
       };
 
-      if (instant || reduce.matches) {
+      if (instant || !appearance.motion) {
         apply();
       } else {
         fgImg.classList.add(dir >= 0 ? "switching-next" : "switching-prev");
-        setTimeout(apply, 140);
+        slideTimer = setTimeout(apply, 140);
       }
 
       const thumbs = $$(".car-thumb", filmstrip);
@@ -638,7 +553,7 @@
         t.setAttribute("aria-selected", String(active));
         if (active) {
           const targetLeft = t.offsetLeft - filmstrip.clientWidth / 2 + t.clientWidth / 2;
-          filmstrip.scrollTo({ left: Math.max(0, targetLeft), behavior: instant ? "instant" : "smooth" });
+          filmstrip.scrollTo({ left: Math.max(0, targetLeft), behavior: instant || !appearance.motion ? "instant" : "smooth" });
         }
       });
     }
@@ -672,22 +587,30 @@
     $("#car-prev", wrap).onclick = () => showSlide(idx - 1, -1);
     $("#car-next", wrap).onclick = () => showSlide(idx + 1, 1);
     $("#car-zoom-btn", wrap).onclick = () => showLightbox(idx);
-    $("#car-fg-wrap", wrap).onclick = () => showLightbox(idx);
+    let lastSwipe = -Infinity;
+    $("#car-fg-wrap", wrap).onclick = () => {
+      if (performance.now() - lastSwipe > 360) showLightbox(idx);
+    };
     playBtn.onclick = () => { playing = !playing; syncPlayBtn(); };
 
-    stage.addEventListener("pointerenter", () => { hovering = true; });
-    stage.addEventListener("pointerleave", () => { hovering = false; });
+    stage.addEventListener("pointerenter", () => { hovering = true; updateLoop(); });
+    stage.addEventListener("pointerleave", () => { hovering = false; updateLoop(); });
 
     let swipeX = null;
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
+      // 触摸滑动后不触发同一次点击的大图。
       swipeX = e.clientX;
     }, { passive: true });
+    stage.addEventListener("pointercancel", () => { swipeX = null; });
     stage.addEventListener("pointerup", (e) => {
       if (swipeX === null) return;
       const dx = e.clientX - swipeX;
       swipeX = null;
-      if (Math.abs(dx) > 48) showSlide(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 48) {
+        lastSwipe = performance.now();
+        showSlide(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
     }, { passive: true });
 
     $("#lb-prev", dlg).onclick = () => showLightbox(idx - 1);
@@ -702,27 +625,38 @@
     });
 
     let stageVisible = false;
-    new IntersectionObserver((entries) => {
-      stageVisible = entries[0]?.isIntersecting ?? false;
-    }, { threshold: 0.2 }).observe(stage);
-
-    function autoLoop(now) {
-      const dt = Math.min(120, now - lastTs);
-      lastTs = now;
-      if (playing && !hovering && !dlg.open && !document.hidden && stageVisible && list.length > 1) {
-        elapsed += dt;
-        pbar.style.width = `${Math.min(100, (elapsed / INTERVAL) * 100).toFixed(1)}%`;
-        if (elapsed >= INTERVAL) {
-          showSlide(idx + 1, 1);
-        }
+    let autoplayFrame;
+    let motion = appearance.motion;
+    function updateLoop() {
+      cancelAnimationFrame(autoplayFrame);
+      if (playing && stageVisible && !hovering && !document.hidden && !document.querySelector("dialog[open]")) {
+        lastTs = performance.now();
+        autoplayFrame = requestAnimationFrame(autoLoop);
       }
-      requestAnimationFrame(autoLoop);
     }
-
-    syncPlayBtn();
+    function autoLoop(now) {
+      elapsed += Math.min(120, Math.max(0, now - lastTs));
+      lastTs = now;
+      pbar.style.width = `${Math.min(100, (elapsed / INTERVAL) * 100).toFixed(1)}%`;
+      if (elapsed >= INTERVAL) showSlide(idx + 1, 1);
+      autoplayFrame = requestAnimationFrame(autoLoop);
+    }
+    new IntersectionObserver(([entry]) => {
+      stageVisible = entry.isIntersecting;
+      updateLoop();
+    }, { threshold: 0.2 }).observe(stage);
+    const observer = new MutationObserver(updateLoop);
+    $$("dialog").forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ["open"] }));
+    document.addEventListener("visibilitychange", updateLoop);
+    window.addEventListener("appearancechange", () => {
+      if (motion === appearance.motion) return;
+      motion = appearance.motion;
+      playing = motion;
+      syncPlayBtn();
+    });
     renderFilmstrip();
     showSlide(0, 1, true);
-    requestAnimationFrame(autoLoop);
+    syncPlayBtn();
   }
 
   // ---------------- 9. Interactive Live Software Preview Sandboxes (detail page) ----------------
@@ -964,7 +898,6 @@
 
   requestAnimationFrame(() => {
     mountWorldBackdrops();
-    mountFxToggle();
     mountNatureCarousel();
     bindCardTilt();
     bindMagneticButtons();

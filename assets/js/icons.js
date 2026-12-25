@@ -1,5 +1,8 @@
 // 导航和按钮共用的线框图标。
 const icons = {
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18m-12 5 2 2 4-4"/>',
+  magic: '<path d="m10 5 2.2 6 5.8 2-5.8 2.2L10 21l-2.2-5.8L2 13l5.8-2zm8-3v6m-3-3h6m-2 12v4m-2-2h4"/>',
+  photo: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5 19 5-5 2 2 5-6 4 4"/>',
   refresh: '<path d="M20 5v5h-5M4 19v-5h5M5 9a7.5 7.5 0 0 1 13-2l2 3M4 14l2 3a7.5 7.5 0 0 0 13-2"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   close: '<path d="M6 6l12 12M6 18 18 6"/>',
@@ -35,6 +38,11 @@ function icon(id) {
 }
 
 const pixels = {
+  gift: '<path fill="#ff4757" d="M1 6h18v5H1zM2 11h16v8H2zM4 1h4v2H5v2h4V3h2v2h4V3h-3V1h4v1h1v4H3V2h1Z"/><path fill="#b42a47" d="M2 10h16v2H2zM16 12h2v7h-2z"/><path fill="#ffca4d" d="M8 6h4v13H8z"/><path fill="#fff498" d="M9 6h2v4H9z"/><path fill="#ff9b8a" d="M2 7h5v1H2z"/>',
+  tree: '<path fill="#bb7240" d="M8 15h4v5H8z"/><path fill="#1b9472" d="M8 4h4v2h2v2h2v2h-2v1h2v1h1v2h-2v1h2v1h2v2H1v-2h2v-1h2v-1H3v-2h1v-1h2v-1H4V8h2V6h2z"/><path fill="#78e8a1" d="M8 5h3v1H9v2H7v2H4V8h2V6h2zM6 11h3v1H7v2H3v-2h3zm-1 4h2v1H4v2H1v-2h4z"/><path fill="#ffd560" d="M9 0h2v2h2v1h-2v2H9V3H7V2h2zm1 12h2v2h-2zM6 15h2v2H6z"/><path fill="#ff5863" d="M12 8h2v2h-2zM6 11h2v2H6zm7 4h2v2h-2z"/>',
+  snow: '<path fill="#e3f8ff" d="M9 0h2v2h2v2h-2v4h2V6h2V3h2v2h2v2h-3v2h-3v2h3v2h3v2h-2v2h-2v-3h-2v-2h-2v4h2v2h-2v2H9v-2H7v-2h2v-4H7v2H5v3H3v-2H1v-2h3v-2h3V9H4V7H1V5h2V3h2v3h2v2h2V4H7V2h2z"/><path fill="#7acaff" d="M9 8h2v4H9z"/>',
+  star: '<path fill="#ffb749" d="M9 0h2v4h2v2h3v2h4v2h-4v2h-3v2h-2v5H9v-5H7v-2H4v-2H0V8h4V6h3V4h2Z"/><path fill="#fff4aa" d="M9 4h2v3h2v1h3v2h-4v1h-1v3H9v-3H8v-1H4V8h3V7h2z"/>',
+  lamp: '<path fill="#ffcf67" d="M9 0h2v3h3v2H6V3h3zM6 14h8v2h-3v3H9v-3H6z"/><path fill="#fa4541" d="M5 4h10v2h2v2h1v4h-2v2H4v-2H2V8h1V6h2z"/><path fill="#ff873e" d="M8 5h4v1h2v7H6V6h2z"/><path fill="#ffdf80" d="M9 6h2v7H9z"/>',
   chart: '<path fill="#49dfcc" d="M1 11h5v7H1zm13-9h5v16h-5z"/><path fill="#ac9bff" d="M7 7h5v11H7z"/><path fill="#aefff2" d="M1 11h5v2H1zm13-9h5v2h-5z"/><path fill="#e6dfff" d="M7 7h5v2H7z"/>',
   box: '<path d="M1 4h8v2h10v11H1z" fill="#247eae"/><path d="M1 2h7v2h10v3H2v6H1z" fill="#8feaff"/><path d="M3 7h17v4h-1v4h-1v2H1v-3h1v-4h1Z" fill="currentColor"/><path d="M3 7h17v2H3z" fill="#afffed"/>',
   pad: '<path d="M3 4h14v2h2v4h1v7h-4v-2h-2v-2H6v2H4v2H0v-7h1V6h2Z" fill="#a9a6ff"/><path d="M4 4h12v2H4z" fill="#e7d6ff"/><path fill="#241951" d="M5 6h2v2h2v2H7v2H5v-2H3V8h2zM13 9h2v2h-2zm3-2h2v2h-2z"/>',

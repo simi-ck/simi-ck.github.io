@@ -1,0 +1,669 @@
+/* 同一套导航和工作台，节日只改变插画、调色和细节。 */
+:root[data-season] {
+  --accent: var(--season-accent);
+  --mint: var(--season-accent);
+  --active: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --on-accent: #07142a;
+}
+:root[data-season][data-theme="light"] {
+  --accent: var(--season-light);
+  --on-accent: white;
+  --active: color-mix(in srgb, var(--accent) 11%, white);
+}
+:root { background: var(--bg); }
+::selection { background: var(--mint); color: #05102b; }
+.scroll-progress { background: linear-gradient(90deg, var(--mint), var(--season-glow)); }
+.site-header {
+  background: rgb(4 12 32 / 95%);
+  box-shadow: 0 1px 0 #a5caf819;
+}
+.nav {
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(12px, 2.1vw, 30px);
+}
+.brand { flex: none; white-space: nowrap; position: relative; }
+[data-season="christmas"] .brand::before {
+  content: "";
+  position: absolute;
+  width: 1.32em;
+  height: 0.94em;
+  left: -0.17em;
+  top: -0.34em;
+  pointer-events: none;
+  z-index: 1;
+  background: url("../img/festivals/hat.svg") center / contain no-repeat;
+  transform: rotate(-10deg);
+  transform-origin: bottom center;
+}
+[data-season="christmas"] .brand:hover::before { animation: hat-wave 0.6s ease; }
+@keyframes hat-wave {
+  35% { transform: rotate(7deg) translateY(-4px); }
+  65% { transform: rotate(-22deg) translateY(-2px); }
+}
+.links { justify-content: center; gap: clamp(18px, 2.6vw, 42px); }
+.links a[aria-current]::after { box-shadow: 0 0 14px var(--mint); }
+.nav-tools { gap: clamp(6px, 1vw, 14px); }
+#season-toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 11px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #c5dcff30;
+  background: #95adff10;
+  border-radius: 10px;
+}
+#season-toggle svg:first-child { width: 20px; height: 20px; }
+#season-toggle .ico-chevron { width: 14px; color: #c6cde2; }
+#season-toggle:hover { background: #94a0f224; border-color: var(--mint); }
+#season-toggle:hover svg:first-child { animation: wiggle 0.5s ease; }
+@keyframes wiggle {
+  30% { transform: rotate(-12deg) translateY(-3px); }
+  60% { transform: rotate(10deg); }
+}
+@media (min-width: 851px) and (max-width: 1080px) {
+  .nav { gap: 12px; }
+  .nav .links { gap: clamp(12px, 1.9vw, 18px); }
+  .links a { font-size: 14px; }
+  .nav-tools { gap: 5px; }
+  .brand { font-size: 21px; gap: 7px; }
+  .coffee-link { padding: 7px 10px; }
+}
+@media (min-width: 851px) and (max-width: 978px), (max-width: 515px) {
+  .coffee-link { width: 37px; height: 37px; padding: 0; justify-content: center; }
+  .coffee-link span { display: none; }
+}
+@media (max-width: 515px) {
+  .nav { gap: 4px; }
+  .nav-tools { gap: 4px; }
+  .nav-tools .icon-button { width: 34px; }
+  .coffee-link { border: 0; background: none; width: 34px; }
+  #season-toggle { padding: 0 8px; min-height: 34px; gap: 5px; font-size: 13px; }
+  #season-toggle svg:first-child { width: 17px; height: 18px; }
+}
+@media (max-width: 365px) {
+  #season-toggle span { display: none; }
+  #season-toggle { padding: 0 6px; }
+  .nav-tools { gap: 1px; }
+}
+
+/* 首屏的画布与光点保持插画的 11:4 比例。小屏在文字下方展示右侧的故事。 */
+#hero {
+  --art-height: clamp(462px, 36.364vw, 740px);
+  min-height: var(--art-height);
+  background: #020926;
+}
+.world-art {
+  position: absolute;
+  z-index: -4;
+  height: 100%;
+  aspect-ratio: 11 / 4;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#hero .world-art .scene {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  mask: none;
+  z-index: auto;
+}
+#hero::before {
+  background: linear-gradient(90deg, #02092360 0%, #02092538 30%, transparent 54%);
+}
+#hero::after {
+  height: 14%;
+  background: linear-gradient(transparent, #040c2473);
+  pointer-events: none;
+}
+
+#hero .stars i:nth-child(2) { left: 45%; top: 56%; }
+#hero .intro {
+  position: relative;
+  padding-block: 66px 38px;
+  pointer-events: none;
+}
+#hero .intro > * { width: fit-content; max-width: 100%; pointer-events: auto; }
+#hero h1 {
+  font-size: clamp(68px, 6.64vw, 104px);
+  font-weight: 700;
+  line-height: 1;
+  margin: 17px 0 16px -0.04em;
+  text-shadow: 0 2px 26px #061a4066;
+  letter-spacing: -0.061em;
+}
+#hero .cursor { width: 0.3em; height: 0.081em; }
+#hero .roles { font-size: clamp(19px, 1.74vw, 26px); }
+#hero .intro p { color: #cdd9f0; text-shadow: 0 1px 8px #020921; }
+#hero .actions { margin-top: clamp(22px, 2vw, 32px); gap: 12px; }
+#hero .button { min-height: 46px; border-radius: 11px; font-size: 15px; }
+#hero .glass { background: #11203ab8; border-color: #b8d6ff45; }
+#hero .glass:hover { border-color: var(--mint); background: #1a2e4c; }
+#hero .primary { background: linear-gradient(110deg, var(--mint), color-mix(in srgb, var(--mint), white 24%)); }
+#hero .primary:hover .ico-down { animation: nudge 0.85s ease infinite; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+#season-greeting {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 600 15px/1.5 var(--font);
+  color: var(--season-glow);
+  letter-spacing: 0.1em;
+}
+#season-greeting svg { width: 21px; height: 21px; filter: drop-shadow(0 0 7px #ffdc843a); }
+#season-greeting span {
+  font: 700 14px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.125em;
+}
+#season-greeting i { height: 1px; width: 28px; background: currentColor; opacity: 0.6; }
+#season-greeting:not([hidden]) ~ .presence {
+  margin-top: 25px;
+  color: #b2c6df;
+  font-size: 13px;
+}
+.garland {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(49%, 900px);
+  z-index: -1;
+}
+.lamp-light {
+  filter: drop-shadow(0 1px 4px currentColor) drop-shadow(0 1px 11px currentColor);
+  animation: lamp 3.2s infinite ease-in-out;
+}
+@keyframes lamp { 0%, 100% { opacity: 0.96; } 52% { opacity: 0.42; } }
+.art-lights { position: absolute; inset: 0; }
+.art-lights i {
+  position: absolute;
+  width: 2.4%;
+  aspect-ratio: 1;
+  margin: -1.2%;
+  background: radial-gradient(closest-side, #fffad9ff, #ffd25677 25%, #ff840000);
+  mix-blend-mode: screen;
+  animation: light-flicker 3.1s var(--phase) ease-in-out infinite;
+}
+.art-lights .blue { background: radial-gradient(closest-side, #cdffff, #18fcff88 22%, transparent); }
+.art-lights :is(.star, .halo) { width: 8%; margin: -4%; }
+.art-lights .halo { opacity: 0.32; background: radial-gradient(closest-side, #ff902955, transparent); }
+.art-lights .moon { width: 25%; margin: -12.5%; background: radial-gradient(closest-side, #ffd26550, transparent); }
+.art-lights .star::before,
+.art-lights .star::after {
+  content: "";
+  position: absolute;
+  inset: 5% 49%;
+  background: linear-gradient(transparent, #fffccc, transparent);
+  animation: glint 5.2s var(--phase) infinite;
+}
+.art-lights .star::after { inset: 49% 5%; }
+@keyframes glint {
+  0%, 55%, 85%, 100% { transform: rotate(0) scale(0); }
+  71% { transform: rotate(90deg) scale(1); }
+}
+@keyframes light-flicker {
+  0%, 100% { transform: scale(0.6); opacity: 0.16; }
+  42% { transform: scale(1.08); opacity: 0.92; }
+}
+.season-weather {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#open-card {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  right: max(4%, (100% - 1280px) / 2);
+  bottom: clamp(16px, 1.8vw, 30px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--season-glow) 62%, transparent);
+  color: #fff6de;
+  background: #0a1025d9;
+  box-shadow: 0 4px 25px #03071e6b, inset 0 0 20px #ffd18612;
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 600;
+}
+#open-card svg:first-child { width: 22px; height: 22px; animation: shake-gift 4.5s ease-in-out 1s infinite; }
+#open-card .ico { color: var(--season-glow); width: 16px; }
+#open-card:hover { color: white; transform: translateY(-3px); box-shadow: 0 0 24px #ffd37e59; }
+@keyframes shake-gift {
+  0%, 18%, 100% { transform: none; }
+  4%, 12% { transform: translateY(-3px) rotate(12deg); }
+  8% { transform: translateY(-3px) rotate(-12deg); }
+}
+@media (min-width: 2036px) {
+  #hero .world-art { right: calc(50% - 1018px); mask: linear-gradient(90deg, transparent, black 6% 98%, transparent); }
+  #hero .garland { left: calc(50% - 1018px); width: 1000px; }
+}
+@media (max-width: 1270px) {
+  #hero::before { background: linear-gradient(90deg, #020925ba 0%, #02103488 31%, transparent 57%); }
+  #hero .intro p { font-size: 16px; }
+  #hero .button { padding: 10px 17px; }
+}
+@media (min-width: 741px) and (max-width: 1070px) {
+  #hero { --art-height: clamp(360px, 43vw, 446px); }
+  #hero .intro { padding-block: 48px 24px; }
+  #hero h1 { font-size: clamp(54px, 6.9vw, 70px); margin-block: 13px 12px; }
+  #hero .roles { font-size: clamp(16px, 1.9vw, 19px); gap: 8px; }
+  #hero .intro p { font-size: clamp(13px, 1.5vw, 16px); }
+  #hero .button { font-size: 14px; gap: 7px; padding: 8px 13px; min-height: 42px; }
+  #hero .actions { gap: 9px; }
+  #hero::before { background: linear-gradient(90deg, #020925f0 0%, #020a2caf 35%, transparent 60%); }
+  #season-greeting { font-size: 13px; gap: 10px; }
+  #season-greeting span { font-size: 12px; }
+  #season-greeting:not([hidden]) ~ .presence { margin-top: 19px; }
+  #open-card { padding: 8px 10px; font-size: 13px; }
+}
+@media (max-width: 740px) {
+  #hero {
+    --art-height: min(61vw, 382px);
+    min-height: 0;
+    display: block;
+    padding-bottom: calc(var(--art-height) - 10px);
+  }
+  #hero .world-art { height: var(--art-height); right: -1%; }
+  #hero .stars i:nth-child(2) { left: 88%; top: 26%; }
+  #hero .art-lights { mask: linear-gradient(180deg, transparent, black 16%); }
+  #hero::before {
+    top: auto;
+    height: var(--art-height);
+    background: linear-gradient(180deg, #020926, transparent 16%);
+  }
+  #hero .intro { padding-block: clamp(52px, 12vw, 70px) 0; }
+  #hero h1 { font-size: clamp(51px, 14.5vw, 78px); margin-block: 14px 12px; }
+  #hero .roles { font-size: clamp(15px, 4.5vw, 20px); gap: 8px; }
+  #hero .intro p { max-width: 100%; font-size: clamp(12px, 3.75vw, 16px); margin-top: 8px; }
+  #hero .actions { gap: 8px; margin-top: 19px; }
+  #hero .button { min-height: 42px; font-size: 14px; gap: 7px; padding: 10px clamp(9px, 3.4vw, 18px); }
+  #hero .ico-github { width: 17px; height: 17px; }
+  #season-greeting { font-size: 13px; gap: 10px; }
+  #season-greeting span { font-size: clamp(11px, 3vw, 14px); }
+  #season-greeting svg { width: 17px; height: 17px; }
+  #season-greeting i { width: 21px; }
+  #season-greeting:not([hidden]) ~ .presence { margin-top: 18px; font-size: 12px; }
+  .garland { width: 100%; }
+  #open-card { bottom: 12px; font-size: 12px; gap: 6px; padding: 8px 10px; }
+  #open-card svg:first-child { width: 18px; height: 18px; }
+}
+@media (max-width: 375px) {
+  #hero .button { padding: 9px; font-size: 13px; gap: 5px; }
+  #hero .actions { gap: 6px; }
+  #hero .ico-out { display: none; }
+  #season-greeting { gap: 7px; font-size: 12px; }
+  #season-greeting span { letter-spacing: 0.08em; }
+}
+
+/* 软件展架 */
+#project-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  padding: 4px 7px;
+  color: var(--accent);
+  background: var(--active);
+  border-radius: 8px;
+  font: 600 13px/1.35 var(--mono);
+}
+.card-heading h3 { min-width: 0; }
+.card-heading h3 a { display: flex; align-items: center; gap: 10px; }
+.card-heading .app-icon { width: 1.4em; height: 1.4em; flex: none; }
+.card-featured .card-heading .app-icon { width: 1.55em; height: 1.55em; }
+.card-tags { margin-top: auto; }
+@media (max-width: 740px) {
+  .section-top .tools, .section-top .filters { width: 100%; min-width: 0; }
+  .section-top .tools { flex-wrap: wrap; }
+  .section-top .filters { overflow-x: auto; scrollbar-width: thin; }
+  #projects .filters { justify-content: space-between; gap: 2px; }
+  #projects .filters button { padding: 8px clamp(4px, 1.6vw, 12px); font-size: 13px; }
+  .section-top .search { width: 100%; }
+  .filters button:focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 367px) {
+  #projects .filters { flex-wrap: wrap; justify-content: start; gap: 2px; }
+}
+
+/* 主题选单。缩略图在第一次展开时请求。 */
+.season-dialog {
+  margin: auto;
+  position: fixed;
+  width: min(590px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--line));
+  box-shadow: 0 25px 110px #03081780;
+  background: radial-gradient(85% 60% at 100% 0, var(--active), transparent 80%), var(--surface);
+  color: var(--text);
+  scrollbar-width: thin;
+}
+.season-dialog[open] { animation: panel-in 0.26s cubic-bezier(.23,.9,.37,1.16) both; }
+.season-dialog::backdrop { background: #010718b3; backdrop-filter: blur(7px); }
+@keyframes panel-in {
+  from { opacity: 0; transform: scale(0.97) translateY(16px); }
+}
+.season-head, .season-row, .automatic, .setting-label, #fx-toggle, .world-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.season-head, .season-row { justify-content: space-between; }
+.season-head h2 { font-size: 22px; }
+.season-head button { width: 34px; height: 34px; }
+.season-head button:hover { background: var(--raised); }
+.automatic {
+  font-size: 15px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 15px;
+  background: var(--raised);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.automatic .ico-calendar { font-size: 17px; color: var(--accent); }
+.automatic span { margin-left: auto; font-size: 13px; color: var(--copy); }
+.automatic[aria-pressed="true"] { color: var(--accent); background: var(--active); border-color: var(--accent); }
+[data-season-choice] .ico-check {
+  background: var(--mint);
+  color: #111b37;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  stroke-width: 3px;
+  padding: 2px;
+  opacity: 0;
+}
+[data-season-choice][aria-pressed="true"] .ico-check { opacity: 1; }
+.automatic[aria-pressed="false"] .ico-check { display: none; }
+#preference-note { font-size: 13px; color: var(--copy); margin: 13px 0; }
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.season-grid button {
+  position: relative;
+  background: #061128;
+  text-align: left;
+  height: clamp(85px, 12.5vh, 108px);
+  border-radius: 13px;
+  border: 2px solid var(--line);
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+.season-grid button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 95% center;
+  z-index: -2;
+  transition: transform 0.4s;
+}
+.season-grid button::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0;
+  background: linear-gradient(180deg, transparent 18%, #05112aad 72%, #030923ed), linear-gradient(70deg, #01041a61, transparent);
+}
+.season-grid button span { position: absolute; bottom: 8px; left: 11px; font-size: 16px; font-weight: 700; }
+.season-grid button small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: #e1eafa; }
+.season-grid .ico-check { position: absolute; top: 7px; right: 7px; box-shadow: 0 2px 10px #030b2480; }
+.season-grid button[aria-pressed="true"], [data-season-choice]:hover { border-color: var(--accent); }
+.season-grid button:hover img { transform: scale(1.07); }
+.season-row {
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.setting-label .ico { color: var(--accent); }
+#fx-toggle { padding: 10px 0; color: var(--copy); font-size: 13px; font-weight: 500; }
+#fx-toggle:disabled { cursor: default; }
+#fx-toggle i {
+  display: block;
+  border-radius: 12px;
+  width: 39px;
+  height: 22px;
+  background: var(--soft);
+  padding: 3px;
+}
+#fx-toggle i::after {
+  display: block;
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+#fx-toggle[aria-checked="true"] i { background: var(--accent); }
+#fx-toggle[aria-checked="true"] i::after { transform: translateX(17px); background: var(--on-accent); }
+.world-dock { min-width: 0; gap: 6px; }
+.world-dock-label { color: var(--copy); font-size: 13px; font-weight: 500; }
+.world-dock-btn {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  width: 32px;
+  border-radius: 9px;
+  font-size: 18px;
+  background: var(--raised);
+}
+.world-dock-btn .ico { width: 17px; height: 17px; }
+.world-dock-btn:disabled { cursor: default; }
+.world-dock-btn:hover, .world-dock-btn.active { color: var(--accent); background: var(--active); }
+@media (max-width: 520px) {
+  .season-dialog { width: calc(100vw - 22px); padding: 15px; border-radius: 18px; }
+  .season-grid { gap: 6px; }
+  .season-grid button { height: clamp(90px, 15vh, 120px); }
+  .season-grid button img { object-position: 79% center; }
+  .season-grid button span { bottom: 7px; left: 7px; font-size: 14px; }
+  .season-grid button small { font-size: 10.5px; margin-top: 1px; }
+  .season-grid .ico-check { width: 16px; height: 16px; top: 5px; right: 5px; }
+  .automatic { gap: 7px; padding: 10px; font-size: 14px; }
+  .automatic span, #preference-note { font-size: 12px; }
+  .setting-label { gap: 6px; }
+  #scenery { flex-wrap: wrap; padding-top: 10px; }
+  .world-dock { flex: auto; justify-content: end; }
+  .world-dock-label { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .automatic .ico-calendar { display: none; }
+  .season-grid button small { font-size: 10px; }
+  .season-grid button span { left: 4px; }
+  .world-dock { flex-basis: 100%; }
+  .world-dock-label { margin-right: auto; }
+}
+html[data-motion="off"] { scroll-behavior: auto; }
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-motion="off"] :is(.reveal, .card:hover, .button:hover, .cover:hover img) {
+  opacity: 1;
+  transform: none;
+}
+[data-motion="off"] :is(.cursor-halo, .fx-canvas, .season-weather, .art-lights) { display: none; }
+[data-motion="off"] .lamp-light { opacity: 0.78; }
+
+/* 明信片 */
+.scene-paused :is(.lamp-light, .art-lights i, .stars i, .cursor, .online, #open-card svg) {
+  animation-play-state: paused;
+}
+.postcard { width: min(454px, 100vw - 24px); padding: 16px 18px 18px; }
+.postcard .season-head h2 { gap: 8px; font-size: 18px; }
+.postcard .season-head h2 svg { width: 22px; }
+.postcard .print {
+  width: min(100%, 58dvh);
+  margin: 14px auto 16px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #06102b;
+}
+.postcard canvas { width: 100%; display: block; }
+.card-controls { display: flex; justify-content: center; gap: 12px; }
+.card-controls button { flex: auto; padding: 10px 8px; }
+#new-wish { border-color: var(--line); background: var(--raised); }
+#new-wish:hover { border-color: var(--accent); }
+#save-card:disabled { opacity: 0.7; }
+#card-info { margin-top: 12px; color: var(--copy); font-size: 13px; }
+.paper-sparks i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--season-glow);
+  width: 6px;
+  height: 9px;
+  opacity: 0;
+}
+.paper-sparks i:nth-child(3n) { background: var(--mint); }
+.paper-sparks i:nth-child(3n + 1) { background: #ff7566; }
+.postcard[open] .paper-sparks i { animation: gift-burst 0.88s ease-out var(--delay); }
+@keyframes gift-burst {
+  from { transform: rotate(var(--turn)) translateY(-14px); opacity: 0; }
+  15%, 55% { opacity: 1; }
+  to { transform: rotate(var(--turn)) translateY(-250px) rotate(360deg); opacity: 0; }
+}
+@media (max-height: 525px) {
+  .postcard .print { width: min(100%, 52dvh); }
+}
+
+/* 标题边缘的小积雪停在边框上，不会覆盖文字和视频。 */
+main > .section.wrap, main.detail.wrap { position: relative; scroll-margin-top: 14px; }
+[data-season="christmas"] :is(main > .section.wrap, main.detail.wrap)::before,
+[data-season="christmas"] :is(#projects, #about, main.detail.wrap)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  top: -11px;
+  left: 22px;
+  width: 152px;
+  height: 21px;
+  background: url("../img/festivals/snowbank.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px #071e433b);
+}
+[data-season="christmas"] :is(#demos, #downloads)::before {
+  left: auto;
+  right: 26px;
+  transform: scaleX(-1);
+}
+[data-season="christmas"] :is(#projects, #about, main.detail.wrap)::after {
+  left: auto;
+  right: 40px;
+  height: 39px;
+  width: 115px;
+  top: -34px;
+  background-image: url("../img/festivals/snowfriends.svg");
+}
+[data-season="christmas"] :is(#projects, #about, main.detail.wrap) { margin-top: 38px; scroll-margin-top: 38px; }
+[data-season="christmas"] #project-count {
+  background: color-mix(in srgb, var(--surface), #f2933d 12%);
+  color: var(--season-glow);
+}
+[data-theme="light"][data-season="christmas"] #project-count { color: #814619; }
+[data-season="christmas"] #hero .stars i:nth-child(2) { display: none; }
+#open-card { overflow: hidden; }
+#open-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 25%, #ffe6a73d, transparent 75%);
+  transform: translateX(-110%);
+  animation: card-shine 5.6s ease 1.9s infinite;
+}
+@keyframes card-shine {
+  0% { transform: translateX(-110%); }
+  21%, 100% { transform: translateX(110%); }
+}
+#hero.scene-paused .art-lights i::before, #hero.scene-paused .art-lights i::after,
+#hero.scene-paused #open-card::after { animation-play-state: paused; }
+@media (max-width: 740px) {
+  [data-season="christmas"] :is(main > .section.wrap, main.detail.wrap)::before {
+    transform: scale(0.7);
+    transform-origin: left center;
+    left: 15px;
+  }
+  [data-season="christmas"] :is(#demos, #downloads)::before {
+    width: 108px;
+    transform-origin: center;
+    right: 15px;
+  }
+  [data-season="christmas"] :is(#projects, #about, main.detail.wrap)::after {
+    width: 87px;
+    height: 30px;
+    top: -26px;
+    right: 23px;
+  }
+  [data-season="christmas"] :is(#projects, #about, main.detail.wrap) { margin-top: 28px; scroll-margin-top: 28px; }
+}
+
+/* 圣诞树与插画共享坐标，点击区域不延伸到左侧内容。 */
+.tree-button { display: none; }
+[data-season="christmas"][data-motion="on"] #shake-tree {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 15%;
+  height: 75%;
+  border-radius: 52% 45% 0 0;
+  pointer-events: auto;
+}
+.tree-button span {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  top: 27%;
+  right: 17%;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #091026df;
+  color: #ffe7a3;
+  border: 1px solid #ffc16e66;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s, transform 0.22s;
+  white-space: nowrap;
+}
+.tree-button:focus-visible { outline-offset: -5px; }
+.tree-button:focus-visible span { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .tree-button:hover span { opacity: 1; transform: none; }
+}
+.terminal.revealed .bar, .stats-board.revealed .stat-track {
+  animation: meter-fill 1.15s cubic-bezier(.22,.7,.13,1) both;
+}
+.terminal.revealed .meter:nth-child(3) .bar { animation-delay: 0.18s; }
+.terminal.revealed .meter:nth-child(4) .bar { animation-delay: 0.36s; }
+@keyframes meter-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
