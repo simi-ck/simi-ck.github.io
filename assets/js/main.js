@@ -32,6 +32,7 @@
       ["hero", "首页"],
       ["projects", "软件项目"],
       ["demos", "使用演示"],
+      ["news", "前沿成果"],
       ["gallery", "自然视界"],
       ["downloads", "下载统计"],
       ["about", "关于我"],

@@ -1,0 +1,162 @@
+{
+  "site_url": "https://simi-ck.github.io/#news",
+  "schedule_label": "每周一 09:00（北京时间）自动更新",
+  "lookback_days": 14,
+  "max_items_per_category": 16,
+  "max_issues_history": 8,
+  "arxiv": {
+    "embodied": {
+      "label": "具身智能",
+      "queries": [
+        "cat:cs.RO AND (ti:humanoid OR ti:embodied OR ti:locomotion OR ti:manipulation OR ti:VLA OR ti:\"vision-language-action\" OR ti:\"whole-body\" OR ti:\"sim-to-real\" OR ti:dexterous)",
+        "cat:cs.RO AND (abs:\"humanoid robot\" OR abs:\"vision-language-action\" OR abs:\"embodied AI\" OR abs:\"world model\" OR abs:\"imitation learning\")"
+      ],
+      "max_results_per_query": 20
+    },
+    "llm": {
+      "label": "大模型",
+      "queries": [
+        "(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (ti:\"large language model\" OR ti:LLM OR ti:reasoning OR ti:agent OR ti:multimodal OR ti:MoE OR ti:\"reinforcement learning\" OR ti:\"post-training\")",
+        "cat:cs.CL AND (abs:\"large language model\" OR abs:\"chain-of-thought\" OR abs:\"agentic\" OR abs:\"vision-language model\")"
+      ],
+      "max_results_per_query": 20
+    }
+  },
+  "rss_feeds": [
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "kind": "media",
+      "lang": "zh",
+      "default_category": "auto",
+      "max_items": 20
+    },
+    {
+      "id": "hf_blog",
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "kind": "blog",
+      "lang": "en",
+      "default_category": "auto",
+      "max_items": 10
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "kind": "blog",
+      "lang": "en",
+      "default_category": "llm",
+      "max_items": 8
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "kind": "blog",
+      "lang": "en",
+      "default_category": "auto",
+      "max_items": 10
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/feed/",
+      "kind": "blog",
+      "lang": "en",
+      "default_category": "auto",
+      "max_items": 12
+    },
+    {
+      "id": "bair",
+      "name": "BAIR Blog",
+      "url": "https://bair.berkeley.edu/blog/feed.xml",
+      "kind": "blog",
+      "lang": "en",
+      "default_category": "auto",
+      "max_items": 8
+    },
+    {
+      "id": "mit_ai",
+      "name": "MIT News AI",
+      "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "kind": "media",
+      "lang": "en",
+      "default_category": "auto",
+      "max_items": 10
+    }
+  ],
+  "wechat_watchlist": [
+    {
+      "name": "具身智能之心",
+      "category": "embodied",
+      "focus": "具身智能论文速递、VLA、人形机器人与开源工具",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "大模型与具身智能",
+      "category": "both",
+      "focus": "多模态大模型与具身决策交叉前沿",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "深蓝具身智能",
+      "category": "embodied",
+      "focus": "机器人算法深度解读、SLAM/规划/运控专栏",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "量子位",
+      "category": "both",
+      "focus": "国内外 AI 与具身机器人产业/模型一线快讯",
+      "status": "rss_active",
+      "rss_url": "https://www.qbitai.com/feed"
+    },
+    {
+      "name": "具身智能漫谈",
+      "category": "embodied",
+      "focus": "具身智能技术综述、顶会论文与产业观察",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "GitHubStore",
+      "category": "both",
+      "focus": "热门开源项目、AI 工具与工程实战精选",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "具身运控",
+      "category": "embodied",
+      "focus": "人形机器人全身运动控制、强化学习与 Sim-to-Real",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "机器之心",
+      "category": "both",
+      "focus": "大模型与机器人顶会论文、大厂发布深度报道（推荐补充）",
+      "status": "recommended",
+      "rss_url": ""
+    },
+    {
+      "name": "新智元",
+      "category": "llm",
+      "focus": "前沿大模型、算力与 AI 行业动态快报（推荐补充）",
+      "status": "recommended",
+      "rss_url": ""
+    },
+    {
+      "name": "自动驾驶之心",
+      "category": "embodied",
+      "focus": "世界模型、端到端 VLA 与感知规控进展（推荐补充）",
+      "status": "recommended",
+      "rss_url": ""
+    }
+  ]
+}

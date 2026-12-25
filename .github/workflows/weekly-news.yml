@@ -1,0 +1,56 @@
+name: Weekly Embodied AI & LLM News Digest
+
+on:
+  schedule:
+    # 每周一 09:00（北京时间 UTC+8）= 01:00 UTC 自动抓取并更新主页栏目
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      skip_notify:
+        description: "是否跳过微信推送（1=跳过，0=按已配置密钥推送）"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest Embodied AI & LLM updates
+        env:
+          # 可选：配置大模型 API 自动生成中文精华摘要与每周导语
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          # 可选：配置任一微信推送通道（只推精简摘要 + GitHub 主页链接，不受篇幅限制）
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
+          SKIP_NOTIFY: ${{ github.event.inputs.skip_notify || '0' }}
+        run: python3 scripts/update_news.py
+
+      - name: Verify generated news data
+        run: node --test tests/news.test.js
+
+      - name: Commit and push updated news
+        run: |
+          if git diff --quiet assets/data/news.json; then
+            echo "No changes to assets/data/news.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/news.json
+          git commit -m "chore(news): update weekly Embodied AI & LLM digest"
+          git push

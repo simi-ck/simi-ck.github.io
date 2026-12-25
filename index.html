@@ -27,9 +27,11 @@
     <link rel="stylesheet" href="assets/css/motion.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/seasons.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/scenery.css?v=20261225c" />
+    <link rel="stylesheet" href="assets/css/news.css?v=20261225a" />
     <script defer src="assets/js/data.js?v=20261224d"></script>
-    <script defer src="assets/js/icons.js?v=20261225b"></script>
-    <script defer src="assets/js/main.js?v=20261225b"></script>
+    <script defer src="assets/js/icons.js?v=20261225c"></script>
+    <script defer src="assets/js/main.js?v=20261225c"></script>
+    <script defer src="assets/js/news.js?v=20261225a"></script>
     <script defer src="assets/js/stats.js?v=20261224d"></script>
     <script defer src="assets/js/thanks.js?v=20261225b"></script>
     <script defer src="assets/js/seasons.js?v=20261225b"></script>
@@ -64,6 +66,7 @@
           <p id="tagline">一边担心 AI 会毁灭世界，一边每天都离不开它。</p>
           <div class="actions">
             <a class="button primary" href="#projects">浏览软件 <span data-icon="down"></span></a>
+            <a class="button glass" href="#news">前沿成果</a>
             <a class="button glass" href="#gallery">自然视界</a>
             <a
               id="profile-link"
@@ -120,6 +123,73 @@
           <span class="muted hint">Ubuntu 实机录屏 · 点击章节跳转</span>
         </div>
         <div class="theater" id="demo-grid"></div>
+      </section>
+
+      <section class="wrap section ruled news-section" id="news" aria-labelledby="news-title">
+        <div class="section-top">
+          <div>
+            <h2 id="news-title">
+              <span class="pixel" data-pixel="news"></span>最新成果新闻一览
+              <span id="news-count" class="news-count-badge" aria-hidden="true"></span>
+            </h2>
+            <p class="muted news-subtitle" id="news-meta">每周自动汇总国内外具身智能与大模型前沿论文及资讯</p>
+          </div>
+          <div class="news-header-controls">
+            <label class="news-issue-wrap" for="news-issue-select">
+              <span class="sr">选择周报期数</span>
+              <select id="news-issue-select" class="news-issue-select" aria-label="选择周报期数"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="news-overview" id="news-overview" aria-label="本周双赛道速览"></div>
+
+        <div class="news-toolbar">
+          <div class="news-tracks" id="news-tracks" role="tablist" aria-label="按研究领域切换">
+            <button type="button" role="tab" data-track="all" aria-selected="true">全部成果</button>
+            <button type="button" role="tab" data-track="embodied" aria-selected="false">具身智能</button>
+            <button type="button" role="tab" data-track="llm" aria-selected="false">大模型</button>
+          </div>
+          <div class="news-subtools">
+            <div class="filters news-kinds" id="news-kinds" role="group" aria-label="按内容类型筛选">
+              <button type="button" data-kind="all" aria-pressed="true">全部类型</button>
+              <button type="button" data-kind="paper" aria-pressed="false">arXiv 论文</button>
+              <button type="button" data-kind="media" aria-pressed="false">公众号 / 资讯</button>
+              <button type="button" data-kind="blog" aria-pressed="false">官方博客</button>
+            </div>
+            <label class="search news-search">
+              <span data-icon="search"></span>
+              <input
+                type="search"
+                id="news-search"
+                maxlength="80"
+                aria-label="搜索论文标题、关键词或来源"
+                placeholder="搜 VLA / 论文 / 量子位…"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid" aria-live="polite">
+          <div class="news-loading">正在加载最新前沿成果…</div>
+        </div>
+
+        <div class="news-more-wrap" id="news-more-wrap" hidden>
+          <button type="button" class="button news-more-btn" id="news-more-btn">展开全部成果</button>
+        </div>
+
+        <div class="empty" id="news-empty" hidden>
+          没有匹配的成果条目。<button type="button" class="text-link" id="news-clear">重置筛选</button>
+        </div>
+
+        <details class="news-sources" id="news-sources">
+          <summary>
+            <span>重点关注公众号与信源矩阵</span>
+            <small class="muted" id="news-sources-summary">点击展开 · 可一键复制公众号名在微信搜索</small>
+          </summary>
+          <div class="news-sources-body" id="news-sources-body"></div>
+        </details>
       </section>
 
       <section class="wrap section ruled" id="gallery" aria-labelledby="gallery-title">

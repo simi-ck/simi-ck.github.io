@@ -49,6 +49,8 @@ const pixels = {
   bot: '<path fill="#76eee2" d="M9 0h2v4H9zM0 8h2v5H0zm18 0h2v5h-2z"/><path d="M4 4h12v2h2v9h-2v2H4v-2H2V6h2Z" fill="#7cc1ff"/><path fill="#15274c" d="M4 7h12v7H4z"/><path fill="#81feff" d="M6 9h2v3H6zm6 0h2v3h-2z"/>',
   heart:
     '<path fill="#ff9498" d="M3 3h5v2h4V3h5v2h2v7h-2v2h-3v2h-2v2H8v-2H6v-2H3v-2H1V5h2z"/><path fill="#ffe5db" d="M4 5h3v2H4z"/>',
+  news:
+    '<path fill="#55e5cf" d="M2 3h13v14H2z"/><path fill="#101b30" d="M4 5h9v4H4z"/><path fill="#ac9fff" d="M15 6h3v11h-3z"/><path fill="#b6fff3" d="M5 6h7v2H5z"/><path fill="#101b30" d="M4 11h9v1H4zm0 3h6v1H4z"/>',
 };
 function pixel(id) {
   return `<svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">${pixels[id]}</svg>`;
