@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>simi-ck APT Repository</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 20px;line-height:1.65;color:#1e293b}pre{background:#0f172a;color:#e2e8f0;padding:14px 18px;border-radius:10px;overflow-x:auto}</style>
+<h1>simi-ck Ubuntu APT Repository</h1>
+<p>在任意 Ubuntu 24.04 新电脑上运行以下两行命令即可导入软件源并安装工具：</p>
+<pre>curl -fsSL https://simi-ck.github.io/apt/simi-ck-apt.gpg | sudo tee /etc/apt/keyrings/simi-ck-apt.gpg >/dev/null
+curl -fsSL https://simi-ck.github.io/apt/simi-ck.sources | sudo tee /etc/apt/sources.list.d/simi-ck.sources >/dev/null
+sudo apt update &amp;&amp; sudo apt install cleandesk urdf-viewer appimage-installer fairino-upgrader r1-dataviewer</pre>

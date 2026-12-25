@@ -1,0 +1,51 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Fri, 25 Dec 2026 02:10:34 +0000
+Description: Personal APT repository for Kun Chen (simi-ck) Ubuntu tools
+Label: simi-ck Personal Ubuntu Repository (cloud)
+Origin: simi-ck
+Suite: stable
+MD5Sum:
+ 4f7274ccc79f723e6f03af41cc521a3f              252 Release
+ 62017bf55570f3ea54f0d206d5176c43             4103 main/binary-amd64/Packages
+ 4eacc5aaa43d6eb1208d444a28b13e3d             1908 main/binary-amd64/Packages.gz
+ 280c8bc6343a8ff1de58b4038b6b3eed             2189 main/binary-arm64/Packages
+ af0a6e06b85cd0123e4d791a5a5ec364             1108 main/binary-arm64/Packages.gz
+SHA1:
+ c7cb6d4a1f1a80a8e1b493edcb41324cb156b74a              252 Release
+ 3a1ec17cde4ecd49a5ca00a8671f99ba4d5bcd87             4103 main/binary-amd64/Packages
+ c453886ad395565ea0cc179b064d93d21372b3b3             1908 main/binary-amd64/Packages.gz
+ 41b2e2251f087dc0b27b13626e271eb0ce70bda8             2189 main/binary-arm64/Packages
+ 14c36f80cc5c4a258670830c6074f3db56a982e9             1108 main/binary-arm64/Packages.gz
+SHA256:
+ 445b12a74f063de7104aecdc9f7cab07ca0f79babd6a2b18f58f0cbd3e6cb2cd              252 Release
+ 6335eaf2a87f4b68c64982c6655634795e0b4d35d68e5fa74877b2adf620046d             4103 main/binary-amd64/Packages
+ 3a172d5dd8a606b7d2cb0fbd6f9907b77d260b3c612a3aa4cac4de6b8cdd96ea             1908 main/binary-amd64/Packages.gz
+ 9439ec80187f19a676c936447cd1a5e3ec054ca3174f5f91fe487eb6d6c97f23             2189 main/binary-arm64/Packages
+ 1f4a2b5fb9fc9b22893392f1a105121db7bba2cb33e6cbe935482559642b1ef2             1108 main/binary-arm64/Packages.gz
+SHA512:
+ 112991e5215467926e7649da1f7a15a58defeac96aefd877ddcb6724a556e7d9b19308f8487116c07a454ead5fd8aaba5c2e70713a1b9e29a1fdf113a827d3ac              252 Release
+ 7fc2d6577ebda033fa7e3d541bdffb2b23843147a4d48e52baa148a7f14fcc37fdb0461e59f3f10db8b57ea0d7815423355ffdc9e2c12017337f70a40bfd804a             4103 main/binary-amd64/Packages
+ ac0cd58269e088d9789f414a8e9a640641adf0a1e11a67a9334e333658bc27da90aeca0afd32f9cc1e9048a6a6f7497edaebaf64f9bd926a4f7630c820b1f048             1908 main/binary-amd64/Packages.gz
+ c1968a1b55a23cc1920daac838de004e70e55be051d4eec9cb6a3f648010d029d9dd69297654e1bbb3a747d2b8d87bb21aa101364d852c7d77a7ae04f6bb1d25             2189 main/binary-arm64/Packages
+ 41f8ab6aad5fd44bae6a49fd88814ec044e2829218aa9e9ef83fa1238799340060ca7777a27ecdf61e8cae5a3f8b097dfa30c0e5243e2819b534e8081ae4228e             1108 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEQjHI8gh7hBXtOoVskmKwPsj5zbIFAmst0JsACgkQkmKwPsj5
+zbKOLRAArrLvqALplP0bdDWH9xv0wvzBdY8fKQPNHRURuJF7kMZQVwCYc/ekvjGt
+sFTz2vH+EktTIaka9fxx5IcLFEI1u0FOrFt0bYOToOrqa+36+V7pxrfUWJ04wm4y
+dup7ibw24wvM7TYnPg0XEZgkReM8rT8rph9Jo93P/oK1aVQdctfhpfv6QFcVyX7R
+aW/RXY8B6/BpYYxIWPzS71PwSqlmp4S50bTvsMMEiskAG0GSb4GMTIDSJ7Yb0u04
+D1pMauvLj4w+44ZhW92gWGrE/rnfa+XyMVLr8e1ZuOzAUeGh8uVKnTygmynIazle
+0MdnnaY6EzR5GPXmLKPpA9pr5LM4Whtn142YXeLhdXTZY9xeggTQ5oOj5J4BA4g8
+m7o8e4ElctcVCoGqRAgLSKobwEoby5EYC5slykDTeKT2n+e0hIPqsub3eIwNjmDt
+XZXsCGWIEuKbRqKAq/E5IKkdDg+T31LcXbEZ/A29A9j9Qnvrf96gF4T87zWQMWZZ
+nrFoBBdeZNCU4Nw76ybFqNPX7XD6n/FYo7M4lPcJCnARzEnAP5e3HKWb9im0HSx5
+NrKzPu7mK6XbLVqAWYeoIZXnWq5PrC5bfVtkoe0EvOqnD5UVlLuT6lOXrqx6X21y
+oA/QW4lfOxF2PEzQ/WmSDTe7bzhgD2Rm6JyIVdt/DZtnvHHJ+C4=
+=lEZ5
+-----END PGP SIGNATURE-----
