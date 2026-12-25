@@ -85,6 +85,42 @@
       "lang": "en",
       "default_category": "auto",
       "max_items": 10
+    },
+    {
+      "id": "yt_boston_dynamics",
+      "name": "YouTube · Boston Dynamics",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7vVhkEfw4nOGp8TyDk7RcQ",
+      "kind": "media",
+      "lang": "en",
+      "default_category": "embodied",
+      "max_items": 3
+    },
+    {
+      "id": "yt_unitree",
+      "name": "YouTube · Unitree Robotics",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsMbp4V8oxzHCMdOUP-3oWw",
+      "kind": "media",
+      "lang": "en",
+      "default_category": "embodied",
+      "max_items": 3
+    },
+    {
+      "id": "yt_ai_explained",
+      "name": "YouTube · AI Explained",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "kind": "media",
+      "lang": "en",
+      "default_category": "llm",
+      "max_items": 3
+    },
+    {
+      "id": "yt_yannic_kilcher",
+      "name": "YouTube · Yannic Kilcher",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew",
+      "kind": "media",
+      "lang": "en",
+      "default_category": "llm",
+      "max_items": 3
     }
   ],
   "wechat_watchlist": [

@@ -348,7 +348,10 @@ def parse_rss_entries(xml_bytes: bytes) -> list[dict[str, str]]:
     tag_lower = root.tag.lower()
 
     if tag_lower.endswith("feed"):
-        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "media": "http://search.yahoo.com/mrss/",
+        }
         for el in root.findall("atom:entry", ns):
             title = clean_text(el.findtext("atom:title", "", ns))
             link = ""
@@ -360,7 +363,9 @@ def parse_rss_entries(xml_bytes: bytes) -> list[dict[str, str]]:
                 if href and not link:
                     link = href
             desc = clean_text(
-                el.findtext("atom:summary", "", ns) or el.findtext("atom:content", "", ns)
+                el.findtext("atom:summary", "", ns)
+                or el.findtext("atom:content", "", ns)
+                or el.findtext("media:group/media:description", "", ns)
             )
             pub = el.findtext("atom:published", "", ns) or el.findtext("atom:updated", "", ns)
             entries.append({"title": title, "link": link, "summary": desc, "published": pub})
