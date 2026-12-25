@@ -14,7 +14,7 @@
 ::selection { background: var(--mint); color: #05102b; }
 .scroll-progress { background: linear-gradient(90deg, var(--mint), var(--season-glow)); }
 .site-header {
-  background: rgb(4 12 32 / 95%);
+  background: #060f25;
   box-shadow: 0 1px 0 #a5caf819;
 }
 .nav {
@@ -148,7 +148,7 @@
 #hero .intro p { color: #cdd9f0; text-shadow: 0 1px 8px #020921; }
 #hero .actions { margin-top: clamp(22px, 2vw, 32px); gap: 12px; }
 #hero .button { min-height: 46px; border-radius: 11px; font-size: 15px; }
-#hero .glass { background: #11203ab8; border-color: #b8d6ff45; }
+#hero .glass { background: #11203ad9; backdrop-filter: none; border-color: #b8d6ff45; }
 #hero .glass:hover { border-color: var(--mint); background: #1a2e4c; }
 #hero .primary { background: linear-gradient(110deg, var(--mint), color-mix(in srgb, var(--mint), white 24%)); }
 #hero .primary:hover .ico-down { animation: nudge 0.85s ease infinite; }
@@ -193,7 +193,6 @@
   aspect-ratio: 1;
   margin: -1.2%;
   background: radial-gradient(closest-side, #fffad9ff, #ffd25677 25%, #ff840000);
-  mix-blend-mode: screen;
   animation: light-flicker 3.1s var(--phase) ease-in-out infinite;
 }
 .art-lights .blue { background: radial-gradient(closest-side, #cdffff, #18fcff88 22%, transparent); }
@@ -238,7 +237,6 @@
   color: #fff6de;
   background: #0a1025d9;
   box-shadow: 0 4px 25px #03071e6b, inset 0 0 20px #ffd18612;
-  backdrop-filter: blur(12px);
   font-size: 14px;
   font-weight: 600;
 }

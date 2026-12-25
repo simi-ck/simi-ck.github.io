@@ -23,10 +23,9 @@
   font-size: 12px;
   font-weight: 500;
   color: white;
-  background: #030a1acd;
+  background: #030a1ae0;
   border-radius: 7px;
   border: 1px solid #ffffff29;
-  backdrop-filter: blur(6px);
 }
 .card-count .ico,
 .card-count:hover {

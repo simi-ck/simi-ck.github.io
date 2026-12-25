@@ -52,7 +52,7 @@
   background:
     radial-gradient(ellipse 50% 240% at 8% -40%, #124b483d, transparent),
     radial-gradient(ellipse 36% 270% at 94% -65%, #ad304332, transparent),
-    #080f23f5;
+    #080f23;
   box-shadow: 0 1px #fcc6632b, 0 5px 24px #00092626;
 }
 [data-season="christmas"] #season-toggle {
@@ -85,7 +85,7 @@
 }
 [data-season="christmas"][data-theme="light"] main > .section.wrap,
 [data-season="christmas"][data-theme="light"] main.detail.wrap {
-  background-color: #f5f9fff0;
+  background-color: #f5f9fff5;
   background-image: radial-gradient(ellipse 480px 110px at 0 0, #97dbc251, transparent),
     radial-gradient(ellipse 430px 105px at 100% 0, #ffb69330, transparent);
   border-top-color: #fff;
@@ -254,7 +254,6 @@
     margin: -34%;
     pointer-events: none;
     background: radial-gradient(closest-side, #fffddc, #ffcb4987 22%, transparent);
-    mix-blend-mode: screen;
     animation: light-flicker 3.8s ease-in-out infinite;
   }
   #town-tree span { top: 26%; right: auto; left: 26%; }
@@ -317,7 +316,9 @@
     animation-delay: -4.5s;
     animation-duration: 12s;
   }
-  body:has(dialog[open]) .world-backdrop .flurries::before,
-  body:has(dialog[open]) .world-backdrop .flurries::after { animation-play-state: paused; }
+  /* 首图或露台已有粒子画布，只有正文需要单独绘制两侧飘雪。 */
+  body:has(#hero:not(.scene-paused), .support:not(.scene-paused), dialog[open]) .flurries {
+    display: none;
+  }
 }
 @keyframes flurries { to { transform: translateY(308px); } }

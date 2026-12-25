@@ -52,22 +52,20 @@ body {
     linear-gradient(180deg, rgba(242, 247, 255, 0.34) 0%, rgba(238, 244, 252, 0.44) 55%, rgba(235, 242, 252, 0.52) 100%);
 }
 
-/* ---------------- Frosted-Glass Floating Sections (No Empty Flat Whitespace) ---------------- */
+/* 用带底色的半透明面板隔开正文与插画，避免动画时重算多层背景模糊。 */
 main > .section.wrap {
   margin-block: 26px;
   padding: 34px clamp(18px, 2.8vw, 36px) 38px;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.13);
-  background: rgba(10, 19, 38, 0.72);
-  backdrop-filter: blur(18px) saturate(1.38);
-  -webkit-backdrop-filter: blur(18px) saturate(1.38);
+  background: #0a1429f5;
   box-shadow: 0 22px 60px rgba(2, 8, 22, 0.38);
 }
 main > .section.ruled {
   border-top: 1px solid rgba(255, 255, 255, 0.13);
 }
 [data-theme="light"] main > .section.wrap {
-  background: rgba(255, 255, 255, 0.76);
+  background: #f7fafff5;
   border-color: rgba(255, 255, 255, 0.82);
   box-shadow: 0 18px 48px rgba(15, 35, 68, 0.14);
 }
@@ -76,21 +74,18 @@ main.detail.wrap {
   padding: 28px clamp(18px, 2.8vw, 36px) 40px;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.13);
-  background: rgba(10, 19, 38, 0.78);
-  backdrop-filter: blur(20px) saturate(1.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  background: #0a1429f5;
   box-shadow: 0 22px 60px rgba(2, 8, 22, 0.42);
 }
 [data-theme="light"] main.detail.wrap {
-  background: rgba(255, 255, 255, 0.82);
+  background: #f7fafff5;
   border-color: rgba(255, 255, 255, 0.88);
   box-shadow: 0 18px 48px rgba(15, 35, 68, 0.15);
 }
 
-/* Glass cards inside frosted sections */
+/* Project cards */
 .card {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(10px);
 }
 [data-theme="light"] .card {
   background: rgba(255, 255, 255, 0.92);
@@ -204,10 +199,9 @@ main.detail.wrap {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(6, 15, 34, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #f4f8ff;
-  backdrop-filter: blur(14px);
+  background-color: #0a1530f2;
   box-shadow: 0 12px 28px rgba(2, 8, 22, 0.4);
   opacity: 0;
   transform: translateY(16px) scale(0.86);
