@@ -265,7 +265,17 @@
     $("#bio").innerHTML =
       `<p class="bio-hello">你好，我是 <strong>${profile.name}</strong><span class="cursor" aria-hidden="true"></span></p>` +
       profile.about.map((p) => `<p>${p}</p>`).join("");
-    $(".skills", $("#about")).innerHTML = profile.skills.map((t) => `<span>${t}</span>`).join("");
+    $(".skills").innerHTML = profile.skills
+      .map(({ name, icon: symbol, items }) =>
+        `<div><dt>${icon(symbol)}${name}</dt><dd>${items.map((item) => `<span>${item}</span>`).join("")}</dd></div>`)
+      .join("");
+    $("#all-apps").innerHTML = `全部 ${software.length} 款 ${icon("next")}`;
+    $(".featured-links").innerHTML = profile.featured
+      .map(([id, caption]) => {
+        const app = software.find((item) => item.id === id);
+        return app ? `<a href="${detailUrl(app)}">${appIcon(app)}<span>${app.name}<small>${caption}</small></span>${icon("next")}</a>` : "";
+      })
+      .join("");
     $(".principles").innerHTML = profile.principles
       .map(([art, title, text]) =>
         `<li><span class="pixel">${pixel(art)}</span><div><h3>${title}</h3><p>${text}</p></div></li>`)
@@ -274,6 +284,7 @@
 
     const role = $("#role");
     let i = 0;
+    role.textContent = profile.roles[i];
     const nextRole = () => {
       if (
         !appearance.motion ||
@@ -555,10 +566,16 @@
         }),
     );
     search.addEventListener("input", render);
-    $("#clear").onclick = () => {
+    function clearFilters() {
       category = all;
       search.value = "";
       render();
+    }
+    $("#all-apps").onclick = () => {
+      if (category !== all || search.value) clearFilters();
+    };
+    $("#clear").onclick = () => {
+      clearFilters();
       search.focus();
     };
     render();

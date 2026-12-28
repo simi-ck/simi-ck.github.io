@@ -23,6 +23,9 @@ const icons = {
   feedback:
     '<path d="M21 11.5C21 16 17 20 12 20c-1.5 0-2.8-.25-4-1l-5 2 1.4-5A8 8 0 0 1 3 11.5C3 7 7 3 12 3s9 4 9 8.5Z"/><path d="M8 10h8m-8 4h5"/>',
   terminal: '<path d="m4 6 6 6-6 6m9 0h7"/>',
+  arm: '<path d="M3 21h10M6 21v-6m4 0v6m-4-11 4-5m2 7 3-4m1-1 4 4-2 3-5-5m6 4v3m-3 3 3-3 3 3"/><circle cx="8" cy="12.5" r="3.3"/><circle cx="13" cy="5.5" r="3"/>',
+  policy: '<path d="m6 11 4-5m4 0 4 5m0 3-4 4m-4 0-4-4"/><circle cx="4.5" cy="12.5" r="2.5"/><circle cx="12" cy="4.5" r="2.5"/><circle cx="19.5" cy="12.5" r="2.5"/><circle cx="12" cy="19.5" r="2.5"/>',
+  focus: '<path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4"/><path d="M4 12q8-10 16 0-8 10-16 0Z"/><circle cx="12" cy="12" r="2"/>',
   folders: '<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3Z"/>',
   expand: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
