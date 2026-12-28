@@ -374,11 +374,13 @@ def parse_rss_entries(xml_bytes: bytes) -> list[dict[str, str]]:
             title = clean_text(el.findtext("title"))
             link = clean_text(el.findtext("link"))
             desc = clean_text(el.findtext("description"))
-            if not desc:
+            if not desc or desc == title:
                 for child in el:
                     if child.tag.endswith("encoded") and child.text:
-                        desc = clean_text(child.text)
-                        break
+                        encoded_txt = clean_text(child.text)
+                        if encoded_txt:
+                            desc = encoded_txt
+                            break
             pub = el.findtext("pubDate") or el.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
             entries.append({"title": title, "link": link, "summary": desc, "published": pub})
     return entries
@@ -432,11 +434,14 @@ def fetch_rss_sources(config: dict[str, Any], now: dt.datetime, lookback_days: i
             if published < cutoff:
                 continue
             cat = classify_category(title, summary, default_category=feed.get("default_category", "auto"))
+            if not cat and str(feed.get("id", "")).startswith("wechat_"):
+                cat = "llm"
             if not cat:
                 continue
 
             code_url = extract_github_url(summary)
-            lang_bonus = 6 if feed.get("lang") == "zh" else 2
+            is_wechat = str(feed.get("id", "")).startswith("wechat_")
+            lang_bonus = (14 if is_wechat else 6) if feed.get("lang") == "zh" else 2
             items.append(
                 {
                     "id": f"rss:{link}",
@@ -497,11 +502,18 @@ def merge_and_rank(items: list[dict[str, Any]], max_per_category: int) -> dict[s
         articles = [x for x in bucket if x["kind"] not in ("paper", "video")]
         papers.sort(key=lambda x: (x.get("score", 0), x.get("timestamp", 0)), reverse=True)
         videos.sort(key=lambda x: (x.get("timestamp", 0), x.get("score", 0)), reverse=True)
-        articles.sort(key=lambda x: (x.get("timestamp", 0), x.get("score", 0)), reverse=True)
+        articles.sort(
+            key=lambda x: (
+                1 if str(x.get("source", "")).startswith("公众号·") else 0,
+                x.get("timestamp", 0),
+                x.get("score", 0),
+            ),
+            reverse=True,
+        )
 
         target_videos = min(len(videos), 4)
-        target_papers = min(len(papers), max(6, (max_per_category - target_videos) // 2 + 1))
-        target_articles = max(0, max_per_category - target_videos - target_papers)
+        target_articles = min(len(articles), max(8, (max_per_category - target_videos) // 2))
+        target_papers = max(0, max_per_category - target_videos - target_articles)
         selected = papers[:target_papers] + articles[:target_articles] + videos[:target_videos]
         if len(selected) < max_per_category:
             rest = [x for x in papers[target_papers:] + articles[target_articles:] + videos[target_videos:] if x not in selected]

@@ -2,7 +2,7 @@
   "site_url": "https://simi-ck.github.io/#news",
   "schedule_label": "每周一 09:00（北京时间）自动更新",
   "lookback_days": 14,
-  "max_items_per_category": 16,
+  "max_items_per_category": 20,
   "max_issues_history": 8,
   "arxiv": {
     "embodied": {
@@ -125,25 +125,74 @@
   ],
   "wechat_watchlist": [
     {
-      "name": "具身智能之心",
+      "name": "具身运控lab",
       "category": "embodied",
-      "focus": "具身智能论文速递、VLA、人形机器人与开源工具",
-      "status": "watchlist",
-      "rss_url": ""
+      "focus": "人形/四足全身运动控制、Isaac Lab 仿真加速与前沿论文周报",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3687407023.rss"
     },
     {
-      "name": "大模型与具身智能",
+      "name": "石麻笔记",
+      "category": "embodied",
+      "focus": "人形机器人全身控制器、具身算法一线人物深度对话与笔记",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3904313854.rss"
+    },
+    {
+      "name": "中国机器人网",
+      "category": "embodied",
+      "focus": "人形机器人、工业机器人与具身智能行业动态与量产追踪",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_2391939100.rss"
+    },
+    {
+      "name": "阿木实验室",
+      "category": "embodied",
+      "focus": "机器人、飞控系统与仿真到真机部署全栈工程实践",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3207817842.rss"
+    },
+    {
+      "name": "计算机视觉life",
+      "category": "embodied",
+      "focus": "空间智能、视觉 SLAM、3D 感知与具身视觉开源动态",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3219739384.rss"
+    },
+    {
+      "name": "智源社区",
       "category": "both",
-      "focus": "多模态大模型与具身决策交叉前沿",
-      "status": "watchlist",
-      "rss_url": ""
+      "focus": "北京智源人工智能研究院：具身智能与大模型年度趋势及技术报告",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3598841003.rss"
     },
     {
-      "name": "深蓝具身智能",
-      "category": "embodied",
-      "focus": "机器人算法深度解读、SLAM/规划/运控专栏",
-      "status": "watchlist",
-      "rss_url": ""
+      "name": "机器之心",
+      "category": "both",
+      "focus": "大模型与机器人顶会论文、大厂发布深度报道",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3073282833.rss"
+    },
+    {
+      "name": "新智元",
+      "category": "llm",
+      "focus": "前沿大模型、算力与 AI 行业动态快报",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3271041950.rss"
+    },
+    {
+      "name": "PaperWeekly",
+      "category": "llm",
+      "focus": "人工智能与大模型顶会论文硬核解读",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3201788143.rss"
+    },
+    {
+      "name": "智东西",
+      "category": "both",
+      "focus": "多模态智能体、大模型与具身机器人产业一线报道",
+      "status": "rss_active",
+      "rss_url": "http://127.0.0.1:4000/feed/MP_WXS_3081486433.rss"
     },
     {
       "name": "量子位",
@@ -153,44 +202,51 @@
       "rss_url": "https://www.qbitai.com/feed"
     },
     {
+      "name": "具身智能之心",
+      "category": "embodied",
+      "focus": "具身智能论文速递、VLA、人形机器人与开源工具（待贴推文链接接入）",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "大模型与具身智能",
+      "category": "both",
+      "focus": "多模态大模型与具身决策交叉前沿（待贴推文链接接入）",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
+      "name": "深蓝具身智能",
+      "category": "embodied",
+      "focus": "机器人算法深度解读、SLAM/规划/运控专栏（待贴推文链接接入）",
+      "status": "watchlist",
+      "rss_url": ""
+    },
+    {
       "name": "具身智能漫谈",
       "category": "embodied",
-      "focus": "具身智能技术综述、顶会论文与产业观察",
+      "focus": "具身智能技术综述、顶会论文与产业观察（待贴推文链接接入）",
       "status": "watchlist",
       "rss_url": ""
     },
     {
       "name": "GitHubStore",
       "category": "both",
-      "focus": "热门开源项目、AI 工具与工程实战精选",
+      "focus": "热门开源项目、AI 工具与工程实战精选（待贴推文链接接入）",
       "status": "watchlist",
       "rss_url": ""
     },
     {
       "name": "具身运控",
       "category": "embodied",
-      "focus": "人形机器人全身运动控制、强化学习与 Sim-to-Real",
+      "focus": "人形机器人全身运动控制、强化学习与 Sim-to-Real（已接入具身运控lab）",
       "status": "watchlist",
-      "rss_url": ""
-    },
-    {
-      "name": "机器之心",
-      "category": "both",
-      "focus": "大模型与机器人顶会论文、大厂发布深度报道（推荐补充）",
-      "status": "recommended",
-      "rss_url": ""
-    },
-    {
-      "name": "新智元",
-      "category": "llm",
-      "focus": "前沿大模型、算力与 AI 行业动态快报（推荐补充）",
-      "status": "recommended",
       "rss_url": ""
     },
     {
       "name": "自动驾驶之心",
       "category": "embodied",
-      "focus": "世界模型、端到端 VLA 与感知规控进展（推荐补充）",
+      "focus": "世界模型、端到端 VLA 与感知规控进展（待贴推文链接接入）",
       "status": "recommended",
       "rss_url": ""
     }
