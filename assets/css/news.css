@@ -472,7 +472,13 @@
 @media (max-width: 900px) {
   .news-overview,
   .news-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .news-subtools {
+    width: 100%;
+  }
+  .news-kinds {
+    flex-wrap: wrap;
   }
   .news-search {
     width: 100%;
@@ -496,5 +502,12 @@
   }
   .news-card-title {
     font-size: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .news-tracks button {
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 4px;
   }
 }

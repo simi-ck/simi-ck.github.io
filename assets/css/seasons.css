@@ -302,6 +302,10 @@
   #open-card { bottom: 12px; font-size: 12px; gap: 6px; padding: 8px 10px; }
   #open-card svg:first-child { width: 18px; height: 18px; }
 }
+@media (max-width: 600px) {
+  #hero .actions { width: 100%; }
+  #hero .actions .button { flex: 1 0 28%; }
+}
 @media (max-width: 375px) {
   #hero .button { padding: 9px; font-size: 13px; gap: 5px; }
   #hero .actions { gap: 6px; }

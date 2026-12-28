@@ -30,12 +30,12 @@
   function navigation() {
     const nav = [
       ["hero", "首页"],
+      ["about", "关于我"],
       ["projects", "软件项目"],
       ["demos", "使用演示"],
       ["news", "前沿成果"],
       ["gallery", "自然视界"],
       ["downloads", "下载统计"],
-      ["about", "关于我"],
     ];
     $("#header").innerHTML = `<nav class="wrap nav" aria-label="主导航">
       <a class="brand" href="${page}#top" aria-label="simi-ck 首页"><img src="assets/img/favicon.svg?v=20261223" width="36" height="34" alt="">${profile.handle}</a>
