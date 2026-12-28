@@ -659,9 +659,7 @@ main > .section.wrap, main.detail.wrap { position: relative; scroll-margin-top: 
 @media (hover: hover) {
   .tree-button:hover span { opacity: 1; transform: none; }
 }
-.terminal.revealed .bar, .stats-board.revealed .stat-track {
+.stats-board.revealed .stat-track {
   animation: meter-fill 1.15s cubic-bezier(.22,.7,.13,1) both;
 }
-.terminal.revealed .meter:nth-child(3) .bar { animation-delay: 0.18s; }
-.terminal.revealed .meter:nth-child(4) .bar { animation-delay: 0.36s; }
 @keyframes meter-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

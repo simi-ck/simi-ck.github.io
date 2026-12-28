@@ -38,6 +38,10 @@ function icon(id) {
 }
 
 const pixels = {
+  compass:
+    '<path fill="#3696c3" d="M6 1h8v1h2v2h2v2h1v9h-1v2h-2v1h-2v2H6v-2H4v-1H2v-2H1V6h1V4h2V2h2z"/><path fill="#66efda" d="M6 0h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V5h1V3h2V1h2z"/><path fill="#143454" d="M6 2h8v2h2v2h1v6h-1v2h-2v2H6v-2H4v-2H3V6h1V4h2z"/><path fill="#dbfffb" d="M4 14v-2h1v-2h2V8h2V7h3v3h-1v2H9v1H7v1zM6 1h6v1H6z"/><path fill="#ff775b" d="M8 7h2V6h2V5h2V4h2v2h-1v2h-1v2h-2v1h-1z"/>',
+  bulb:
+    '<path fill="#ed853d" d="M6 3h8v2h2v6h-2v2h-2v4H8v-4H6v-2H4V5h2z"/><path fill="#ffce52" d="M8 1h4v1h2v2h1v6h-2v2h-1v2H8v-2H7v-2H5V4h1V2h2zM1 1h2v2H1zM0 7h3v1H0zm1 6h2v2H1zM17 1h2v2h-2zm0 6h3v1h-3zm0 6h2v2h-2z"/><path fill="#fff7b2" d="M7 4h2V3h2v2H9v3H7zm2 5h2v5H9z"/><path fill="#b9dafa" d="M7 15h6v2H7zm1 3h4v2H8z"/>',
   gift: '<path fill="#ff4757" d="M1 6h18v5H1zM2 11h16v8H2zM4 1h4v2H5v2h4V3h2v2h4V3h-3V1h4v1h1v4H3V2h1Z"/><path fill="#b42a47" d="M2 10h16v2H2zM16 12h2v7h-2z"/><path fill="#ffca4d" d="M8 6h4v13H8z"/><path fill="#fff498" d="M9 6h2v4H9z"/><path fill="#ff9b8a" d="M2 7h5v1H2z"/>',
   tree: '<path fill="#bb7240" d="M8 15h4v5H8z"/><path fill="#1b9472" d="M8 4h4v2h2v2h2v2h-2v1h2v1h1v2h-2v1h2v1h2v2H1v-2h2v-1h2v-1H3v-2h1v-1h2v-1H4V8h2V6h2z"/><path fill="#78e8a1" d="M8 5h3v1H9v2H7v2H4V8h2V6h2zM6 11h3v1H7v2H3v-2h3zm-1 4h2v1H4v2H1v-2h4z"/><path fill="#ffd560" d="M9 0h2v2h2v1h-2v2H9V3H7V2h2zm1 12h2v2h-2zM6 15h2v2H6z"/><path fill="#ff5863" d="M12 8h2v2h-2zM6 11h2v2H6zm7 4h2v2h-2z"/>',
   snow: '<path fill="#e3f8ff" d="M9 0h2v2h2v2h-2v4h2V6h2V3h2v2h2v2h-3v2h-3v2h3v2h3v2h-2v2h-2v-3h-2v-2h-2v4h2v2h-2v2H9v-2H7v-2h2v-4H7v2H5v3H3v-2H1v-2h3v-2h3V9H4V7H1V5h2V3h2v3h2v2h2V4H7V2h2z"/><path fill="#7acaff" d="M9 8h2v4H9z"/>',

@@ -22,22 +22,22 @@
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <script src="assets/js/festivals.js?v=20261225b"></script>
     <script data-hero src="assets/js/theme.js?v=20261225b"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261225c" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261228a" />
     <link rel="stylesheet" href="assets/css/impact.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/motion.css?v=20261225c" />
-    <link rel="stylesheet" href="assets/css/seasons.css?v=20261225c" />
+    <link rel="stylesheet" href="assets/css/seasons.css?v=20261228a" />
     <link rel="stylesheet" href="assets/css/scenery.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/news.css?v=20261225b" />
-    <script defer src="assets/js/data.js?v=20261224d"></script>
-    <script defer src="assets/js/icons.js?v=20261225c"></script>
-    <script defer src="assets/js/main.js?v=20261225c"></script>
+    <script defer src="assets/js/data.js?v=20261228a"></script>
+    <script defer src="assets/js/icons.js?v=20261228a"></script>
+    <script defer src="assets/js/main.js?v=20261228a"></script>
     <script defer src="assets/js/news.js?v=20261225b"></script>
     <script defer src="assets/js/stats.js?v=20261224d"></script>
     <script defer src="assets/js/thanks.js?v=20261225b"></script>
     <script defer src="assets/js/seasons.js?v=20261225b"></script>
     <script defer src="assets/js/weather.js?v=20261225b"></script>
     <script defer src="assets/js/postcard.js?v=20261225b"></script>
-    <script defer src="assets/js/motion.js?v=20261225d"></script>
+    <script defer src="assets/js/motion.js?v=20261228a"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
@@ -217,10 +217,23 @@
 
       <section class="wrap section ruled about" id="about" aria-labelledby="about-title">
         <div class="bio">
-          <h2 id="about-title"><span class="pixel" data-pixel="bot"></span>关于我</h2>
+          <div class="bio-head">
+            <h2 id="about-title"><span class="pixel" data-pixel="bot"></span>关于我</h2>
+            <a id="bio-github" target="_blank" rel="noopener noreferrer"></a>
+          </div>
           <div id="bio"></div>
+          <div class="skills"></div>
         </div>
-        <div class="terminal" id="terminal"></div>
+        <div class="stories" role="group" aria-roledescription="轮播图" aria-label="工作与生活">
+          <div class="story-art"></div>
+          <div class="story-count" aria-hidden="true"></div>
+          <div class="story-caption" aria-live="polite" aria-atomic="true"></div>
+          <div class="story-controls">
+            <button type="button" data-icon="back" aria-label="上一张插画"></button>
+            <button type="button" data-icon="next" aria-label="下一张插画"></button>
+          </div>
+        </div>
+        <ul class="principles" aria-label="写给自己的三句话"></ul>
       </section>
     </main>
     <footer class="footer" id="contact" aria-labelledby="contact-title"></footer>

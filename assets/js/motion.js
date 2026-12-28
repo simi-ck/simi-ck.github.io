@@ -396,7 +396,7 @@
 
   // ---------------- 7. Scroll-Triggered Reveal Observer ----------------
   function bindReveals() {
-    const items = $$(".card, .nature-carousel, .features > div, .live-sandbox, .stats-board, .terminal");
+    const items = $$(".card, .nature-carousel, .features > div, .live-sandbox, .stats-board, .stories");
     if (!appearance.motion || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("revealed"));
       return;

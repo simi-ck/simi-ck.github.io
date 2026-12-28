@@ -198,21 +198,80 @@
     });
   }
 
+  // 插画随读者翻页，不自动切换，便于阅读。键盘、触屏均可操作。
+  function bindStories(stories) {
+    const frame = $(".stories");
+    if (!stories.length) {
+      frame.hidden = true;
+      return;
+    }
+    const [prev, next] = $$("button", frame);
+    const count = $(".story-count", frame);
+    const caption = $(".story-caption", frame);
+    const images = stories.map((story) => {
+      const img = new Image();
+      img.alt = story.alt;
+      img.loading = "lazy";
+      if (story.position) img.style.objectPosition = story.position;
+      img.src = story.image;
+      $(".story-art", frame).append(img);
+      return img;
+    });
+    let current = 0;
+    function show(index) {
+      current = (index + stories.length) % stories.length;
+      const story = stories[current];
+      images.forEach((img, i) => {
+        img.classList.toggle("current", i === current);
+        img.setAttribute("aria-hidden", i !== current);
+      });
+      const number = (n) => String(n).padStart(2, "0");
+      count.textContent = `${number(current + 1)} / ${number(stories.length)}`;
+      caption.innerHTML = `<h3>${story.title}</h3><p>${story.caption}</p>`;
+    }
+    show(0);
+    if (stories.length < 2) {
+      $(".story-controls", frame).hidden = count.hidden = true;
+      return;
+    }
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    frame.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowLeft" ? -1 : 1));
+    });
+    let start;
+    frame.addEventListener("touchstart", (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    frame.addEventListener("touchend", (event) => {
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.4)) show(current + (dx < 0 ? 1 : -1));
+      start = null;
+    });
+  }
+
   function about() {
     $("#profile-link").href = site.github;
     $("#status").textContent = profile.status;
     $("#tagline").textContent = profile.tagline;
+    const github = $("#bio-github");
+    github.href = site.github;
+    github.innerHTML = `${icon("github")} @${profile.handle} ${icon("out")}`;
     $("#bio").innerHTML =
-      profile.about.map((p) => `<p>${p}</p>`).join("") +
-      `<div class="skills">${profile.skills.map((t) => `<span>${t}</span>`).join("")}</div>`;
-    $("#terminal").innerHTML =
-      `<div class="terminal-title"><div aria-hidden="true"><i></i><i></i><i></i></div>${profile.handle} ~ status</div>
-      <div class="term-body">
-        <div class="cmd">cat status.yaml</div>
-        ${profile.meters.map(([label, n, note]) => `<div class="meter" title="${note}"><span>${label}</span><span class="bar" style="--value:${n}%"></span><b>${n}%</b></div>`).join("")}
-        <div class="cmd">./save_the_world.sh --with-ai</div>
-        <div class="output"># 正在请 AI 帮忙阻止 AI…<span class="blink"></span></div>
-      </div>`;
+      `<p class="bio-hello">你好，我是 <strong>${profile.name}</strong><span class="cursor" aria-hidden="true"></span></p>` +
+      profile.about.map((p) => `<p>${p}</p>`).join("");
+    $(".skills", $("#about")).innerHTML = profile.skills.map((t) => `<span>${t}</span>`).join("");
+    $(".principles").innerHTML = profile.principles
+      .map(([art, title, text]) =>
+        `<li><span class="pixel">${pixel(art)}</span><div><h3>${title}</h3><p>${text}</p></div></li>`)
+      .join("");
+    bindStories(profile.stories);
+
     const role = $("#role");
     let i = 0;
     const nextRole = () => {
