@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:29",
+  "updated_at": "2026-12-28 09:01",
   "schedule": "每周一 09:00（北京时间）自动更新",
   "site_url": "https://simi-ck.github.io/#news",
   "sources": {
@@ -131,6 +131,717 @@
     ]
   },
   "issues": [
+    {
+      "week_id": "2026-W53",
+      "date": "2026-12-28",
+      "updated_at": "2026-12-28 09:01",
+      "briefs": {
+        "embodied": "本期收录 16 条具身智能最新进展（arXiv/HF 论文 9 篇、资讯与博客 7 篇），重点聚焦 灵巧操作、VLA / 具身策略、多模态、人形机器人 等方向。",
+        "llm": "本期收录 16 条大模型最新进展（arXiv/HF 论文 9 篇、资讯与博客 7 篇），重点聚焦 大模型前沿、AI Agent、多模态、架构与效率 等方向。"
+      },
+      "embodied": [
+        {
+          "id": "arxiv:2612.41243",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+          "summary": "YanLing turns language requests and human demonstrations into whole-body humanoid skills. It represents each interaction through contacts between the robot and moving surfaces. These contacts guide dexterous…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.41243",
+          "pdf_url": "https://arxiv.org/pdf/2612.41243.pdf",
+          "code_url": "https://github.com/ForgeAI-Robotics/YanLing",
+          "authors": [
+            "Minghua Liu",
+            "Bingqing Zhao",
+            "Han Yu",
+            "Yuchen Huang"
+          ],
+          "published": "2026-12-25",
+          "timestamp": 1798130821,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "灵巧操作"
+          ],
+          "score": 15
+        },
+        {
+          "id": "arxiv:2612.40796",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+          "summary": "While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.40796",
+          "pdf_url": "https://arxiv.org/pdf/2612.40796.pdf",
+          "code_url": "",
+          "authors": [
+            "Zikang Zhou",
+            "Chantong Wang",
+            "Hongxin Chen",
+            "Liang Zhong"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798111087,
+          "topics": [
+            "VLA / 具身策略",
+            "灵巧操作",
+            "世界模型"
+          ],
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.40964",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "MoRA-World: A World Robots Can Practice In",
+          "summary": "A hybrid neural simulator combining video generation with 3D guidance enables scalable robot policy learning and evaluation by rendering action-conditioned views and generating photorealistic training data from limited…",
+          "source": "HF Daily Papers · ▲20",
+          "url": "https://arxiv.org/abs/2612.40964",
+          "pdf_url": "https://arxiv.org/pdf/2612.40964.pdf",
+          "code_url": "https://github.com/morphi-ai/MoRA-World",
+          "authors": [
+            "Ye Fang",
+            "Shuai Yang",
+            "Xin Ma",
+            "Yixuan Li"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "世界模型",
+            "多模态"
+          ],
+          "upvotes": 20,
+          "score": 20
+        },
+        {
+          "id": "arxiv:2612.41454",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+          "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built…",
+          "source": "HF Daily Papers · ▲15",
+          "url": "https://arxiv.org/abs/2612.41454",
+          "pdf_url": "https://arxiv.org/pdf/2612.41454.pdf",
+          "code_url": "https://github.com/iPPLab/WAM-vs-VLA",
+          "authors": [
+            "Ying Wu",
+            "Boxuan Dong",
+            "Heshuai Li",
+            "Xuanchen Liu"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态",
+            "开源发布"
+          ],
+          "upvotes": 15,
+          "score": 19
+        },
+        {
+          "id": "arxiv:2612.40954",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+          "summary": "EmbodiedPerf provides a standardized, interference-aware benchmark and methodology for measuring task-level latency and energy of embodied AI policies, enabling a performance model and a shared-GPU runtime that improve…",
+          "source": "HF Daily Papers · ▲3",
+          "url": "https://arxiv.org/abs/2612.40954",
+          "pdf_url": "https://arxiv.org/pdf/2612.40954.pdf",
+          "code_url": "https://github.com/wan-research-group/EmbodiedPerf",
+          "authors": [
+            "Yichong Zhang",
+            "Jiayi Qian",
+            "Yanxiang Zhu",
+            "Zizhuo Wang"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "具身前沿"
+          ],
+          "upvotes": 3,
+          "score": 16
+        },
+        {
+          "id": "arxiv:2612.40532",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+          "summary": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state…",
+          "source": "HF Daily Papers · ▲4",
+          "url": "https://arxiv.org/abs/2612.40532",
+          "pdf_url": "https://arxiv.org/pdf/2612.40532.pdf",
+          "code_url": "https://github.com/worldEngineDev/WEDex-Harness",
+          "authors": [
+            "WorldEngine AI Inc.",
+            "Boqian Li",
+            "Changhao Song",
+            "Jieyu Zhao"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "灵巧操作",
+            "推理与后训练",
+            "多模态"
+          ],
+          "upvotes": 4,
+          "score": 16
+        },
+        {
+          "id": "arxiv:2612.41052",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+          "summary": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divisions and warp…",
+          "source": "HF Daily Papers",
+          "url": "https://arxiv.org/abs/2612.41052",
+          "pdf_url": "https://arxiv.org/pdf/2612.41052.pdf",
+          "code_url": "",
+          "authors": [
+            "Lngel Kyo"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "灵巧操作",
+            "Sim-to-Real",
+            "世界模型"
+          ],
+          "upvotes": 0,
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.39353",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+          "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental…",
+          "source": "HF Daily Papers · ▲49",
+          "url": "https://arxiv.org/abs/2612.39353",
+          "pdf_url": "https://arxiv.org/pdf/2612.39353.pdf",
+          "code_url": "https://github.com/biuboomc/Multivac-RSI",
+          "authors": [
+            "Guanxu Chen",
+            "Qihao Lin",
+            "Jingyi Yang",
+            "Xiaoya Lu"
+          ],
+          "published": "2026-12-23",
+          "timestamp": 1797966000,
+          "topics": [
+            "灵巧操作",
+            "AI Agent",
+            "多模态"
+          ],
+          "upvotes": 49,
+          "score": 25
+        },
+        {
+          "id": "arxiv:2612.39800",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+          "summary": "A bottom-up autoregressive model jointly generates geometry, articulation, and physical attributes for simulation-ready articulated 3D assets, with co-training on part-aware and simulation data, achieving…",
+          "source": "HF Daily Papers · ▲11",
+          "url": "https://arxiv.org/abs/2612.39800",
+          "pdf_url": "https://arxiv.org/pdf/2612.39800.pdf",
+          "code_url": "",
+          "authors": [
+            "Xinyu Lian",
+            "Jian Mao",
+            "Wanshui Gan",
+            "Jinghao Yan"
+          ],
+          "published": "2026-12-23",
+          "timestamp": 1797966000,
+          "topics": [
+            "Sim-to-Real"
+          ],
+          "upvotes": 11,
+          "score": 14
+        },
+        {
+          "id": "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+          "summary": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-15",
+          "timestamp": 1797349672,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 3
+        },
+        {
+          "id": "rss:https://huggingface.co/blog/evaleval-eu-ai-office",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+          "summary": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+          "source": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-10",
+          "timestamp": 1796860800,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 4
+        },
+        {
+          "id": "rss:https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+          "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel…",
+          "source": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-08",
+          "timestamp": 1796684746,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 5
+        },
+        {
+          "id": "rss:https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Fantastic ML Discoveries and Where to Find Them",
+          "summary": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine…",
+          "source": "BAIR Blog",
+          "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-05",
+          "timestamp": 1796461200,
+          "topics": [
+            "人形机器人",
+            "VLA / 具身策略",
+            "推理与后训练"
+          ],
+          "score": 7
+        },
+        {
+          "id": "rss:https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "BAIR at NeurIPS 2026",
+          "summary": "--> The Conference on Neural Information Processing Systems (NeurIPS) takes place December 6–12, 2026, in Sydney, Australia, with satellite sites in Atlanta and Paris running December 9–13. BAIR…",
+          "source": "BAIR Blog",
+          "url": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-04",
+          "timestamp": 1796374800,
+          "topics": [
+            "全身运控",
+            "VLA / 具身策略",
+            "灵巧操作"
+          ],
+          "score": 10
+        },
+        {
+          "id": "rss:https://blogs.nvidia.com/blog/grid-data-centers/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+          "summary": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation…",
+          "source": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-04",
+          "timestamp": 1796341313,
+          "topics": [
+            "VLA / 具身策略"
+          ],
+          "score": 3
+        },
+        {
+          "id": "rss:https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "category": "embodied",
+          "kind": "blog",
+          "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+          "summary": "The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new…",
+          "source": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-02",
+          "timestamp": 1796174340,
+          "topics": [
+            "人形机器人"
+          ],
+          "score": 7
+        }
+      ],
+      "llm": [
+        {
+          "id": "rss:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "category": "llm",
+          "kind": "blog",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "summary": "Dedicated cryptanalysis safeguards for Gemini",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-27",
+          "timestamp": 1798383031,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 4
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/519778.html",
+          "category": "llm",
+          "kind": "media",
+          "title": "237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」",
+          "summary": "神经网络只是通向AGI的「脚手架」吗？",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/519778.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-27",
+          "timestamp": 1798345958,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/519770.html",
+          "category": "llm",
+          "kind": "media",
+          "title": "暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness",
+          "summary": "终极目标是亲手下架Claude Code",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/519770.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-27",
+          "timestamp": 1798338008,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 10
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/519757.html",
+          "category": "llm",
+          "kind": "media",
+          "title": "原来OpenAI找到了数学猜想的万能钥匙！",
+          "summary": "张量的欧几里得几何",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/519757.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-27",
+          "timestamp": 1798337714,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/519708.html",
+          "category": "llm",
+          "kind": "media",
+          "title": "OpenAI要办学校了，年薪270万招六边形校长",
+          "summary": "OpenAI要办学校了。",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/519708.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-26",
+          "timestamp": 1798267411,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.41450",
+          "category": "llm",
+          "kind": "paper",
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
+          "source": "HF Daily Papers · ▲186",
+          "url": "https://arxiv.org/abs/2612.41450",
+          "pdf_url": "https://arxiv.org/pdf/2612.41450.pdf",
+          "code_url": "https://github.com/AgentExams/RSIBench",
+          "authors": [
+            "Yuxuan Zhang",
+            "Haoxiang Cao",
+            "Weicheng Gu",
+            "Weichu Xie"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 186,
+          "score": 32
+        },
+        {
+          "id": "arxiv:2612.41291",
+          "category": "llm",
+          "kind": "paper",
+          "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+          "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken…",
+          "source": "HF Daily Papers · ▲230",
+          "url": "https://arxiv.org/abs/2612.41291",
+          "pdf_url": "https://arxiv.org/pdf/2612.41291.pdf",
+          "code_url": "https://github.com/suyoumo/3DGameAgentBench",
+          "authors": [
+            "Yuanhang Xiao",
+            "Weijia Zhang",
+            "Qiyi Wang",
+            "Dongming Zhang"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 230,
+          "score": 32
+        },
+        {
+          "id": "arxiv:2612.41441",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+          "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the…",
+          "source": "HF Daily Papers · ▲15",
+          "url": "https://arxiv.org/abs/2612.41441",
+          "pdf_url": "https://arxiv.org/pdf/2612.41441.pdf",
+          "code_url": "https://github.com/VVeiCao/RetakeBench",
+          "authors": [
+            "Wei Cao",
+            "Hao Zhang",
+            "Jiapeng Tang",
+            "Yuxuan Xue"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "多模态"
+          ],
+          "upvotes": 15,
+          "score": 19
+        },
+        {
+          "id": "arxiv:2612.40502",
+          "category": "llm",
+          "kind": "paper",
+          "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+          "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at…",
+          "source": "HF Daily Papers · ▲14",
+          "url": "https://arxiv.org/abs/2612.40502",
+          "pdf_url": "https://arxiv.org/pdf/2612.40502.pdf",
+          "code_url": "https://github.com/hashgrid-labs/kvbits",
+          "authors": [
+            "Lucian Bicsi"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "架构与效率"
+          ],
+          "upvotes": 14,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.41432",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+          "summary": "Writing a single algorithmic step into the weights of a looped transformer enables exact generalization to much larger mazes and strong performance across benchmarks, while gradient descent on the same architecture…",
+          "source": "HF Daily Papers · ▲10",
+          "url": "https://arxiv.org/abs/2612.41432",
+          "pdf_url": "https://arxiv.org/pdf/2612.41432.pdf",
+          "code_url": "https://github.com/mbzuai-oryx/LoopedWSP",
+          "authors": [
+            "Abdelrahman Elsayed",
+            "Ahmed Heakl",
+            "Abdelrahman Shaker",
+            "Fahad Khan"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "推理与后训练"
+          ],
+          "upvotes": 10,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.41368",
+          "category": "llm",
+          "kind": "paper",
+          "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+          "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We…",
+          "source": "HF Daily Papers · ▲34",
+          "url": "https://arxiv.org/abs/2612.41368",
+          "pdf_url": "https://arxiv.org/pdf/2612.41368.pdf",
+          "code_url": "",
+          "authors": [
+            "Yingxin Li",
+            "Mingqiao Liu",
+            "Kaiyu Jiang",
+            "Yiyang Fan"
+          ],
+          "published": "2026-12-24",
+          "timestamp": 1798052400,
+          "topics": [
+            "AI Agent",
+            "开源发布"
+          ],
+          "upvotes": 34,
+          "score": 18
+        },
+        {
+          "id": "rss:https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "category": "llm",
+          "kind": "blog",
+          "title": "A Sonnet for Another Machine",
+          "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+          "source": "OpenAI News",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-23",
+          "timestamp": 1797984000,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "rss:https://openai.com/index/animating-worlds",
+          "category": "llm",
+          "kind": "blog",
+          "title": "Animating worlds",
+          "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+          "source": "OpenAI News",
+          "url": "https://openai.com/index/animating-worlds",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-23",
+          "timestamp": 1797984000,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.39578",
+          "category": "llm",
+          "kind": "paper",
+          "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+          "summary": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without…",
+          "source": "HF Daily Papers · ▲37",
+          "url": "https://arxiv.org/abs/2612.39578",
+          "pdf_url": "https://arxiv.org/pdf/2612.39578.pdf",
+          "code_url": "https://github.com/YuxueYang1204/WorldVerse",
+          "authors": [
+            "Yuxue Yang",
+            "Chenjie Cao",
+            "Yisu Zhang",
+            "Xuhui Zuo"
+          ],
+          "published": "2026-12-23",
+          "timestamp": 1797966000,
+          "topics": [
+            "世界模型",
+            "多模态",
+            "架构与效率"
+          ],
+          "upvotes": 37,
+          "score": 23
+        },
+        {
+          "id": "arxiv:2612.38897",
+          "category": "llm",
+          "kind": "paper",
+          "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+          "summary": "LLaVA-OneVision-2.5 unifies offline and streaming video understanding using codec-based tokenization and a fork-and-commit duplex inference architecture, enabling efficient full-frame-rate perception and competitive…",
+          "source": "HF Daily Papers · ▲32",
+          "url": "https://arxiv.org/abs/2612.38897",
+          "pdf_url": "https://arxiv.org/pdf/2612.38897.pdf",
+          "code_url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+          "authors": [
+            "Yin Xie",
+            "Yunyao Yan",
+            "Weisong Liu",
+            "Feilong Tang"
+          ],
+          "published": "2026-12-23",
+          "timestamp": 1797966000,
+          "topics": [
+            "多模态"
+          ],
+          "upvotes": 32,
+          "score": 22
+        },
+        {
+          "id": "arxiv:2612.32186",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+          "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states…",
+          "source": "HF Daily Papers · ▲78",
+          "url": "https://arxiv.org/abs/2612.32186",
+          "pdf_url": "https://arxiv.org/pdf/2612.32186.pdf",
+          "code_url": "",
+          "authors": [
+            "Mingfei Lu",
+            "Xixuan Hao",
+            "Zinuo Li",
+            "Xichong Zhang"
+          ],
+          "published": "2026-12-19",
+          "timestamp": 1797620400,
+          "topics": [
+            "推理与后训练",
+            "多模态",
+            "架构与效率"
+          ],
+          "upvotes": 78,
+          "score": 27
+        }
+      ]
+    },
     {
       "week_id": "2026-W52",
       "date": "2026-12-25",
