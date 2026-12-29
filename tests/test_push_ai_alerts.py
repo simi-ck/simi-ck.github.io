@@ -46,10 +46,74 @@ class MobileTest(unittest.TestCase):
         title, entries = deliver.call_args.args
         self.assertIn("【测试】", title)
         self.assertIn("新增 7 条", title)
-        self.assertEqual(len(entries), 1 + push.BATCH)
+        self.assertEqual(len(entries), 1 + 7)
         self.assertIn("待确认 1", push.render_html(entries))
-        self.assertNotIn("消息 1", push.render_html(entries))
+        self.assertIn("消息 1", entries[-1][0])
+        self.assertEqual([url for _, url in entries[1:]],
+                         [rows["items"][i]["url"] for i in (3, 4, 5, 6, 7, 8, 1)])
         self.assertFalse(self.state.exists())
+
+    def test_daily_all_details_and_links_in_rendered_messages(self):
+        now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)
+        rows = feed(*range(28))
+        for i, row in enumerate(rows["items"]):
+            row.update(title="长标题" * 60 + f"标题末尾{i}。", detail="<快讯&>" * 40 + f"详情末尾{i}。")
+        rows["items"][5]["reference"] = "https://support.claude.com/en/articles/123"
+        for channel, render in (("pushplus", push.render_html), ("ntfy", push.render_text)):
+            with self.subTest(channel=channel):
+                deliver = Mock()
+                count = push.daily_digest(rows, self.state, deliver, now, preview=True, channel=channel)
+                self.assertEqual(count, 28)
+                self.assertGreater(deliver.call_count, 1)
+                urls, bodies = [], []
+                for i, call in enumerate(deliver.call_args_list, 1):
+                    title, entries = call.args
+                    self.assertIn(f"{i}/{deliver.call_count}", title)
+                    self.assertIn("【测试】", title)
+                    urls.extend(url for _, url in entries if url != push.PAGE)
+                    bodies.append(render(entries))
+                    self.assertLessEqual(len(bodies[-1].encode()), push.BODY_LIMIT[channel])
+                self.assertEqual(urls, [row["url"] for row in rows["items"]])
+                content = "".join(bodies)
+                if channel == "pushplus":
+                    self.assertNotIn("<快讯&>", content)
+                self.assertIn(rows["items"][5]["reference"], content)
+                for i in range(28):
+                    self.assertEqual(content.count(f"标题末尾{i}。"), 1)
+                    self.assertEqual(content.count(f"详情末尾{i}。"), 1)
+                self.assertFalse(self.state.exists())
+
+    def test_partial_daily_failure_resumes_unaccepted_items(self):
+        now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)
+        rows = feed(*range(12))
+        for row in rows["items"]:
+            row["detail"] = "内容" * 300
+        failed = Mock(side_effect=[None, push.DeliveryError("test")])
+        with self.assertRaises(push.DeliveryError):
+            push.daily_digest(rows, self.state, failed, now)
+        accepted = [url for _, url in failed.call_args_list[0].args[1] if url != push.PAGE]
+        progress = json.loads(self.state.read_text())
+        self.assertEqual(set(progress["seen"]), set(accepted))
+        self.assertNotEqual(progress["date"], now.date().isoformat())
+        retry = Mock()
+        self.assertEqual(push.daily_digest(rows, self.state, retry, now), 12 - len(accepted))
+        rest = [url for call in retry.call_args_list for _, url in call.args[1] if url != push.PAGE]
+        self.assertEqual(accepted + rest, [row["url"] for row in rows["items"]])
+        self.assertIsNone(push.daily_digest(rows, self.state, Mock(), now))
+
+    def test_one_oversized_detail_is_not_marked_seen_midway(self):
+        now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)
+        rows = feed(1)
+        rows["items"][0]["detail"] = "长" * 4400 + "尾声"
+        failed = Mock(side_effect=[None, None, push.DeliveryError("test")])
+        with self.assertRaises(push.DeliveryError):
+            push.daily_digest(rows, self.state, failed, now, channel="ntfy")
+        self.assertEqual(json.loads(self.state.read_text())["seen"], [])
+        retry = Mock()
+        self.assertEqual(push.daily_digest(rows, self.state, retry, now, channel="ntfy"), 1)
+        text = "".join(push.render_text(call.args[1]) for call in retry.call_args_list)
+        self.assertEqual(text.count("长"), 4400)
+        self.assertEqual(text.count("尾声"), 1)
 
     def test_daily_progress_only_after_acceptance_including_late_items(self):
         now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)

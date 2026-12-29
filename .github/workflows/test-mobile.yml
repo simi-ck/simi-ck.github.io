@@ -16,13 +16,13 @@ jobs:
   mobile:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - name: 发送单条测试通知
+      - name: 发送测试早报
         if: github.event_name == 'workflow_dispatch'
         env:
           AI_ALERT_PUSHPLUS_TOKEN: ${{ secrets.AI_ALERT_PUSHPLUS_TOKEN }}
@@ -42,8 +42,9 @@ jobs:
           AI_ALERT_PUSHPLUS_TOKEN: ${{ secrets.AI_ALERT_PUSHPLUS_TOKEN }}
           AI_ALERT_NTFY_TOPIC: ${{ secrets.AI_ALERT_NTFY_TOPIC }}
         run: python3 -B scripts/push_ai_alerts.py --daily --state .mobile-state/daily.json
+      # 即使后续分包发送失败，也保留前面已受理的链接，重跑时只补发剩余内容。
       - name: 保存已受理的早报进度
-        if: github.event_name == 'schedule' && hashFiles('.mobile-state/daily.json') != ''
+        if: always() && github.event_name == 'schedule' && hashFiles('.mobile-state/daily.json') != ''
         uses: actions/cache/save@v5
         with:
           path: .mobile-state/daily.json

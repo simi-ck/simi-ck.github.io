@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 
@@ -21,6 +22,8 @@ CONFIG = Path.home() / ".config/simi-ck-news/mobile.json"
 STATE = Path.home() / ".local/state/simi-ck-news/notified.json"
 CST = dt.timezone(dt.timedelta(hours=8))
 BATCH = 5
+# 按渲染后的 UTF-8 字节数保守分包，包含 HTML 转义、链接和页脚。
+BODY_LIMIT = {"pushplus": 18_000, "ntfy": 3_800}
 KINDS = {"reset", "limit", "model", "signal"}
 
 
@@ -53,9 +56,9 @@ def caption(item, now):
     if item.get("reply"):
         account += " · 回复"
     label = "待确认" if item["kind"] == "signal" else item["label"]
-    lines = [f"【{label}】{item['product']} · {account}", item["title"][:160]]
+    lines = [f"【{label}】{item['product']} · {account}", item["title"]]
     if item.get("detail"):
-        lines.append(item["detail"][:140])
+        lines.append(item["detail"])
     if item["kind"] == "signal":
         lines.append("仅为线索，尚未确认额度重置。")
     timing = f"{when:%m-%d %H:%M} 发布"
@@ -63,7 +66,10 @@ def caption(item, now):
         end = dt.datetime.fromisoformat(item["until"]).astimezone(CST)
         status = "已结束" if end <= now else "截止"
         timing += f" · {status} {end:%m-%d %H:%M}"
-    return lines + [timing]
+    lines.append(timing)
+    if item.get("reference") and item["reference"] != item["url"]:
+        lines.append("官方说明 " + item["reference"])
+    return lines
 
 
 def notification(items, now):
@@ -84,6 +90,54 @@ def render_html(entries):
         sections.append(f'<p>{content}</p>')
     sections.append(f'<p>北京时间 · <a href="{PAGE}">全部 AI 快讯</a></p>')
     return "".join(sections)
+
+
+def render_text(entries):
+    blocks = ["\n".join(lines) + ("\n" + url if url != PAGE else "") for lines, url in entries]
+    return "\n\n".join(blocks) + "\n\n北京时间 · 点按查看全部快讯"
+
+
+def message_pages(entries, channel):
+    """优先整条放入同一页。单条超长时按字符拆开，保留原文链接。"""
+    render = render_html if channel == "pushplus" else render_text
+
+    def fits(page):
+        return len(render(page).encode("utf-8")) <= BODY_LIMIT[channel]
+
+    pages, page = [], []
+    for lines, url in entries:
+        entry = (lines, url)
+        if page and not fits(page + [entry]):
+            pages.append(page)
+            page = []
+        while not fits([entry]):
+            text = "\n".join(entry[0])
+            low, high = 0, len(text)
+            while high - low > 1:
+                mid = (low + high) // 2
+                if fits([(text[:mid].split("\n"), url)]):
+                    low = mid
+                else:
+                    high = mid
+            if not low:
+                raise DeliveryError("原文链接超出推送长度限制。")
+            pages.append([(text[:low].split("\n"), url)])
+            entry = (text[low:].split("\n"), url)
+        page.append(entry)
+    if page:
+        pages.append(page)
+    return pages
+
+
+def deliver_pages(title, entries, channel, deliver):
+    """每次服务受理后，返回完整发出的链接及是否已到最后一页。"""
+    pages = message_pages(entries, channel)
+    for index, page in enumerate(pages, 1):
+        heading = title if len(pages) == 1 else f"{title} · {index}/{len(pages)}"
+        deliver(heading, page)
+        last = index == len(pages)
+        continued = None if last else pages[index][0][1]
+        yield {url for _, url in page if url not in (PAGE, continued)}, last
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -112,13 +166,8 @@ def send(channel, key, title, entries):
     elif channel == "ntfy":
         if not re.fullmatch(r"[a-zA-Z0-9_-]{22,64}", key):
             raise DeliveryError("请使用 22 至 64 位难以猜测的 ntfy 主题。")
-        blocks = ["\n".join(lines) + "\n" + url for lines, url in entries]
-        message = "\n\n".join(blocks) + "\n\n北京时间 · 点按查看全部快讯"
-        if len(message.encode()) > 3800:
-            message = "\n\n".join("\n".join(lines[:2]) for lines, _ in entries)
-            message += "\n\n点按查看全部快讯与原文"
         response = post_json("https://ntfy.sh/", {
-            "topic": key, "title": title, "message": message, "click": PAGE,
+            "topic": key, "title": title, "message": render_text(entries), "click": PAGE,
         })
         if not isinstance(response, dict) or not response.get("id") or response.get("topic") != key:
             raise DeliveryError("ntfy 未确认接收，稍后重试。")
@@ -136,7 +185,7 @@ def live_feed():
         return json.load(response)
 
 
-def dispatch(feed, state, deliver, baseline=None):
+def dispatch(feed, state, deliver, baseline=None, channel="pushplus"):
     """按原文永久链接去重。每批获服务确认后才写入进度。"""
     current = read_feed(feed)
     if not current:
@@ -152,14 +201,14 @@ def dispatch(feed, state, deliver, baseline=None):
     now = dt.datetime.now(CST)
     for pos in range(0, len(pending), BATCH):
         batch = pending[pos:pos + BATCH]
-        deliver(*notification(batch, now))
-        known.update(row["url"] for row in batch)
-        save_json(state, {"seen": sorted(known)})
+        for accepted, _ in deliver_pages(*notification(batch, now), channel, deliver):
+            known.update(accepted)
+            save_json(state, {"seen": sorted(known)})
     return len(pending)
 
 
-def daily_digest(feed, state, deliver, now, preview=False):
-    """按北京时间每天发送一条。测试只预览近 24 小时，不读写正式进度。"""
+def daily_digest(feed, state, deliver, now, preview=False, channel="pushplus"):
+    """按北京时间每天发送一期。测试只预览近 24 小时，不读写正式进度。"""
     now = now.astimezone(CST)
     day = now.date().isoformat()
     previous = {} if preview or not state.exists() else json.loads(state.read_text(encoding="utf-8"))
@@ -176,7 +225,8 @@ def daily_digest(feed, state, deliver, now, preview=False):
             continue
         if previous or published > cutoff:
             pending.append(row)
-        known.add(url)
+        else:
+            known.add(url)  # 首次运行前的历史记录不补发。
     pending.sort(key=lambda row: (row["kind"] == "signal", row.get("account") != "thsottiaux",
                                   -dt.datetime.fromisoformat(row["published"]).timestamp()))
 
@@ -194,12 +244,16 @@ def daily_digest(feed, state, deliver, now, preview=False):
         intro.append(f"上次全量检查 {checked:%m-%d %H:%M}（北京时间）")
     if feed.get("unavailable") or feed.get("replies_unavailable"):
         intro.append("部分来源暂不可用，以下仅统计已收录的快讯。")
-    if total > BATCH:
-        intro.append(f"以下展示 {BATCH} 条重点，点按全部 AI 快讯查看其余内容。")
-    entries = [(intro, PAGE)] + [(caption(item, now), item["url"]) for item in pending[:BATCH]]
-    deliver(title, entries)
-    if not preview:
-        save_json(state, {"date": day, "seen": sorted(known)})
+    entries = [(intro, PAGE)]
+    for index, item in enumerate(pending, 1):
+        lines = caption(item, now)
+        lines[0] = f"{index}. {lines[0]}"
+        entries.append((lines, item["url"]))
+
+    for accepted, last in deliver_pages(title, entries, channel, deliver):
+        if not preview:
+            known.update(accepted)
+            save_json(state, {"date": day if last else previous.get("date", ""), "seen": sorted(known)})
     return total
 
 
@@ -208,7 +262,7 @@ def main():
     parser.add_argument("--state", type=Path)
     parser.add_argument("--baseline", type=Path, help="首次运行前的快讯文件")
     parser.add_argument("--local", action="store_true", help="使用本机绑定，读取已发布的快讯")
-    parser.add_argument("--test", action="store_true", help="只推送一条明确标注的测试消息")
+    parser.add_argument("--test", action="store_true", help="推送标注为测试的消息，不更新正式进度")
     parser.add_argument("--daily", action="store_true", help="按北京时间每日汇总一次，可搭配 --test 预览")
     args = parser.parse_args()
     if args.state is None:
@@ -233,13 +287,22 @@ def main():
         return 0
     if args.daily:
         data = live_feed() if args.local else json.loads(FEED.read_text(encoding="utf-8"))
-        count = daily_digest(data, args.state, lambda *payload: send(channel, key, *payload),
-                             dt.datetime.now(CST), preview=args.test)
+        sent = 0
+
+        def deliver(title, entries):
+            nonlocal sent
+            if channel == "pushplus" and sent and sent % 5 == 0:
+                time.sleep(61)
+            send(channel, key, title, entries)
+            sent += 1
+
+        count = daily_digest(data, args.state, deliver, dt.datetime.now(CST),
+                             preview=args.test, channel=channel)
         if count is None:
             print("今日早报已发送，跳过。")
         else:
             mode = "测试早报" if args.test else "每日早报"
-            print(f"推送服务已受理一条{mode}，共 {count} 条快讯。")
+            print(f"推送服务已受理{mode}，共 {count} 条快讯，分 {sent} 条消息发送。")
         return 0
     if args.test:
         test_message(channel, key)
@@ -250,7 +313,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = live_feed() if args.local else json.loads(FEED.read_text())
         before = json.loads(args.baseline.read_text()) if args.baseline and not args.state.exists() else None
-        count = dispatch(data, args.state, lambda *payload: send(channel, key, *payload), before)
+        count = dispatch(data, args.state, lambda *payload: send(channel, key, *payload), before, channel)
     print(f"推送服务受理的新增快讯共 {count} 条。")
     return 0
 
