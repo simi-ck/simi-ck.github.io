@@ -62,6 +62,35 @@ node --test tests/*.test.js
 
 `python3 -B scripts/update_ai_alerts.py` 只刷新 [快讯数据](assets/data/ai-alerts.json)。无需在 X 登录，不会操作个人关注列表、读取账户用量或发送额外通知。抓取部分失败时会保留窗口内已收录的内容，所有 X 订阅均失败时保留旧文件。日报与快讯独立运行。
 
+### AI 快讯手机推送
+
+推送覆盖[整个 AI 快讯栏目](https://simi-ck.github.io/?report=x#news)，包括模型发布、额度重置、额度调整、待确认线索以及收录的公开回复。网页上的筛选不会影响手机订阅。周报仍然独立发送。可在以下两种方式中选一种，避免同一手机收到两份通知。
+
+**本机绑定（Ubuntu）**
+
+安装好 Python 3、PyQt5、qrencode 和 systemd 用户服务后，在项目根目录执行 `bash scripts/install_mobile.sh`。打开应用菜单中的“AI 快讯手机推送”。
+
+1. 微信用户在 [PushPlus 一对一页面](https://www.pushplus.plus/push1.html) 扫码登录，按页面提示关注公众号，将本人的消息令牌粘贴进绑定窗口。也可选择 [ntfy 手机应用](https://docs.ntfy.sh/subscribe/phone/)，订阅窗口生成的随机主题。知道主题名的人可以读取和发布该主题的消息，请妥善保管。
+2. 点击“发送测试消息”。确认本人手机收到后，再点“手机已收到，启用推送”。旧快讯不会集中补发。
+3. 可关闭窗口。本机用户定时器 `simi-ck-mobile.timer` 每 5 分钟检查网站已发布的数据，上游账号的采集频率不变。电脑离线或用户服务停止时推送暂停，再次运行时补发当前列表内尚未处理的消息。
+
+本机凭据仅保存在当前用户的 `~/.config/simi-ck-news/mobile.json`，文件权限为 600。“解绑”会关闭本机推送并删除该文件。升级脚本后可重新运行安装命令，不会重置已读记录。
+
+**GitHub Actions 云端推送**
+
+电脑关机期间也需要通知时，可在[仓库 Actions Secrets](https://github.com/simi-ck/simi-ck.github.io/settings/secrets/actions/new) 中新建下列一项。不要把密钥放在网页、仓库文件、工作流输入参数或聊天中。
+
+| Secret 名称 | 内容 |
+| --- | --- |
+| `AI_ALERT_PUSHPLUS_TOKEN` | PushPlus 一对一消息令牌，默认发给本人微信 |
+| `AI_ALERT_NTFY_TOPIC` | 已在 ntfy.sh 订阅的随机主题名，使用 22–64 位英文字母、数字、下划线或短横线 |
+
+保存后手动运行[测试手机推送](https://github.com/simi-ck/simi-ck.github.io/actions/workflows/test-mobile.yml)并确认本人收到。定时任务按快讯检查频率发送新增消息。手动刷新快讯时默认跳过推送。若同时配置两个 Secret，会优先使用 PushPlus。删除对应 Secret 即停止该渠道的云端推送。
+
+**发送与去重**
+
+按原文链接去重，Tibo 的明确消息优先，待确认的线索单列，每批最多 5 条。只在服务受理后记录该批，未受理的批次会在后续检查时重试。云端使用 Actions 缓存记录公开链接，本机将链接保存在 `~/.local/state/simi-ck-news/notified.json`。缓存丢失时，以本轮更新前的快讯作为起点。服务受理并不保证手机收到，遇到网络超时或缓存丢失时可能有重复或遗漏。详见 [PushPlus 接口说明](https://www.pushplus.plus/doc/guide/api.html) 和 [ntfy 发布文档](https://docs.ntfy.sh/publish/)。
+
 ## 本地预览
 
 在项目根目录运行以下命令，然后访问 [本地首页](http://127.0.0.1:8537/)。

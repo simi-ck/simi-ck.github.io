@@ -1,0 +1,20 @@
+name: 测试 AI 快讯手机推送
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  test-mobile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 发送单条测试通知
+        env:
+          AI_ALERT_PUSHPLUS_TOKEN: ${{ secrets.AI_ALERT_PUSHPLUS_TOKEN }}
+          AI_ALERT_NTFY_TOPIC: ${{ secrets.AI_ALERT_NTFY_TOPIC }}
+        run: python3 -B scripts/push_ai_alerts.py --test

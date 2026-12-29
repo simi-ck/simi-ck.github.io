@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       skip_notify:
-        description: "跳过已配置的周一微信摘要（1=跳过，0=保留）"
+        description: "跳过手机推送和周一微信摘要（1=跳过，0=发送）"
         required: false
         default: "1"
 
@@ -36,6 +36,17 @@ jobs:
 
       - name: Test calendar and selection rules
         run: python3 -B -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Save the pre-refresh baseline for personal mobile alerts
+        id: mobile
+        env:
+          ENABLED: ${{ secrets.AI_ALERT_PUSHPLUS_TOKEN != '' || secrets.AI_ALERT_NTFY_TOPIC != '' }}
+          SKIP_MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_notify != '0' }}
+        run: |
+          if [[ "$ENABLED" == "true" && "$SKIP_MANUAL" != "true" ]]; then
+            cp assets/data/ai-alerts.json "$RUNNER_TEMP/before-alerts.json"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Refresh public AI alerts
         id: alerts
@@ -87,6 +98,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+
+      # 只缓存公开原文链接。手机令牌与 ntfy 主题只传给发送步骤。
+      - name: Restore mobile notification history
+        if: steps.mobile.outputs.enabled == 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: .mobile-state/seen.json
+          key: ai-mobile-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ai-mobile-v1-
+
+      - name: Notify the owner of new AI alerts
+        id: notify
+        if: steps.mobile.outputs.enabled == 'true'
+        env:
+          AI_ALERT_PUSHPLUS_TOKEN: ${{ secrets.AI_ALERT_PUSHPLUS_TOKEN }}
+          AI_ALERT_NTFY_TOPIC: ${{ secrets.AI_ALERT_NTFY_TOPIC }}
+        run: |
+          if [[ -f .mobile-state/seen.json ]]; then
+            cp .mobile-state/seen.json "$RUNNER_TEMP/seen-before.json"
+          fi
+          python3 -B scripts/push_ai_alerts.py --baseline "$RUNNER_TEMP/before-alerts.json" --state .mobile-state/seen.json
+
+      - name: Check for new delivery receipts, including partially sent batches
+        id: receipts
+        if: always() && steps.mobile.outputs.enabled == 'true' && steps.notify.outcome != 'skipped'
+        run: |
+          if [[ -f .mobile-state/seen.json ]] && ! cmp -s "$RUNNER_TEMP/seen-before.json" .mobile-state/seen.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Remember accepted public URLs
+        if: always() && steps.receipts.outputs.changed == 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .mobile-state/seen.json
+          key: ai-mobile-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Report source outages after publishing unaffected feeds
         if: steps.alerts.outcome == 'failure' || steps.research.outcome == 'failure'

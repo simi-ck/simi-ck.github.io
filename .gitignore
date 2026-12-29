@@ -2,4 +2,4 @@
 pictures/
 .DS_Store
 .env.news
-
+.mobile-state/
