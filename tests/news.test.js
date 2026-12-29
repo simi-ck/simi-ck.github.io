@@ -25,6 +25,17 @@ test("news_sources.json 包含所有指定关注公众号与双赛道 arXiv 配�
   }
 });
 
+test("GitHubStore 使用可供云端访问的 RSS，已发布的订阅配置与采集器一致", () => {
+  const cfg = JSON.parse(readFileSync(configPath, "utf8"));
+  const data = JSON.parse(readFileSync(dataPath, "utf8"));
+  const accounts = (list) => list.filter((account) => account.name === "GitHubStore");
+  const configured = accounts(cfg.wechat_watchlist);
+  assert.equal(configured.length, 1);
+  assert.equal(configured[0].status, "rss_active");
+  assert.equal(new URL(configured[0].rss_url).protocol, "https:");
+  assert.deepEqual(accounts(data.sources.wechat_watchlist), configured);
+});
+
 test("news.json 结构合法且同时包含具身智能与大模型条目", () => {
   const data = JSON.parse(readFileSync(dataPath, "utf8"));
   assert.ok(Array.isArray(data.issues) && data.issues.length >= 1, "issues 不能为空");

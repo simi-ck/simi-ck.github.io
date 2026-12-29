@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 11:24",
+  "updated_at": "2026-12-29 14:28",
   "schedule": "北京时间每天 09:00 更新日报，每周一汇总上周",
   "site_url": "https://simi-ck.github.io/#news",
   "sources": {
@@ -166,9 +166,9 @@
       {
         "name": "GitHubStore",
         "category": "both",
-        "focus": "热门开源项目、AI 工具与工程实战精选（待贴推文链接接入）",
-        "status": "watchlist",
-        "rss_url": ""
+        "focus": "热门开源项目、AI 工具、智能体与工程实践",
+        "status": "rss_active",
+        "rss_url": "https://wechat2rss.bestblogs.dev/feed/bbc6b268b1723fa06b2d2ac382c484cb71ea90fa.xml"
       },
       {
         "name": "具身运控",
@@ -189,10 +189,10 @@
   "daily_issues": [
     {
       "date": "2026-12-29",
-      "updated_at": "2026-12-29 11:24",
+      "updated_at": "2026-12-29 14:28",
       "briefs": {
         "embodied": "本期热点包括 灵巧操作（34 条）、VLA / 具身策略（20 条）、世界模型（18 条）。代表工作有 Narua-0、DexHarness、YanLing。",
-        "llm": "本期热点包括 AI Agent（45 条）、推理与后训练（14 条）、多模态（9 条）。代表工作有 Spatial-RSI、MiniDots、APUS-Reflex4-10M。"
+        "llm": "本期热点包括 AI Agent（44 条）、推理与后训练（15 条）、多模态（9 条）。代表工作有 Spatial-RSI、MiniDots、APUS-Reflex4-10M。"
       },
       "embodied": [
         {
@@ -2132,30 +2132,6 @@
           "summary_zh": "JevBot 把机械臂下一关键帧的决策拆成八道选择题，模型只需一次前向计算，无须先生成文字指令。"
         },
         {
-          "id": "arxiv:2612.37610",
-          "category": "embodied",
-          "kind": "paper",
-          "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
-          "summary": "Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success.",
-          "source": "HF Daily Papers · ▲30",
-          "url": "https://arxiv.org/abs/2612.37610",
-          "pdf_url": "https://arxiv.org/pdf/2612.37610.pdf",
-          "code_url": "",
-          "authors": [
-            "Geyi Fan",
-            "Yuji Wang",
-            "Yi Su",
-            "Tong Zhang"
-          ],
-          "published": "2026-12-23",
-          "timestamp": 1797984000,
-          "topics": [
-            "AI Agent"
-          ],
-          "upvotes": 30,
-          "score": 18
-        },
-        {
           "id": "arxiv:2612.38632",
           "category": "embodied",
           "kind": "paper",
@@ -2204,6 +2180,30 @@
           "upvotes": 10,
           "score": 18,
           "summary_zh": "SunyaWM 联合学习状态与动作的变化，研究为什么更容易读出视觉信息的状态表示有时反而难以用于控制。"
+        },
+        {
+          "id": "arxiv:2612.37610",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+          "summary": "Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success.",
+          "source": "HF Daily Papers · ▲30",
+          "url": "https://arxiv.org/abs/2612.37610",
+          "pdf_url": "https://arxiv.org/pdf/2612.37610.pdf",
+          "code_url": "",
+          "authors": [
+            "Geyi Fan",
+            "Yuji Wang",
+            "Yi Su",
+            "Tong Zhang"
+          ],
+          "published": "2026-12-23",
+          "timestamp": 1797984000,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 30,
+          "score": 18
         },
         {
           "id": "arxiv:2612.37438",
@@ -3073,6 +3073,44 @@
             "AI Agent"
           ],
           "score": 1
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s?__biz=MzkxNjQ4MzMyOA==&mid=2247496663&idx=1&sn=9a303cc08c138d5f048f8ddd0aeadbd5",
+          "category": "llm",
+          "kind": "media",
+          "title": "上周涨星最快的10个开源项目",
+          "summary": "本周GitHub涨星Top10：orca多Agent调度连续三周居首，Argus成Windows任务管理黑马，ponytail主打反过度工程，context-mode省Token，另有本地推理引擎、Claude Code实践、自进化智能体、OpenAI插件规范、全球态势仪表盘与LangBot聊天平台。",
+          "source": "公众号·GitHubStore",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkxNjQ4MzMyOA==&mid=2247496663&idx=1&sn=9a303cc08c138d5f048f8ddd0aeadbd5",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-25",
+          "timestamp": 1798170780,
+          "topics": [
+            "推理与后训练",
+            "AI Agent",
+            "开源发布"
+          ],
+          "score": 23
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s?__biz=MzkxNjQ4MzMyOA==&mid=2247496663&idx=2&sn=044d803a8f2773811ba0f44a2fc9c93c",
+          "category": "llm",
+          "kind": "media",
+          "title": "欧盟AI科学小组最新研究报告：建议全球协议限制AI研发自动化与RSI",
+          "summary": "这份研究意见的核心问题是：前沿AI开发者正在多大程度上把AI研发工作交给AI自己完成，递归自我改进（RSI）",
+          "source": "公众号·GitHubStore",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkxNjQ4MzMyOA==&mid=2247496663&idx=2&sn=044d803a8f2773811ba0f44a2fc9c93c",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-25",
+          "timestamp": 1798170780,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 14
         },
         {
           "id": "arxiv:2612.41873",
@@ -4692,52 +4730,6 @@
           "timestamp": 1798206569,
           "topics": [
             "大模型前沿"
-          ],
-          "score": 1
-        },
-        {
-          "id": "arxiv:2612.42034",
-          "category": "llm",
-          "kind": "paper",
-          "title": "From Permission Grants to Agent Delegation: How Users Understand and Manage AI Agent Authorization",
-          "summary": "Authorization is foundational to agent security, defining what agents may access and do on users' behalf. Yet how users understand and govern this authority remains underexplored. Guided by Human-Centered AI, we conducted a landscape analysis of 18 commercial…",
-          "source": "arXiv cs.HC",
-          "url": "https://arxiv.org/abs/2612.42034",
-          "pdf_url": "https://arxiv.org/pdf/2612.42034.pdf",
-          "code_url": "",
-          "authors": [
-            "Yi Evie Zhang",
-            "Yujin Zhang",
-            "Yuchen Wu",
-            "Yumeng Wang"
-          ],
-          "published": "2026-12-25",
-          "timestamp": 1798196061,
-          "topics": [
-            "AI Agent"
-          ],
-          "score": 1
-        },
-        {
-          "id": "arxiv:2612.41723",
-          "category": "llm",
-          "kind": "paper",
-          "title": "Student Performance Improvement in the Single-Variable Calculus Track with Course-Bound AI Agents: An Analysis of the First Pilot of AID-CIF",
-          "summary": "Students who used course-bound AI agents for homework in gateway mathematics scored 8.6 points higher at the end of the term than comparison students of the same instructors with the same first-exam score. They also had half the odds of a withdrawal or a…",
-          "source": "arXiv cs.CY",
-          "url": "https://arxiv.org/abs/2612.41723",
-          "pdf_url": "https://arxiv.org/pdf/2612.41723.pdf",
-          "code_url": "",
-          "authors": [
-            "Juan B. Gutiérrez",
-            "Reza Aghayan",
-            "Armando Arciniega",
-            "Zhiyuan Jia"
-          ],
-          "published": "2026-12-25",
-          "timestamp": 1798170323,
-          "topics": [
-            "AI Agent"
           ],
           "score": 1
         }

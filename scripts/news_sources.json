@@ -258,9 +258,9 @@
     {
       "name": "GitHubStore",
       "category": "both",
-      "focus": "热门开源项目、AI 工具与工程实战精选（待贴推文链接接入）",
-      "status": "watchlist",
-      "rss_url": ""
+      "focus": "热门开源项目、AI 工具、智能体与工程实践",
+      "status": "rss_active",
+      "rss_url": "https://wechat2rss.bestblogs.dev/feed/bbc6b268b1723fa06b2d2ac382c484cb71ea90fa.xml"
     },
     {
       "name": "具身运控",
