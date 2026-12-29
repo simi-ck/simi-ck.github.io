@@ -85,11 +85,13 @@ node --test tests/*.test.js
 | `AI_ALERT_PUSHPLUS_TOKEN` | PushPlus 一对一消息令牌，默认发给本人微信 |
 | `AI_ALERT_NTFY_TOPIC` | 已在 ntfy.sh 订阅的随机主题名，使用 22–64 位英文字母、数字、下划线或短横线 |
 
-保存后手动运行[测试手机推送](https://github.com/simi-ck/simi-ck.github.io/actions/workflows/test-mobile.yml)并确认本人收到。定时任务按快讯检查频率发送新增消息。手动刷新快讯时默认跳过推送。若同时配置两个 Secret，会优先使用 PushPlus。删除对应 Secret 即停止该渠道的云端推送。
+保存后手动运行[早报测试](https://github.com/simi-ck/simi-ck.github.io/actions/workflows/test-mobile.yml)，微信会收到一条标明“测试”的近 24 小时快讯汇总。测试不改变正式进度。若同时配置两个 Secret，会优先使用 PushPlus。删除对应 Secret 即停止该渠道的云端推送。
+
+**每天北京时间 09:30**，GitHub Actions 汇总上次早报以来收录的快讯，发送一条消息。早报按类型统计全部新增，优先展示 Tibo 的明确消息，附最多 5 条详情和完整栏目链接。没有新增也会发一条简报。GitHub 排队时可能稍晚送达。日常采集和手动刷新仅更新网站。周报使用单独的通知渠道。
 
 **发送与去重**
 
-按原文链接去重，Tibo 的明确消息优先，待确认的线索单列，每批最多 5 条。只在服务受理后记录该批，未受理的批次会在后续检查时重试。云端使用 Actions 缓存记录公开链接，本机将链接保存在 `~/.local/state/simi-ck-news/notified.json`。缓存丢失时，以本轮更新前的快讯作为起点。服务受理并不保证手机收到，遇到网络超时或缓存丢失时可能有重复或遗漏。详见 [PushPlus 接口说明](https://www.pushplus.plus/doc/guide/api.html) 和 [ntfy 发布文档](https://docs.ntfy.sh/publish/)。
+云端按北京时间日期和原文链接去重，服务受理后才将日期和公开链接写入 Actions 缓存。首次运行或缓存丢失时汇总近 24 小时的快讯。本机模式仍按新增链接分批发送，每批最多 5 条，进度保存在 `~/.local/state/simi-ck-news/notified.json`。服务受理并不保证手机收到，遇到网络超时或缓存丢失时可能有重复或遗漏。详见 [PushPlus 接口说明](https://www.pushplus.plus/doc/guide/api.html) 和 [ntfy 发布文档](https://docs.ntfy.sh/publish/)。
 
 ## 本地预览
 

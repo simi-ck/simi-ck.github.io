@@ -79,7 +79,9 @@ def render_html(entries):
     sections = []
     for lines, url in entries:
         content = "<br>".join(html.escape(line) for line in lines)
-        sections.append(f'<p>{content}<br><a href="{html.escape(url, quote=True)}">查看原文</a></p>')
+        if url != PAGE:
+            content += f'<br><a href="{html.escape(url, quote=True)}">查看原文</a>'
+        sections.append(f'<p>{content}</p>')
     sections.append(f'<p>北京时间 · <a href="{PAGE}">全部 AI 快讯</a></p>')
     return "".join(sections)
 
@@ -156,13 +158,61 @@ def dispatch(feed, state, deliver, baseline=None):
     return len(pending)
 
 
+def daily_digest(feed, state, deliver, now, preview=False):
+    """按北京时间每天发送一条。测试只预览近 24 小时，不读写正式进度。"""
+    now = now.astimezone(CST)
+    day = now.date().isoformat()
+    previous = {} if preview or not state.exists() else json.loads(state.read_text(encoding="utf-8"))
+    if previous.get("date", "") >= day:
+        return None
+
+    current = read_feed(feed)
+    known = set(previous.get("seen", []))
+    cutoff = now - dt.timedelta(days=1)
+    pending = []
+    for url, row in current.items():
+        published = dt.datetime.fromisoformat(row["published"]).astimezone(CST)
+        if published > now or url in known:
+            continue
+        if previous or published > cutoff:
+            pending.append(row)
+        known.add(url)
+    pending.sort(key=lambda row: (row["kind"] == "signal", row.get("account") != "thsottiaux",
+                                  -dt.datetime.fromisoformat(row["published"]).timestamp()))
+
+    total = len(pending)
+    summary = f"新增 {total} 条" if total else "暂无新增"
+    title = ("【测试】" if preview else "") + f"AI 快讯早报 · {now:%m月%d日} · {summary}"
+    period = "上次早报以来" if previous else "最近 24 小时"
+    intro = [f"{period}，{summary}。"]
+    if total:
+        labels = [("reset", "额度重置"), ("limit", "额度调整"), ("model", "模型发布"), ("signal", "待确认")]
+        intro.append(" · ".join(f"{label} {count}" for kind, label in labels
+                                if (count := sum(item["kind"] == kind for item in pending))))
+    if feed.get("full_checked_at"):
+        checked = dt.datetime.fromisoformat(feed["full_checked_at"]).astimezone(CST)
+        intro.append(f"上次全量检查 {checked:%m-%d %H:%M}（北京时间）")
+    if feed.get("unavailable") or feed.get("replies_unavailable"):
+        intro.append("部分来源暂不可用，以下仅统计已收录的快讯。")
+    if total > BATCH:
+        intro.append(f"以下展示 {BATCH} 条重点，点按全部 AI 快讯查看其余内容。")
+    entries = [(intro, PAGE)] + [(caption(item, now), item["url"]) for item in pending[:BATCH]]
+    deliver(title, entries)
+    if not preview:
+        save_json(state, {"date": day, "seen": sorted(known)})
+    return total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--state", type=Path, default=STATE)
+    parser.add_argument("--state", type=Path)
     parser.add_argument("--baseline", type=Path, help="首次运行前的快讯文件")
     parser.add_argument("--local", action="store_true", help="使用本机绑定，读取已发布的快讯")
     parser.add_argument("--test", action="store_true", help="只推送一条明确标注的测试消息")
+    parser.add_argument("--daily", action="store_true", help="按北京时间每日汇总一次，可搭配 --test 预览")
     args = parser.parse_args()
+    if args.state is None:
+        args.state = STATE.with_name("daily.json") if args.daily else STATE
     if args.local:
         if not CONFIG.is_file():
             print("尚未绑定手机。")
@@ -180,6 +230,16 @@ def main():
         if args.test:
             raise DeliveryError("请先配置 AI 快讯专用的推送凭据。")
         print("未设置 AI 快讯专用推送渠道，跳过。")
+        return 0
+    if args.daily:
+        data = live_feed() if args.local else json.loads(FEED.read_text(encoding="utf-8"))
+        count = daily_digest(data, args.state, lambda *payload: send(channel, key, *payload),
+                             dt.datetime.now(CST), preview=args.test)
+        if count is None:
+            print("今日早报已发送，跳过。")
+        else:
+            mode = "测试早报" if args.test else "每日早报"
+            print(f"推送服务已受理一条{mode}，共 {count} 条快讯。")
         return 0
     if args.test:
         test_message(channel, key)

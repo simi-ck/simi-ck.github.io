@@ -24,6 +24,44 @@ class MobileTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.state = Path(tmp.name) / "state.json"
 
+    def test_daily_once_in_beijing_and_empty_next_day(self):
+        now = dt.datetime(2026, 12, 29, 1, 30, tzinfo=dt.timezone.utc)
+        deliver = Mock()
+        self.assertEqual(push.daily_digest(feed(1, 1), self.state, deliver, now), 1)
+        self.assertIsNone(push.daily_digest(feed(1, 2), self.state, deliver, now + dt.timedelta(hours=12)))
+        deliver.assert_called_once()
+        self.assertEqual(push.daily_digest(feed(1), self.state, deliver, now + dt.timedelta(days=1)), 0)
+        self.assertIn("暂无新增", deliver.call_args.args[0])
+        self.assertEqual(deliver.call_count, 2)
+
+    def test_daily_preview_is_one_real_summary_without_progress(self):
+        now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)
+        rows = feed(*range(9))
+        rows["items"][0]["published"] = "2026-12-28T08:00+08:00"
+        rows["items"][1]["kind"] = "signal"
+        rows["items"][2]["published"] = "2026-12-30T08:00+08:00"
+        deliver = Mock()
+        self.assertEqual(push.daily_digest(rows, self.state, deliver, now, preview=True), 7)
+        deliver.assert_called_once()
+        title, entries = deliver.call_args.args
+        self.assertIn("【测试】", title)
+        self.assertIn("新增 7 条", title)
+        self.assertEqual(len(entries), 1 + push.BATCH)
+        self.assertIn("待确认 1", push.render_html(entries))
+        self.assertNotIn("消息 1", push.render_html(entries))
+        self.assertFalse(self.state.exists())
+
+    def test_daily_progress_only_after_acceptance_including_late_items(self):
+        now = dt.datetime(2026, 12, 29, 9, 30, tzinfo=push.CST)
+        with self.assertRaises(push.DeliveryError):
+            push.daily_digest(feed(1), self.state, Mock(side_effect=push.DeliveryError("test")), now)
+        self.assertFalse(self.state.exists())
+        self.assertEqual(push.daily_digest(feed(1), self.state, Mock(), now), 1)
+        before = self.state.read_bytes()
+        push.daily_digest(feed(1, 2), self.state, Mock(), now, preview=True)
+        self.assertEqual(self.state.read_bytes(), before)
+        self.assertEqual(push.daily_digest(feed(1, 2), self.state, Mock(), now + dt.timedelta(days=1)), 1)
+
     def test_start_once_and_increment(self):
         delivery = Mock()
         initial = feed(1, 2, 3)
