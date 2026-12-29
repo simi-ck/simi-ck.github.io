@@ -12,9 +12,11 @@
 | [墨页 Moye 1.1.1](https://simi-ck.github.io/project.html?id=moye) | 五款东方护眼主题切换、即时 Markdown 排版与模拟导出 PDF | Ubuntu amd64 / arm64 压缩包 |
 | [Fairino Upgrader 1.5.0](https://simi-ck.github.io/project.html?id=fairino) | 用示例配置检查版本、选择机械臂、离线预览计划，未连接控制器 | Ubuntu amd64 和 arm64 通用、Apple 芯片 Mac |
 | [译读 Folio 1.3.3](https://simi-ck.github.io/project.html?id=folio) | 用本机 Qwen4 翻译示例论文第一页，核对译文并保存高亮笔记 | Ubuntu amd64、Apple 芯片 Mac |
-| [R1 DataViewer Studio 1.7.0](https://simi-ck.github.io/project.html?id=r1) | 回放三维姿态，定位第 241 帧的异常，修改后再次检查 | Ubuntu amd64 和 arm64 分包、Apple 芯片 Mac |
+| [R1 DataViewer Studio 1.7.0](https://simi-ck.github.io/project.html?id=r1) | 1.8.1 实录展示 G1 分组曲线和双肘叠加比较，下载区保留 R1 1.7.0 | Ubuntu amd64 和 arm64 分包、Apple 芯片 Mac |
 
-[下载 R1 模拟录制](assets/demos/R1-Demo.mcap) 可跟着视频操作。数据为 30 Hz 的 ROS 2 JointState，共 481 帧，含一个特意设置的跳变点，仅供离线回放。
+[下载演示中的 G1 模拟录制](assets/demos/G1-Demo.mcap)，在 DataViewer Studio 1.8.1 中跟随视频操作。数据为 30 Hz 的 ROS 2 JointState，共 481 帧。旧版用的 [R1 模拟录制](assets/demos/R1-Demo.mcap) 仍可下载。两份数据仅供离线回放。
+
+新版演示由 Codex 于 2026 年 12 月 29 日用本地修改的 [DataViewer Studio](https://github.com/simi-ck/DataViewer-Studio) 录制，展示新增的多关节曲线。画面中的[宇树 G1 模型](https://github.com/unitreerobotics/unitree_ros/tree/be7cab11443e37044c0b548a1073b0012f411133/robots/g1_description)采用 [BSD-3-Clause 许可](assets/demos/Unitree-G1-LICENSE.txt)。
 
 ## 本地预览
 

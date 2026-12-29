@@ -371,7 +371,8 @@
         $(".chapters", row).hidden = !active;
         if (active) chapters = $$(".chapter", row);
       });
-      file = `assets/demos/${app.id}.mp4`;
+      const revision = app.demo.version ? `?v=${app.demo.version}` : "";
+      file = `assets/demos/${app.id}.mp4${revision}`;
       if (window.VTTCue) {
         for (const cue of [...(captions.cues || [])]) captions.removeCue(cue);
         app.demo.steps.forEach(([time, , description], index, steps) => {
@@ -379,7 +380,7 @@
           captions.addCue(new VTTCue(time, end, description));
         });
       }
-      video.poster = `assets/demos/${app.id}.webp`;
+      video.poster = `assets/demos/${app.id}.webp${revision}`;
       video.setAttribute("aria-label", app.name + " · " + app.demo.label);
       video.setAttribute("aria-describedby", "chapters-" + app.id);
       start.setAttribute("aria-label", "播放 " + app.name + " 演示");
@@ -476,7 +477,7 @@
         ${
           app.demo
             ? `<button class="cover" data-video="${app.id}" aria-label="播放 ${app.name} 演示 ${clock(Math.round(app.demo.duration))}">
-                <img src="assets/img/projects/${app.id}.webp" alt="" width="1100" height="500">
+                <img src="assets/img/projects/${app.id}.webp${app.demo.version ? `?v=${app.demo.version}` : ""}" alt="" width="1100" height="500">
                 <span class="duration">${icon("play")} ${clock(Math.round(app.demo.duration))}</span>
                 <span class="hover-play">${icon("play")}</span>
               </button>`
@@ -640,7 +641,7 @@
           <a class="text-link" href="${installers.filesPage(app)}" ${external}>GitHub 文件目录 ${icon("out")}</a>
         </div>
         <p class="notice">${app.note}</p>
-        ${app.id === "r1" ? `<a class="sample text-link" href="assets/demos/R1-Demo.mcap" download>${icon("download")}下载实录中的模拟 MCAP（288 KiB）</a>` : ""}
+        ${app.id === "r1" ? `<a class="sample text-link" href="assets/demos/G1-Demo.mcap" download>${icon("download")}下载演示中的 G1 录制（39 KiB）</a> <a class="sample text-link" href="assets/demos/R1-Demo.mcap" download>${icon("download")}下载 R1 1.7.0 模拟录制（288 KiB）</a>` : ""}
         <div class="stats-foot" hidden></div>
         <div class="packages">${packages(app)}</div>
         <p class="muted after-download">Ubuntu 可运行 <code>dpkg --print-architecture</code> 查看架构。安装完成后，从应用菜单或终端运行 <code>${app.command}</code>。</p>
