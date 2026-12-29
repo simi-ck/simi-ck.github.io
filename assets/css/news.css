@@ -360,20 +360,48 @@
   text-underline-offset: 3px;
 }
 
-.news-more-wrap {
+.news-period, .news-pages {
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 22px;
+  gap: 5px;
 }
-.news-more-btn {
-  border: 1px solid var(--line);
+.news-period {
+  padding: 4px;
+  border-radius: 12px;
   background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--line);
 }
-.news-more-btn:hover {
-  border-color: var(--accent);
+.news-period button, .news-pages button, .news-pages select {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  color: var(--copy);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.news-period button[aria-pressed="true"], .news-pages button:enabled:hover {
   color: var(--accent);
+  background: var(--active);
 }
+.news-period button small, .news-index {
+  font: 500 12px/1 var(--mono);
+}
+.news-index { color: var(--soft); padding-right: 3px; }
+.news-period button small { margin-left: 4px; }
+.news-pages { margin-top: 24px; gap: 10px; }
+.news-pages[hidden], .news-issue-wrap[hidden] { display: none; }
+.news-pages button, .news-pages select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.news-pages button:disabled { opacity: .45; cursor: default; }
+.news-header-controls { flex-wrap: wrap; }
+.news-toolbar { scroll-margin-top: 90px; }
+.news-card, .news-brief-card { min-width: 0; overflow-wrap: anywhere; }
+.news-section[data-period="weekly"] .news-card-summary { display: block; }
 
 /* 重点关注公众号与信源矩阵 */
 .news-sources {
@@ -487,6 +515,9 @@
 }
 
 @media (max-width: 560px) {
+  .news-header-controls, .news-period, .news-issue-wrap, .news-issue-select { width: 100%; }
+  .news-period button { flex: 1; }
+  .news-pages button, .news-pages select { padding-inline: 8px; font-size: 13px; }
   .news-tracks {
     width: 100%;
     justify-content: space-between;

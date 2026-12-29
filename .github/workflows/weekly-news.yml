@@ -1,56 +1,67 @@
-name: Weekly Embodied AI & LLM News Digest
+name: Daily research digest and weekly highlights
 
 on:
   schedule:
-    # 每周一 09:00（北京时间 UTC+8）= 01:00 UTC 自动抓取并更新主页栏目
-    - cron: "0 1 * * 1"
+    # 北京时间每天 09:00，周一同时结算上个完整自然周。
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       skip_notify:
-        description: "是否跳过微信推送（1=跳过，0=按已配置密钥推送）"
+        description: "跳过已配置的周一微信摘要（1=跳过，0=保留）"
         required: false
-        default: "0"
+        default: "1"
+
+concurrency:
+  group: publish-research-digest
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update-news:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Fetch latest Embodied AI & LLM updates
+      - name: Test calendar and selection rules
+        run: python3 -B -m unittest discover -s tests -p 'test_news.py'
+
+      - name: Collect and rank research
         env:
-          # 可选：配置大模型 API 自动生成中文精华摘要与每周导语
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          # 可选：配置任一微信推送通道（只推精简摘要 + GitHub 主页链接，不受篇幅限制）
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
           WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
           SKIP_NOTIFY: ${{ github.event.inputs.skip_notify || '0' }}
-        run: python3 scripts/update_news.py
+        run: python3 -B scripts/update_news.py --if-needed
 
-      - name: Verify generated news data
-        run: node --test tests/news.test.js
-
-      - name: Commit and push updated news
+      - name: Check published data and reader
         run: |
-          if git diff --quiet assets/data/news.json; then
-            echo "No changes to assets/data/news.json"
-            exit 0
+          node --check assets/js/news.js
+          node --test tests/news.test.js
+
+      - name: Publish to main
+        run: |
+          if ! git diff --quiet -- assets/data/news.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- assets/data/news.json
+            git commit -m "chore(news): refresh daily research and weekly highlights"
+            git push origin HEAD:main
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/news.json
-          git commit -m "chore(news): update weekly Embodied AI & LLM digest"
-          git push
+
+      # 默认令牌推送不会触发分支型 Pages 构建。重跑时也能单独补建。
+      - name: Request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

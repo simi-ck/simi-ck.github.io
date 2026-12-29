@@ -1,8 +1,10 @@
 {
   "site_url": "https://simi-ck.github.io/#news",
-  "schedule_label": "每周一 09:00（北京时间）自动更新",
+  "schedule_label": "北京时间每天 09:00 更新日报，每周一汇总上周",
   "lookback_days": 14,
-  "max_items_per_category": 20,
+  "daily_limit": 200,
+  "weekly_limit": 50,
+  "daily_history": 8,
   "max_issues_history": 8,
   "arxiv": {
     "embodied": {
@@ -11,7 +13,7 @@
         "cat:cs.RO AND (ti:humanoid OR ti:embodied OR ti:locomotion OR ti:manipulation OR ti:VLA OR ti:\"vision-language-action\" OR ti:\"whole-body\" OR ti:\"sim-to-real\" OR ti:dexterous)",
         "cat:cs.RO AND (abs:\"humanoid robot\" OR abs:\"vision-language-action\" OR abs:\"embodied AI\" OR abs:\"world model\" OR abs:\"imitation learning\")"
       ],
-      "max_results_per_query": 20
+      "max_results_per_query": 180
     },
     "llm": {
       "label": "大模型",
@@ -19,7 +21,7 @@
         "(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (ti:\"large language model\" OR ti:LLM OR ti:reasoning OR ti:agent OR ti:multimodal OR ti:MoE OR ti:\"reinforcement learning\" OR ti:\"post-training\")",
         "cat:cs.CL AND (abs:\"large language model\" OR abs:\"chain-of-thought\" OR abs:\"agentic\" OR abs:\"vision-language model\")"
       ],
-      "max_results_per_query": 20
+      "max_results_per_query": 180
     }
   },
   "rss_feeds": [

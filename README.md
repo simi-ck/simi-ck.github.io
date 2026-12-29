@@ -18,6 +18,30 @@
 
 新版演示由 Codex 于 2026 年 12 月 29 日用本地修改的 [DataViewer Studio](https://github.com/simi-ck/DataViewer-Studio) 录制，展示新增的多关节曲线。画面中的[宇树 G1 模型](https://github.com/unitreerobotics/unitree_ros/tree/be7cab11443e37044c0b548a1073b0012f411133/robots/g1_description)采用 [BSD-3-Clause 许可](assets/demos/Unitree-G1-LICENSE.txt)。
 
+## 前沿日报与周报
+
+[前沿日报](https://simi-ck.github.io/#news) 和 [周报总结](https://simi-ck.github.io/?report=weekly#news) 支持按领域、类型、关键词和期数筛选。每页展示 10 条，可直接跳页。卡片上的日期是原文发布日期。
+
+| 栏目 | 北京时间 | 范围与数量 | 归档 |
+| --- | --- | --- | --- |
+| 前沿日报 | 每天 09:00 | 从最近 14 天选取 200 条，优先较新的内容 | 8 期 |
+| 周报总结 | 每周一 09:00 | 从上周一到周日发布的工作中精选 50 条 | 8 期，另保留旧版两期 |
+
+日报按原文编号、链接和标题去重。不同日期可能收录同一工作。具身智能和大模型各占一半，某一领域数量不足时由另一领域补足。周报合并一周日报并补收周日晚间的内容，第一次生成或缺期时会从同一批信源补齐。筛选考虑研究主题、公开代码和社区关注度，避免同一主题或来源占据全部名额。周报有两篇领域导读，每项工作均可打开原文。
+
+[每日工作流](.github/workflows/weekly-news.yml) 运行 [生成脚本](scripts/update_news.py)，校验 [数据](assets/data/news.json) 后推送，并请求 Pages 重新构建。信源和数量见 [配置文件](scripts/news_sources.json)。日报候选不足时保留原文件，周报候选不足时保留上期周报，下次运行再尝试补齐。定时运行使用 `--if-needed` 避免重复出刊。本地 [后备任务](scripts/local_publish_news.sh) 先同步远端，工作区有改动或已出刊时跳过。
+
+首期周报附有逐条中文摘要。后续周报可通过仓库 Secrets 中的 `LLM_API_KEY`、`LLM_BASE_URL` 和 `LLM_MODEL` 生成中文导读与摘要。未配置或服务不可用时，自动生成中文主题概览，附原文摘要中的工作要点。已有微信通道仅在周一生成新周报时发送精简版，本地后备任务不发消息。
+
+在仓库根目录可运行以下命令进行离线检查。
+
+```bash
+python3 -B -m unittest discover -s tests -p 'test_news.py'
+node --test tests/*.test.js
+```
+
+如需联网刷新当日日报，可执行 `SKIP_NOTIFY=1 python3 -B scripts/update_news.py`。同一自然周已发布的周报会保留原稿。
+
 ## 本地预览
 
 在项目根目录运行以下命令，然后访问 [本地首页](http://127.0.0.1:8537/)。

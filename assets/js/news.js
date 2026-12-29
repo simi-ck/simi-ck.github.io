@@ -29,7 +29,8 @@
     track: "all",
     kind: "all",
     query: "",
-    expanded: false,
+    period: new URLSearchParams(location.search).get("report") === "weekly" ? "weekly" : "daily",
+    page: 0,
   };
 
   function esc(str) {
@@ -60,8 +61,15 @@
     toast._t = setTimeout(() => el.classList.remove("on"), 2400);
   }
 
+  function currentList() {
+    const data = state.data;
+    if (!data) return [];
+    if (state.period === "daily") return data.daily_issues || [];
+    return [...data.issues, ...(data.legacy_issues || [])];
+  }
+
   function currentIssue() {
-    const issues = state.data?.issues || [];
+    const issues = currentList();
     return issues[state.issueIndex] || issues[0] || null;
   }
 
@@ -78,15 +86,20 @@
 
   function renderIssueSelect() {
     const select = $("#news-issue-select");
-    const issues = state.data?.issues || [];
-    select.innerHTML = issues
-      .map(
-        (issue, idx) =>
-          `<option value="${idx}">${esc(issue.week_id)} · ${esc(issue.date)}${idx === 0 ? "（最新）" : ""}</option>`,
-      )
-      .join("");
+    const issues = currentList();
+    select.innerHTML = issues.map((issue, idx) => {
+      const label = state.period === "daily" ? issue.date :
+        issue.period_start ? `${issue.period_start} 至 ${issue.period_end.slice(5)}` : `旧版 · ${issue.date}`;
+      return `<option value="${idx}">${esc(label)}${idx === 0 ? "（最新）" : ""}</option>`;
+    }).join("");
     select.value = String(state.issueIndex);
-    select.hidden = issues.length <= 1;
+    select.parentElement.hidden = issues.length <= 1;
+    $$(".news-period button").forEach((btn) => {
+      const latest = btn.dataset.period === "daily" ? state.data.daily_issues?.[0] : state.data.issues?.[0];
+      btn.disabled = !latest;
+      btn.setAttribute("aria-pressed", String(state.period === btn.dataset.period));
+      $("small", btn).textContent = latest ? latest.embodied.length + latest.llm.length : "";
+    });
   }
 
   function renderOverview(issue) {
@@ -114,7 +127,7 @@
       btn.onclick = () => {
         const next = btn.dataset.track;
         state.track = state.track === next ? "all" : next;
-        state.expanded = false;
+        state.page = 0;
         render();
       };
     });
@@ -160,7 +173,7 @@
     </div>
     <p class="news-sources-note">
       公开信源（自动抓取）：${activeFeeds.map((f) => esc(f.name)).join(" · ")}。<br>
-      如需让更多仅发微信的公众号自动进入周报，只需在 <code>scripts/news_sources.json</code> 对应账号的 <code>rss_url</code> 填入自建 WeWe-RSS / RSSHub 地址即可；配置 GitHub Secrets 后还可同步推送精简摘要 + 本页链接到手机微信。
+      日报从近 14 天的公开资料中按发布日期选取，优先收录新内容。周报按北京时间周一至周日汇总，综合主题、代码和社区关注度筛选。每条日期为原文发布日期，主题可重叠。
     </p>`;
 
     $$("[data-copy-account]", body).forEach((btn) => {
@@ -176,7 +189,7 @@
     });
   }
 
-  function buildCard(item) {
+  function buildCard(item, index) {
     const cat = item.category === "embodied" ? "embodied" : "llm";
     const domainLabel = DOMAIN_META[cat].label;
     const kindLabel = KIND_LABELS[item.kind] || "资讯";
@@ -190,6 +203,7 @@
     return `<article class="news-card" data-category="${cat}">
       <div class="news-card-meta">
         <div class="news-badges">
+          <span class="news-index">${String(state.page * PAGE_SIZE + index + 1).padStart(2, "0")}</span>
           <span class="news-badge news-badge-domain">${domainLabel}</span>
           <span class="news-badge news-badge-kind${item.kind === "video" ? " news-badge-video" : ""}">${kindLabel}</span>
         </div>
@@ -218,19 +232,28 @@
     const issue = currentIssue();
     if (!issue) return;
 
-    $("#news-meta").textContent =
-      `最近更新：${state.data.updated_at || issue.date} · ${state.data.schedule || "每周自动更新"}`;
+    const weekly = state.period === "weekly";
+    section.dataset.period = state.period;
+    $("#news-heading").textContent = weekly ? (issue.period_start ? "周报总结" : "往期周报") : "前沿日报";
+    $("#news-meta").textContent = weekly
+      ? (issue.period_start ? `${issue.period_start} 至 ${issue.period_end} · 每周一精选上周重点工作` : `旧版归档 · ${issue.date}`)
+      : `${issue.updated_at} 更新 · 每天 09:00（北京时间）选取近期成果`;
     renderOverview(issue);
     renderTrackTabs(issue);
 
-    let items = [];
-    if (state.track === "all" || state.track === "embodied") {
-      items = items.concat((issue.embodied || []).map((x) => ({ ...x, category: "embodied" })));
-    }
-    if (state.track === "all" || state.track === "llm") {
-      items = items.concat((issue.llm || []).map((x) => ({ ...x, category: "llm" })));
-    }
-    if (state.track === "all") {
+    let items;
+    if (state.track !== "all") {
+      items = issue[state.track].slice();
+    } else if (weekly && issue.period_start) {
+      // 两列各保留本领域的精选顺序，窄屏下交替阅读。
+      items = [];
+      const count = Math.max(issue.embodied.length, issue.llm.length);
+      for (let i = 0; i < count; i++) {
+        if (issue.embodied[i]) items.push(issue.embodied[i]);
+        if (issue.llm[i]) items.push(issue.llm[i]);
+      }
+    } else {
+      items = [...issue.embodied, ...issue.llm];
       items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0) || (b.score || 0) - (a.score || 0));
     }
 
@@ -259,74 +282,83 @@
 
     const grid = $("#news-grid");
     const empty = $("#news-empty");
-    const moreWrap = $("#news-more-wrap");
-    const moreBtn = $("#news-more-btn");
-
-    if (!items.length) {
-      grid.innerHTML = "";
-      empty.hidden = false;
-      moreWrap.hidden = true;
-      return;
-    }
-
-    empty.hidden = true;
-    const limit = state.expanded ? items.length : PAGE_SIZE;
-    const shown = items.slice(0, limit);
-    grid.innerHTML = shown.map(buildCard).join("");
+    const pages = Math.ceil(items.length / PAGE_SIZE);
+    $("#news-pages").hidden = pages < 2;
+    $("#news-pages select").innerHTML = Array.from({ length: pages }, (_, i) =>
+      `<option value="${i}">第 ${i + 1} / ${pages} 页</option>`).join("");
+    $("#news-pages select").value = String(state.page);
+    $('#news-pages [data-step="-1"]').disabled = state.page === 0;
+    $('#news-pages [data-step="1"]').disabled = state.page + 1 >= pages;
+    empty.hidden = items.length > 0;
+    const start = state.page * PAGE_SIZE;
+    grid.innerHTML = items.slice(start, start + PAGE_SIZE).map(buildCard).join("");
 
     $$(".news-topic-btn", grid).forEach((btn) => {
       btn.onclick = () => {
         state.query = btn.dataset.topic;
         $("#news-search").value = state.query;
-        state.expanded = false;
+        state.page = 0;
         render();
       };
     });
 
-    if (items.length > PAGE_SIZE) {
-      moreWrap.hidden = false;
-      moreBtn.textContent = state.expanded
-        ? "收起部分条目"
-        : `展开全部 ${items.length} 条成果`;
-    } else {
-      moreWrap.hidden = true;
-    }
+  }
+
+  function goToPage(page) {
+    state.page = page;
+    render();
+    $(".news-toolbar").scrollIntoView({ block: "start" });
+    $("#news-grid a")?.focus({ preventScroll: true });
   }
 
   function bindEvents() {
+    $$(".news-period button").forEach((btn) => {
+      btn.onclick = () => {
+        if (!state.data || state.period === btn.dataset.period) return;
+        state.period = btn.dataset.period;
+        state.issueIndex = 0;
+        const url = new URL(location.href);
+        if (state.period === "weekly") url.searchParams.set("report", "weekly");
+        else url.searchParams.delete("report");
+        url.hash = "news";
+        history.replaceState(history.state, "", url);
+        renderIssueSelect();
+        $("#news-clear").click();
+      };
+    });
+    $$("#news-pages button").forEach((btn) => {
+      btn.onclick = () => goToPage(state.page + Number(btn.dataset.step));
+    });
+    $("#news-pages select").onchange = (e) => goToPage(Number(e.target.value));
     $$("#news-tracks button").forEach((btn) => {
       btn.onclick = () => {
         state.track = btn.dataset.track;
-        state.expanded = false;
+        state.page = 0;
         render();
       };
     });
     $$("#news-kinds button").forEach((btn) => {
       btn.onclick = () => {
         state.kind = btn.dataset.kind;
-        state.expanded = false;
+        state.page = 0;
         render();
       };
     });
     $("#news-search").addEventListener("input", (e) => {
       state.query = e.target.value;
-      state.expanded = false;
+      state.page = 0;
       render();
     });
     $("#news-issue-select").addEventListener("change", (e) => {
       state.issueIndex = Number(e.target.value) || 0;
-      state.expanded = false;
+      state.page = 0;
       render();
     });
-    $("#news-more-btn").onclick = () => {
-      state.expanded = !state.expanded;
-      render();
-    };
     $("#news-clear").onclick = () => {
       state.track = "all";
       state.kind = "all";
       state.query = "";
-      state.expanded = false;
+      state.page = 0;
       $("#news-search").value = "";
       render();
     };
@@ -338,12 +370,13 @@
       const resp = await fetch("assets/data/news.json", { cache: "no-cache" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
+      if (!state.data.daily_issues?.length) state.period = "weekly";
       renderIssueSelect();
       renderSources();
       render();
     } catch (err) {
       $("#news-grid").innerHTML =
-        `<div class="news-loading">暂未加载到前沿成果数据（可运行 <code>python3 scripts/update_news.py</code> 生成）。</div>`;
+        `<div class="news-loading">前沿成果暂时无法加载，请稍后刷新重试。</div>`;
       console.error("[news]", err);
     }
   }

@@ -27,12 +27,12 @@
     <link rel="stylesheet" href="assets/css/motion.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/seasons.css?v=20261229c" />
     <link rel="stylesheet" href="assets/css/scenery.css?v=20261225c" />
-    <link rel="stylesheet" href="assets/css/news.css?v=20261228a" />
+    <link rel="stylesheet" href="assets/css/news.css?v=20261229d" />
     <link rel="stylesheet" href="assets/css/home.css?v=20261229c" />
     <script defer src="assets/js/data.js?v=20261229c"></script>
     <script defer src="assets/js/icons.js?v=20261228c"></script>
     <script defer src="assets/js/main.js?v=20261229c"></script>
-    <script defer src="assets/js/news.js?v=20261225b"></script>
+    <script defer src="assets/js/news.js?v=20261229d"></script>
     <script defer src="assets/js/stats.js?v=20261224d"></script>
     <script defer src="assets/js/thanks.js?v=20261225b"></script>
     <script defer src="assets/js/seasons.js?v=20261229c"></script>
@@ -94,7 +94,7 @@
         </a>
         <a href="#news" class="research-highlight">
           <img src="assets/img/research-preview.svg" width="240" height="130" alt="" />
-          <span><span data-icon="policy"></span>前沿周报</span>
+          <span><span data-icon="policy"></span>前沿日报 · 周报精选</span>
           <strong>具身智能与大模型<span data-icon="next"></span></strong>
         </a>
         <a href="#gallery" data-gallery-category="黄山" class="photo-highlight">
@@ -177,20 +177,24 @@
         <div class="section-top">
           <div>
             <h2 id="news-title">
-              <span class="pixel" data-pixel="news"></span>前沿周报
+              <span class="pixel" data-pixel="news"></span><span id="news-heading">前沿日报</span>
               <span id="news-count" class="news-count-badge" aria-hidden="true"></span>
             </h2>
-            <p class="muted news-subtitle" id="news-meta">每周自动汇总国内外具身智能与大模型前沿论文及资讯</p>
+            <p class="muted news-subtitle" id="news-meta">每天更新具身智能与大模型进展，每周一精选上周工作</p>
           </div>
           <div class="news-header-controls">
+            <div class="news-period" role="group" aria-label="切换日报和周报">
+              <button type="button" data-period="daily" aria-pressed="true">日报 <small></small></button>
+              <button type="button" data-period="weekly" aria-pressed="false">周报总结 <small></small></button>
+            </div>
             <label class="news-issue-wrap" for="news-issue-select">
-              <span class="sr">选择周报期数</span>
-              <select id="news-issue-select" class="news-issue-select" aria-label="选择周报期数"></select>
+              <span class="sr">选择往期内容</span>
+              <select id="news-issue-select" class="news-issue-select" aria-label="选择往期内容"></select>
             </label>
           </div>
         </div>
 
-        <div class="news-overview" id="news-overview" aria-label="本周双赛道速览"></div>
+        <div class="news-overview" id="news-overview" aria-label="本期重点工作"></div>
 
         <div class="news-toolbar">
           <div class="news-tracks" id="news-tracks" role="tablist" aria-label="按研究领域切换">
@@ -224,9 +228,11 @@
           <div class="news-loading">正在加载最新前沿成果…</div>
         </div>
 
-        <div class="news-more-wrap" id="news-more-wrap" hidden>
-          <button type="button" class="button news-more-btn" id="news-more-btn">展开全部成果</button>
-        </div>
+        <nav class="news-pages" id="news-pages" aria-label="成果分页" hidden>
+          <button type="button" data-step="-1">上一页</button>
+          <select aria-label="跳转到指定页"></select>
+          <button type="button" data-step="1">下一页</button>
+        </nav>
 
         <div class="empty" id="news-empty" hidden>
           没有匹配的成果条目。<button type="button" class="text-link" id="news-clear">重置筛选</button>

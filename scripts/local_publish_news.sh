@@ -4,7 +4,17 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_DIR"
 
-# 如本机配置了 .env.news（已被 .gitignore 忽略），自动加载 LLM 与微信推送密钥
+# 本地作为定时任务的后备。先检查上游，避免重复生成和提交其他工作。
+if [[ "$(git branch --show-current)" != main || -n "$(git status --porcelain --untracked-files=no)" ]]; then
+  echo "Working tree busy, skipping local news update."
+  exit 0
+fi
+git fetch origin main
+if ! git merge-base --is-ancestor HEAD origin/main; then
+  echo "Local commits pending, skipping local news update."
+  exit 0
+fi
+git merge --ff-only origin/main
 if [[ -f "$REPO_DIR/.env.news" ]]; then
   set -a
   # shellcheck disable=SC1091
@@ -12,20 +22,13 @@ if [[ -f "$REPO_DIR/.env.news" ]]; then
   set +a
 fi
 
-echo "[$(date '+%F %T')] Updating Embodied AI & LLM news digest..."
-python3 scripts/update_news.py
-
+python3 -B -m unittest discover -s tests -p 'test_news.py'
+SKIP_NOTIFY=1 python3 -B scripts/update_news.py --if-needed
+if git diff --quiet -- assets/data/news.json; then
+  exit 0
+fi
 if command -v node >/dev/null 2>&1; then
   node --test tests/news.test.js
 fi
-
-if git diff --quiet assets/data/news.json; then
-  echo "[$(date '+%F %T')] No changes in assets/data/news.json, skip commit."
-  exit 0
-fi
-
-# 仅提交 assets/data/news.json，不干扰仓库里其他未提交改动
-git add assets/data/news.json
-git commit -m "Update weekly Embodied AI & LLM news digest ($(date '+%Y-%m-%d'))"
-git push origin main
-echo "[$(date '+%F %T')] Published latest digest to GitHub Pages."
+git commit -m "更新前沿日报与每周精选 ($(TZ=Asia/Shanghai date '+%F'))" -- assets/data/news.json
+git push origin HEAD:main

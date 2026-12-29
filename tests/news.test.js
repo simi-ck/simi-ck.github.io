@@ -44,3 +44,38 @@ test("news.json 结构合法且同时包含具身智能与大模型条目", () =
     }
   }
 });
+
+test("每期日报 200 条，周报 50 条，期内链接、编号和标题不重复", () => {
+  const data = JSON.parse(readFileSync(dataPath, "utf8"));
+  const cfg = JSON.parse(readFileSync(configPath, "utf8"));
+  assert.equal(cfg.daily_limit, 200);
+  assert.equal(cfg.weekly_limit, 50);
+  for (const [issues, key, limit, max] of [
+    [data.daily_issues, "date", 200, cfg.daily_history],
+    [data.issues, "week_id", 50, cfg.max_issues_history],
+  ]) {
+    assert.ok(issues.length && issues.length <= max);
+    assert.equal(new Set(issues.map((issue) => issue[key])).size, issues.length);
+    for (const issue of issues) {
+      const items = [...issue.embodied, ...issue.llm];
+      assert.ok(issue.embodied.length && issue.llm.length);
+      assert.equal(items.length, limit);
+      for (const field of ["id", "url", "title"]) {
+        assert.equal(new Set(items.map((x) => x[field])).size, limit, field);
+      }
+      for (const item of items) {
+        assert.ok(item.title && (item.summary_zh || item.summary) && item.topics.length);
+        assert.match(item.url, /^https?:\/\//);
+        assert.ok(item.published <= issue.date);
+        if (key === "week_id") {
+          assert.ok(item.published >= issue.period_start && item.published <= issue.period_end);
+          assert.notEqual(item.title, item.summary_zh || item.summary);
+        }
+      }
+      if (key === "week_id") {
+        assert.equal(new Date(issue.period_start).getUTCDay(), 1);
+        assert.equal(Date.parse(issue.period_end) - Date.parse(issue.period_start), 6 * 86400000);
+      }
+    }
+  }
+});
