@@ -542,3 +542,62 @@
     padding-inline: 4px;
   }
 }
+
+/* X 账号与官方发布 */
+.news-section[data-period="x"] > :is(.news-overview, .news-toolbar, .news-grid, .news-pages, .empty, .news-sources) {
+  display: none;
+}
+.ai-tools, .ai-top, .ai-footer, #ai-accounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ai-tools { justify-content: space-between; }
+#ai-kinds { flex-wrap: wrap; }
+#ai-kinds small, .ai-top time { font: 500 12px/1.4 var(--mono); color: var(--soft); }
+.ai-note { color: var(--soft); font-size: 13px; line-height: 1.6; margin: 14px 0 18px; }
+#ai-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ai-card {
+  --signal: var(--embodied);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.ai-card[data-kind="model"] { --signal: var(--llm); }
+.ai-card[data-kind="limit"] { --signal: #edb360; }
+[data-theme="light"] .ai-card[data-kind="limit"] { --signal: #975900; }
+.ai-card:hover { border-color: color-mix(in srgb, var(--signal) 50%, var(--line)); }
+.ai-label {
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+  color: var(--signal);
+  font-weight: 650;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.ai-top strong { font-size: 13px; color: var(--copy); }
+.ai-top time { margin-left: auto; }
+.ai-card h3 { margin: 0; font-size: 17px; line-height: 1.45; }
+.ai-card h3 a:hover, .ai-footer a, #ai-accounts a:hover, #ai-alerts details a:hover { color: var(--signal, var(--accent)); }
+.ai-card p { font-size: 14px; line-height: 1.7; color: var(--copy); }
+.ai-footer { font-size: 13px; margin-top: auto; padding-top: 3px; }
+.ai-deadline { font-size: 12px; color: var(--soft); }
+#ai-status { font-size: 13px; color: var(--soft); }
+#ai-accounts { margin-top: 18px; }
+#ai-accounts a { font-size: 13px; color: var(--copy); padding: 6px 10px; border-radius: 8px; background: var(--raised); }
+@media (max-width: 900px) {
+  #ai-list { grid-template-columns: minmax(0, 1fr); }
+  .ai-card { padding: 15px; }
+}
+@media (max-width: 560px) {
+  .news-period { gap: 2px; }
+  .news-period button { font-size: 13px; padding-inline: 4px; }
+  .news-period button small { margin-left: 1px; }
+  #ai-kinds { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}

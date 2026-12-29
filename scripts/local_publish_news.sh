@@ -22,13 +22,16 @@ if [[ -f "$REPO_DIR/.env.news" ]]; then
   set +a
 fi
 
-python3 -B -m unittest discover -s tests -p 'test_news.py'
-SKIP_NOTIFY=1 python3 -B scripts/update_news.py --if-needed
-if git diff --quiet -- assets/data/news.json; then
-  exit 0
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+status=0
+python3 -B scripts/update_ai_alerts.py --if-needed || status=1
+SKIP_NOTIFY=1 python3 -B scripts/update_news.py --if-needed || status=1
+if git diff --quiet -- assets/data/news.json assets/data/ai-alerts.json; then
+  exit "$status"
 fi
 if command -v node >/dev/null 2>&1; then
   node --test tests/news.test.js
 fi
-git commit -m "更新前沿日报与每周精选 ($(TZ=Asia/Shanghai date '+%F'))" -- assets/data/news.json
+git commit -m "更新 AI 快讯与前沿研究 ($(TZ=Asia/Shanghai date '+%F'))" -- assets/data/news.json assets/data/ai-alerts.json
 git push origin HEAD:main
+exit "$status"

@@ -23,13 +23,16 @@
   };
 
   const PAGE_SIZE = 10;
+  const requested = new URLSearchParams(location.search).get("report");
   const state = {
     data: null,
     issueIndex: 0,
     track: "all",
     kind: "all",
     query: "",
-    period: new URLSearchParams(location.search).get("report") === "weekly" ? "weekly" : "daily",
+    period: ["weekly", "x"].includes(requested) ? requested : "daily",
+    alerts: null,
+    alertKind: "all",
     page: 0,
   };
 
@@ -93,11 +96,15 @@
       return `<option value="${idx}">${esc(label)}${idx === 0 ? "（最新）" : ""}</option>`;
     }).join("");
     select.value = String(state.issueIndex);
-    select.parentElement.hidden = issues.length <= 1;
+    select.parentElement.hidden = state.period === "x" || issues.length <= 1;
     $$(".news-period button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(state.period === btn.dataset.period));
+      if (btn.dataset.period === "x") {
+        $("small", btn).textContent = state.alerts?.items.length ?? "";
+        return;
+      }
       const latest = btn.dataset.period === "daily" ? state.data.daily_issues?.[0] : state.data.issues?.[0];
       btn.disabled = !latest;
-      btn.setAttribute("aria-pressed", String(state.period === btn.dataset.period));
       $("small", btn).textContent = latest ? latest.embodied.length + latest.llm.length : "";
     });
   }
@@ -228,12 +235,67 @@
     </article>`;
   }
 
+  function alertCard(item) {
+    const link = safeUrl(item.url);
+    const expired = item.until && Date.parse(item.until) <= Date.now();
+    const timing = item.until
+      ? `<span class="ai-deadline">${expired ? "已结束" : "截止"} · ${esc(item.until.slice(0, 16).replace("T", " "))}</span>` : "";
+    const source = item.account ? "@" + item.account : item.product + " 官网";
+    return `<article class="ai-card" data-kind="${esc(item.kind)}">
+      <div class="ai-top">
+        <span class="ai-label">${esc(item.label)}</span><strong>${esc(item.product)}</strong>
+        <time datetime="${esc(item.published)}">${esc(item.published.slice(5, 16).replace("T", " "))}</time>
+      </div>
+      <h3><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+      ${item.detail ? `<p>${esc(item.detail)}</p>` : ""}
+      <div class="ai-footer">
+        <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(source)} ↗</a>
+        ${timing}
+        ${item.reference ? `<a href="${esc(safeUrl(item.reference))}" target="_blank" rel="noopener noreferrer">官方说明 ↗</a>` : ""}
+      </div>
+    </article>`;
+  }
+
+  function renderAlerts() {
+    const data = state.alerts;
+    $("#news-heading").textContent = "AI 快讯";
+    if (!data) {
+      $("#news-count").textContent = "";
+      $("#news-meta").textContent = "快讯暂时无法加载，请稍后刷新。";
+      return;
+    }
+    const products = $("#ai-product");
+    const accounts = Object.entries(data.accounts);
+    if (!products.options.length) {
+      products.add(new Option("全部产品", ""));
+      for (const name of new Set(Object.values(data.accounts))) products.add(new Option(name, name));
+      $("#ai-accounts").innerHTML = accounts.map(([handle, product]) =>
+        `<a target="_blank" rel="noopener noreferrer" href="https://x.com/${encodeURIComponent(handle)}">${esc(product)} · @${esc(handle)}${data.unavailable.includes(handle) ? " · 暂不可用" : ""}</a>`
+      ).join("");
+      $("#ai-status").textContent = `本次读取 ${accounts.length - data.unavailable.length} / ${accounts.length} 个账号`;
+    }
+    $("#news-meta").textContent = `${data.checked_at.slice(0, 16).replace("T", " ")} · ${accounts.length} 个 X 账号 · 每 6 小时检查`;
+    const pool = data.items.filter((item) => !products.value || item.product === products.value);
+    const matching = (kind) => pool.filter((item) => kind === "all" || item.kind === kind);
+    $$("#ai-kinds button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.alert === state.alertKind));
+      $("small", btn).textContent = matching(btn.dataset.alert).length;
+    });
+    const items = matching(state.alertKind);
+    $("#news-count").textContent = items.length;
+    $("#ai-list").innerHTML = items.map(alertCard).join("") ||
+      '<div class="news-loading">近 21 天没有符合当前筛选条件的快讯。</div>';
+  }
+
   function render() {
+    const alerts = state.period === "x";
+    section.dataset.period = state.period;
+    $("#ai-alerts").hidden = !alerts;
+    if (alerts) return renderAlerts();
     const issue = currentIssue();
     if (!issue) return;
 
     const weekly = state.period === "weekly";
-    section.dataset.period = state.period;
     $("#news-heading").textContent = weekly ? (issue.period_start ? "周报总结" : "往期周报") : "前沿日报";
     $("#news-meta").textContent = weekly
       ? (issue.period_start ? `${issue.period_start} 至 ${issue.period_end} · 每周一精选上周重点工作` : `旧版归档 · ${issue.date}`)
@@ -312,13 +374,20 @@
   }
 
   function bindEvents() {
+    $$("#ai-kinds button").forEach((btn) => {
+      btn.onclick = () => {
+        state.alertKind = btn.dataset.alert;
+        renderAlerts();
+      };
+    });
+    $("#ai-product").onchange = renderAlerts;
     $$(".news-period button").forEach((btn) => {
       btn.onclick = () => {
         if (!state.data || state.period === btn.dataset.period) return;
         state.period = btn.dataset.period;
         state.issueIndex = 0;
         const url = new URL(location.href);
-        if (state.period === "weekly") url.searchParams.set("report", "weekly");
+        if (state.period !== "daily") url.searchParams.set("report", state.period);
         else url.searchParams.delete("report");
         url.hash = "news";
         history.replaceState(history.state, "", url);
@@ -367,10 +436,13 @@
   async function init() {
     bindEvents();
     try {
-      const resp = await fetch("assets/data/news.json", { cache: "no-cache" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
-      if (!state.data.daily_issues?.length) state.period = "weekly";
+      const load = async (name) => {
+        const resp = await fetch(`assets/data/${name}.json`, { cache: "no-cache" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.json();
+      };
+      [state.data, state.alerts] = await Promise.all([load("news"), load("ai-alerts").catch(() => null)]);
+      if (!state.data.daily_issues?.length && state.period === "daily") state.period = "weekly";
       renderIssueSelect();
       renderSources();
       render();

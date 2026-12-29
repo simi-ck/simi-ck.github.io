@@ -6,6 +6,20 @@
   "weekly_limit": 50,
   "daily_history": 8,
   "max_issues_history": 8,
+  "x_watchlist": {
+    "OpenAI": "OpenAI",
+    "OpenAIDevs": "OpenAI",
+    "thsottiaux": "Codex",
+    "AnthropicAI": "Claude",
+    "claudeai": "Claude",
+    "ClaudeDevs": "Claude",
+    "bcherny": "Claude",
+    "GoogleDeepMind": "Gemini",
+    "GeminiApp": "Gemini",
+    "antigravity": "Antigravity",
+    "_mohansolo": "Antigravity",
+    "deepseek_ai": "DeepSeek"
+  },
   "arxiv": {
     "embodied": {
       "label": "具身智能",

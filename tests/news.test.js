@@ -79,3 +79,28 @@ test("每期日报 200 条，周报 50 条，期内链接、编号和标题不�
     }
   }
 });
+
+test("AI 快讯的作者、来源、日期和类型符合发布配置", () => {
+  const cfg = JSON.parse(readFileSync(configPath, "utf8"));
+  const feed = JSON.parse(readFileSync(path.join(__dirname, "../assets/data/ai-alerts.json"), "utf8"));
+  assert.deepEqual(feed.accounts, cfg.x_watchlist);
+  assert.ok(feed.unavailable.every((user) => Object.hasOwn(feed.accounts, user)));
+  assert.equal(new Set(feed.items.map((item) => item.url)).size, feed.items.length);
+  for (const item of feed.items) {
+    const url = new URL(item.url);
+    assert.equal(url.protocol, "https:");
+    if (item.account) {
+      const expected = cfg.x_watchlist[item.account];
+      assert.ok(expected === item.product || (expected === "OpenAI" && item.product === "Codex"));
+      assert.equal(url.hostname, "x.com");
+      assert.equal(url.pathname.split("/")[1], item.account);
+      assert.match(url.pathname, /\/status\/\d+$/);
+    } else {
+      assert.ok(["openai.com", "platform.claude.com", "blog.google"].includes(url.hostname));
+    }
+    const age = Date.parse(feed.checked_at) - Date.parse(item.published);
+    assert.ok(age >= 0 && age <= 21 * 86400000);
+    assert.ok(item.title && ["model", "reset", "limit"].includes(item.kind));
+    if (item.until) assert.ok(Number.isFinite(Date.parse(item.until)));
+  }
+});

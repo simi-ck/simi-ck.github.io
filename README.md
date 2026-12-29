@@ -36,11 +36,19 @@
 在仓库根目录可运行以下命令进行离线检查。
 
 ```bash
-python3 -B -m unittest discover -s tests -p 'test_news.py'
+python3 -B -m unittest discover -s tests -p 'test_*.py'
 node --test tests/*.test.js
 ```
 
 如需联网刷新当日日报，可执行 `SKIP_NOTIFY=1 python3 -B scripts/update_news.py`。同一自然周已发布的周报会保留原稿。
+
+### AI 快讯
+
+[查看 AI 快讯](https://simi-ck.github.io/?report=x#news)。每天北京时间 03:00、09:00、15:00、21:00 定时检查模型发布、额度重置和额度调整，独立于日报 200 条和周报 50 条。可按产品筛选，也可以展开关注列表直达 X 主页。
+
+[关注列表](scripts/news_sources.json) 中的 `x_watchlist` 包含团队和产品负责人的公开账号。通过 [Teapaw](https://teapaw.org/) 的公开 RSS 获取原帖，同时检查 OpenAI、Google 的公告和 Claude 平台发布日志。按作者、原帖地址与发布日期过滤，合并相近时间的同一模型发布。近 21 天内的已校对说明会保留，自动新增的快讯默认使用原帖短摘和中文类型标签。限时消息仅在有明确截止时间和可识别时区时才自动换算。发布延迟、缺失帖子或分类错误可能影响结果，具体适用条件请核查原帖和产品用量页。
+
+`python3 -B scripts/update_ai_alerts.py` 只刷新 [快讯数据](assets/data/ai-alerts.json)。无需在 X 登录，不会操作个人关注列表、读取账户用量或发送额外通知。抓取部分失败时会保留窗口内已收录的内容，所有 X 订阅均失败时保留旧文件。日报与快讯独立运行。
 
 ## 本地预览
 
