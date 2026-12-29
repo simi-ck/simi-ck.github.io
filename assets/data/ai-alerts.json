@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T23:37+08:00",
+  "checked_at": "2026-12-30T05:40+08:00",
   "accounts": {
     "thsottiaux": "Codex",
     "ClaudeDevs": "Claude",
@@ -279,18 +279,6 @@
       "label": "模型发布",
       "title": "Gemini 新增两款语音转写模型",
       "detail": "Transcribe 1 和 Transcribe Live 1 面向实时语音助手、电话会议和长录音转写。"
-    },
-    {
-      "product": "Gemini",
-      "account": "GoogleDeepMind",
-      "url": "https://x.com/GoogleDeepMind/status/2130347348953845824",
-      "event": "nano banana 3",
-      "until": null,
-      "published": "2026-12-09T01:02+08:00",
-      "kind": "model",
-      "label": "模型发布",
-      "title": "Nano Banana 3 发布",
-      "detail": "新图像模型支持逐步编辑，包括单独选择对象、按图层拆分场景和生成透明背景。"
     }
   ],
   "priority": {
