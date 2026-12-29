@@ -1006,25 +1006,6 @@ h3 {
   margin-top: 8px;
   text-wrap: pretty;
 }
-#bio .bio-hello {
-  font-size: clamp(23px, 2.1vw, 29px);
-  line-height: 1.25;
-  margin: 16px 0 12px;
-  color: var(--text);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-.bio-hello strong {
-  color: var(--accent);
-  font-size: 1.48em;
-  letter-spacing: -.05em;
-  white-space: nowrap;
-}
-.bio-hello .cursor {
-  width: .5em;
-  margin-left: .12em;
-  background: var(--accent);
-}
 /* 技能分组与代表作品 */
 .skill-stack, .featured-apps {
   margin-top: 22px;
@@ -1294,7 +1275,7 @@ h3 {
   .about { row-gap: 22px; }
   .bio, .about-side { display: contents; }
   .bio-head { grid-column: 1 / -1; }
-  #bio .bio-hello, .featured-apps, .skill-stack { margin-top: 0; }
+  .featured-apps, .skill-stack { margin-top: 0; }
   .stories { grid-area: 2 / 2; aspect-ratio: 1.68; }
   .featured-links { grid-template-columns: 1fr; gap: 10px; }
   .featured-links a { padding: 11px 16px; }
@@ -1328,7 +1309,6 @@ h3 {
 }
 @media (max-width: 570px) {
   #bio-github { font-size: 12px; padding-inline: 9px; gap: 6px; }
-  .bio-hello strong { font-size: 1.36em; }
   .skills { gap: 14px; }
   .skills > div { display: block; }
   .skills dt { gap: 8px; }
@@ -1357,7 +1337,6 @@ h3 {
   .story-controls button { width: 38px; height: 38px; }
 }
 @media (max-width: 374px) {
-  #bio .bio-hello { font-size: 20px; }
   .skills dd { margin-left: 0; }
   .skills dd span + span::before { margin-inline: 4px; }
   .stories { aspect-ratio: 1.16; }

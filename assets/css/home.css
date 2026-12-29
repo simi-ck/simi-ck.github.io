@@ -1,0 +1,185 @@
+/* 首页留出风景两侧的景深，大屏适当加宽正文。 */
+@media (min-width: 1500px) {
+  body:has(#hero) .wrap { width: min(86%, 1480px); }
+  #hero h1 { font-size: clamp(104px, 6.5vw, 124px); }
+  #hero .intro p { font-size: 19px; }
+  #hero .intro .button { font-size: 16px; min-height: 50px; padding-inline: 24px; }
+  #about .stories { aspect-ratio: 1.68; }
+  #about #bio p { font-size: 17px; }
+}
+#hero .intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -10vw;
+  width: 60%;
+  z-index: -1;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--mint) 24%, transparent) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 35% 50%, #0008, transparent 74%);
+}
+#hero .surname {
+  color: var(--mint);
+  background: linear-gradient(110deg, #fff 1%, var(--mint) 58%, color-mix(in srgb, var(--mint), var(--season-glow) 38%));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+#hero .button { border-radius: 13px; }
+#hero .button.primary {
+  box-shadow: inset 0 1px 0 #fffa, 0 5px 30px color-mix(in srgb, var(--mint) 19%, transparent);
+}
+#hero .primary .ico, .highlights strong .ico { transition: transform .22s; }
+#hero .primary:is(:hover,:focus-visible) .ico, .highlights a:is(:hover,:focus-visible) strong .ico {
+  transform: translateX(4px);
+}
+#hero .about-link { color: #e0e9ff; padding-inline: 12px; }
+#hero .about-link:hover { color: var(--mint); }
+#hero .about-link:hover .ico { animation: nudge .85s ease infinite; }
+#hero .roles > span:first-child { color: #9aa9cc; }
+#hero #season-greeting { text-shadow: 0 2px 8px #030a1e; }
+#hero .presence { color: #cbd9ee; }
+#hero .intro .presence::after {
+  content: "";
+  width: 76px;
+  height: 1px;
+  background: linear-gradient(90deg, #96f9dc7a, transparent);
+}
+@media (min-width: 741px) {
+  #hero .actions { gap: 16px; }
+  #hero .button { min-height: 48px; padding-inline: clamp(15px, 1.7vw, 26px); }
+  #hero .intro { padding-block: 52px 38px; }
+}
+@media (max-width: 740px) {
+  #hero { padding-bottom: calc(var(--art-height) + 5px); }
+  #hero .intro { padding-top: clamp(32px, 8vw, 50px); }
+  #hero .intro::before { width: 105%; }
+  #hero .actions .button { flex: 0 1 auto; padding-inline: clamp(9px, 3.5vw, 20px); }
+  #hero .actions .about-link { padding-inline: 6px; }
+}
+@media (max-width: 355px) {
+  #hero .actions .button { padding-inline: 8px; }
+}
+
+/* 三个入口分别通向实录、周报与指定相册，不重复主导航。 */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.35vw, 22px);
+  margin-block: 26px;
+}
+.highlights a {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(104px, 8.5vw, 136px);
+  gap: 7px;
+  padding: 16px clamp(16px, 1.9vw, 32px);
+  background: linear-gradient(110deg, #0a1731, var(--tint));
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--ink) 26%, #112345);
+  border-radius: 19px;
+  box-shadow: 0 8px 28px #030b202e, inset 0 1px #e4f2ff0b;
+}
+.demo-highlight { --ink: #7aefdc; --tint: #063454; }
+.research-highlight { --ink: #cebaff; --tint: #2c1c60; }
+.photo-highlight { --ink: #ffdf9f; --tint: #264c76; }
+.highlights img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 56%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  mask-image: linear-gradient(90deg, transparent 0, #000 48%);
+  transition: transform .42s ease;
+}
+.highlights .photo-highlight img { width: 69%; mask-image: linear-gradient(90deg, transparent 3%, black 68%); }
+.highlights a > span, .highlights strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-shadow: 0 1px 6px #061025bf;
+}
+.highlights a > span { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: .06em; }
+.highlights strong { font-size: clamp(17px, 1.48vw, 23px); line-height: 1.4; }
+.highlights strong .ico { width: 18px; color: var(--ink); }
+.highlights a:is(:hover,:focus-visible) { transform: translateY(-3px); border-color: var(--ink); }
+.highlights a:is(:hover,:focus-visible) img { transform: scale(1.065); }
+@media (min-width: 741px) and (max-width: 1024px) {
+  .highlights a { padding-inline: 14px; }
+  .highlights strong > span { display: none; }
+  .highlights img { width: 48%; }
+  .highlights .photo-highlight img { width: 59%; }
+  .highlights strong { font-size: 16px; }
+}
+@media (max-width: 740px) {
+  .highlights { gap: 8px; margin-block: 16px; }
+  .highlights a {
+    justify-content: end;
+    padding: 8px 4px 11px;
+    min-height: clamp(115px, 32vw, 150px);
+    border-radius: 14px;
+    align-items: center;
+    gap: 3px;
+  }
+  .highlights img, .highlights .photo-highlight img {
+    width: 100%;
+    height: calc(100% - 34px);
+    object-position: 86% center;
+    mask-image: linear-gradient(180deg, black 40%, transparent 100%);
+  }
+  .highlights a > span { font-size: clamp(13px, 3.7vw, 16px); gap: 6px; }
+  .highlights strong { font-size: clamp(10px, 2.85vw, 13px); font-weight: 500; letter-spacing: -.02em; }
+  .highlights strong > span { display: none; }
+}
+@media (max-width: 355px) {
+  .highlights { gap: 5px; }
+  .highlights a > span { gap: 4px; font-size: 12px; }
+}
+
+/* 章节标题、内容和配图对齐。 */
+#main > .section.wrap {
+  background-image: radial-gradient(ellipse 650px 220px at 0 0, color-mix(in srgb, var(--accent) 7%, transparent), transparent);
+}
+#main > .section h2 .pixel {
+  width: 1.42em;
+  height: 1.42em;
+  padding: .19em;
+  border-radius: .4em;
+  background: var(--active);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+/* 按卡片可用宽度缩放标题，长软件名仍能和版本号排在同一行。 */
+#projects .card:not(.card-featured) .card-body { container-type: inline-size; }
+@container (min-width: 276px) {
+  #projects .card-heading { flex-direction: row; align-items: center; column-gap: 6px; }
+  #projects .card-heading h3 { font-size: clamp(16px, 5.72cqi, 22px); }
+}
+#about { align-items: start; }
+#about #bio { margin-top: 20px; }
+#about .bio-question {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.45;
+  font-weight: 600;
+}
+#about #bio p { line-height: 1.85; margin-top: 10px; }
+#about .skill-stack { margin-top: 27px; }
+#about .stories { border: 1px solid #c8e6ff24; }
+#about .story-count { letter-spacing: .04em; }
+@media (min-width: 901px) and (max-width: 1230px) {
+  #about { align-items: center; }
+  #about #bio, #about .skill-stack { margin-top: 0; }
+}
+@media (max-width: 740px) {
+  #main > .section.wrap { margin-block: 16px; }
+  #main > .section h2 { gap: 9px; }
+  #about .bio-question { font-size: clamp(16px, 4.8vw, 21px); }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#16edd5" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#008bc7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" stroke="#76c3ff" stroke-opacity=".22"/>
+      <circle r="1.7" fill="#82f9ed" opacity=".6"/>
+    </pattern>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#00f2d1" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#0fabc4" stop-opacity="0"/>
+    </linearGradient>
+    <path id="curve" d="M-6 96Q36 97 56 78T92 72C126 100 135 24 176 28C208 31 206 77 250 48"/>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h240v130H0z"/>
+  <ellipse fill="url(#glow)" cx="165" cy="50" rx="96" ry="64"/>
+  <use href="#curve" fill="url(#area)"/>
+  <path d="M-3 52C54 31 48 111 103 94S156 40 192 81T246 69" stroke="#629dff" stroke-width="2.5"/>
+  <path d="M-3 88C44 102 60 21 92 40S146 122 186 78S228 82 251 58" stroke="#ceb1ff" stroke-width="2.5"/>
+  <use href="#curve" stroke="#61ffdf" stroke-width="3"/>
+  <path d="M154 0V130" stroke="#e5feff" stroke-opacity=".64" stroke-dasharray="3 4"/>
+  <g stroke="#0b2946" stroke-width="2">
+    <circle cx="154" cy="34" r="5" fill="#80fdeb"/>
+    <circle cx="154" cy="61" r="4" fill="#78baff"/>
+    <circle cx="154" cy="92" r="4" fill="#d0beff"/>
+  </g>
+  <circle cx="154" cy="34" r="11" stroke="#9fffee" opacity=".56"/>
+</svg>

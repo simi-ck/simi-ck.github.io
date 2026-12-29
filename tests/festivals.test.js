@@ -3,58 +3,66 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
-const { at, image, landscape, resolve, scenes, valid, untilMidnight } = require("../assets/js/festivals.js");
+const { at, schedule, dateLabel, festivalDate, image, landscape, resolve, scenes, valid, untilMidnight } = require("../assets/js/festivals.js");
 
 const midnight = (day) => Date.parse(day + "T00:00:00+08:00");
 
-test("北京时间跨日、圣诞前后和跨年", () => {
-  const start = midnight("2026-12-20");
+test("北京时间午夜与跨年的两个展示期", () => {
+  const start = midnight("2026-12-15");
   assert.equal(at(start - 1), "classic");
   assert.equal(at(start), "christmas");
   assert.equal(untilMidnight(start - 1), 1);
   assert.equal(untilMidnight(start), 86400000);
   assert.equal(untilMidnight(start + 3600123), 82799877);
-  assert.equal(at(midnight("2026-12-27") - 1), "christmas");
-  assert.equal(at(midnight("2026-12-27")), "classic");
-  assert.equal(at(midnight("2026-12-31") - 1), "classic");
-  assert.equal(at(midnight("2026-12-31")), "new-year");
-  assert.equal(at(midnight("2027-01-04") - 1), "new-year");
-  assert.equal(at(midnight("2027-01-04")), "classic");
-  assert.equal(at(midnight("2027-10-31")), "halloween");
+  assert.equal(at(midnight("2026-12-29") - 1), "christmas");
+  assert.equal(at(midnight("2026-12-29")), "new-year");
+  assert.equal(at(midnight("2027-01-12") - 1), "new-year");
+  assert.equal(at(midnight("2027-01-12")), "classic");
+  const { windows } = schedule(start);
+  assert.deepEqual(windows.christmas, schedule(midnight("2027-01-04")).windows.christmas);
+  assert.deepEqual(windows["new-year"], schedule(midnight("2027-01-11")).windows["new-year"]);
+  assert.deepEqual(Object.values(windows.christmas).map(dateLabel), ["12.15", "12.25", "01.04"]);
+  assert.deepEqual(Object.values(windows["new-year"]).map(dateLabel), ["12.22", "01.01", "01.11"]);
 });
 
-test("除夕、初七、元宵与大小月，含部分 ICU 实现会偏一天的 2027 年", () => {
+test("农历切换年份、闰月、等距与同日重叠", () => {
   for (const [date, expected] of Object.entries({
-    "2024-02-09": "spring", "2024-02-24": "lantern",
-    "2026-02-16": "spring", "2026-02-23": "spring", "2026-02-24": "classic",
-    "2026-03-03": "lantern", "2026-06-19": "dragon-boat", "2026-09-25": "mid-autumn",
-    "2027-02-04": "classic", "2027-02-05": "spring", "2027-02-06": "spring",
-    "2027-02-12": "spring", "2027-02-13": "classic", "2027-02-20": "lantern",
-    "2027-02-21": "classic", "2027-06-09": "dragon-boat", "2027-09-15": "mid-autumn",
+    "2027-01-26": "classic", "2027-01-27": "spring", "2027-02-06": "spring",
+    "2027-02-12": "spring", "2027-02-13": "lantern", "2027-02-20": "lantern",
+    "2027-03-02": "lantern", "2027-03-03": "classic",
+    "2027-05-29": "classic", "2027-05-30": "dragon-boat", "2027-06-19": "dragon-boat",
+    "2027-06-20": "classic", "2028-05-28": "dragon-boat", "2028-06-27": "classic",
+    "2026-09-27": "mid-autumn", "2026-09-28": "national", "2028-10-01": "national",
+    "2028-10-02": "mid-autumn", "2028-10-03": "mid-autumn", "2031-10-01": "mid-autumn",
+    "2026-10-20": "classic", "2026-10-21": "halloween", "2026-11-10": "halloween", "2026-11-11": "classic",
   })) assert.equal(at(midnight(date)), expected, date);
+  const { windows } = schedule(midnight("2026-12-29"));
+  assert.equal(festivalDate(windows.spring.center), "2027 年 2 月 6 日");
+  assert.deepEqual(Object.values(windows.spring).map(dateLabel), ["01.27", "02.06", "02.16"]);
+  assert.deepEqual(Object.values(windows.lantern).map(dateLabel), ["02.10", "02.20", "03.02"]);
 });
 
-test("闰月不重复，中秋与国庆重叠只替换一天", () => {
-  assert.equal(at(midnight("2028-05-28")), "dragon-boat");
-  assert.equal(at(midnight("2028-06-27")), "classic");
-  assert.equal(at(midnight("2028-10-02")), "national");
-  assert.equal(at(midnight("2028-10-03")), "mid-autumn");
-  assert.equal(at(midnight("2028-10-04")), "national");
-  assert.equal(at(midnight("2028-10-08")), "classic");
-});
-
-test("逐日核对每年的显示天数，防止漏行、闰年错位、非法日期", () => {
+test("2020 至 2100 逐日核对八个 21 天窗口及自动选择", () => {
   for (let year = 2020; year <= 2100; year++) {
-    const counts = {};
-    for (let day = Date.UTC(year, 0, 1); day < Date.UTC(year + 1, 0, 1); day += 86400000) {
-      const id = at(day);
-      assert.ok(scenes[id], id);
-      counts[id] = (counts[id] || 0) + 1;
+    const january = schedule(Date.UTC(year, 0, 1));
+    const windows = { ...january.windows, christmas: schedule(Date.UTC(year, 11, 25)).windows.christmas };
+    assert.equal(Object.keys(windows).length, 8);
+    assert.equal(windows.lantern.center - windows.spring.center, 14);
+    const expected = new Map();
+    windows.next = schedule(Date.UTC(year, 11, 31)).windows["new-year"];
+    for (const [key, {start, center, end}] of Object.entries(windows)) {
+      const id = key === "next" ? "new-year" : key;
+      assert.equal(center - start, 10);
+      assert.equal(end - center, 10);
+      assert.equal(new Date(center * 86400000).getUTCFullYear(), key === "next" ? year + 1 : year);
+      for (let day = start; day <= end; day++) {
+        const score = Math.abs(day - center) * 2 + Number(day > center);
+        if (!expected.has(day) || expected.get(day).score > score) expected.set(day, { score, id });
+      }
     }
-    for (const [id, count] of Object.entries({
-      "new-year": 4, spring: 8, lantern: 1, "dragon-boat": 1, "mid-autumn": 1, halloween: 1, christmas: 7,
-    })) assert.equal(counts[id], count, `${year} ${id}`);
-    assert.ok([6, 7].includes(counts.national), year);
+    for (let day = january.today; day < Date.UTC(year + 1, 0, 1) / 86400000; day++) {
+      assert.equal(at(day * 86400000), expected.get(day)?.id || "classic", year + " " + dateLabel(day));
+    }
   }
 });
 

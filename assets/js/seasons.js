@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const { scenes, image, at } = window.Festivals;
+  const { scenes, image, schedule, dateLabel, festivalDate, radius } = window.Festivals;
   const appearance = window.Appearance;
   const picker = $("#season-toggle");
   const hero = $("#hero");
@@ -11,29 +11,82 @@
   panel.className = "season-dialog";
   panel.setAttribute("aria-labelledby", "season-title");
   panel.innerHTML = `
-    <div class="season-head">
-      <h2 id="season-title">节日主题</h2>
-      <button type="button" class="icon-button" aria-label="关闭主题面板" autofocus>${icon("close")}</button>
-    </div>
-    <button type="button" class="automatic" data-season-choice="auto">
-      ${icon("calendar")}<strong>跟随节日</strong><span id="today-scene"></span>${icon("check")}
-    </button>
-    <p id="preference-note"></p>
-    <div class="season-grid" role="group" aria-label="选择固定主题">
-      ${Object.entries(scenes).map(([key, scene]) => `
-        <button type="button" data-season-choice="${key}">
-          <img data-src="assets/img/festivals/thumbs/${key}.webp" alt="" width="495" height="180">
-          <span>${scene.name}<small>${scene.dates}</small></span>${icon("check")}
-        </button>`).join("")}
-    </div>
-    <div class="season-row">
-      <div class="setting-label">${icon("magic")}页面动效</div>
-      <button id="fx-toggle" role="switch" type="button" aria-label="页面动效"><span></span><i></i></button>
-    </div>
-    <div class="season-row" id="scenery">
-      <div class="setting-label">${icon("photo")}风景背景</div>
+    <div class="season-layout">
+      <div class="season-poster" aria-hidden="true">
+        <img alt="" decoding="async">
+        <span class="poster-state"></span>
+        <div class="poster-caption">
+          <span lang="en"></span>
+          <strong></strong>
+          <p></p>
+          <div>${icon("calendar")}<span></span></div>
+        </div>
+      </div>
+      <div class="season-options">
+        <div class="season-head">
+          <h2 id="season-title">节日主题</h2>
+          <button type="button" class="icon-button" aria-label="关闭主题面板" autofocus>${icon("close")}</button>
+        </div>
+        <button type="button" class="automatic" data-season-choice="auto" aria-describedby="season-rule">
+          ${icon("calendar")}<strong>跟随节日</strong><span id="today-scene"></span>${icon("check")}
+        </button>
+        <p id="season-rule">节日前后各 ${radius} 天，重叠时选择最近的节日。</p>
+        <div class="season-subhead"><strong>固定场景</strong><span id="preference-note"></span></div>
+        <div class="season-grid" role="group" aria-label="选择固定主题">
+          ${Object.entries(scenes).map(([key, scene]) => `
+            <button type="button" data-season-choice="${key}">
+              <img data-src="assets/img/festivals/thumbs/${key}.webp" alt="" width="495" height="180">
+              <span>${scene.name}<small></small></span>${icon("check")}
+            </button>`).join("")}
+        </div>
+        <div class="season-row">
+          <div class="setting-label">${icon("magic")}页面动效</div>
+          <button id="fx-toggle" role="switch" type="button" aria-label="页面动效"><span></span><i></i></button>
+        </div>
+        <div class="season-row" id="scenery">
+          <div class="setting-label">${icon("photo")}风景背景</div>
+        </div>
+      </div>
     </div>`;
   document.body.append(panel);
+
+  const poster = panel.querySelector(".season-poster");
+  const grid = panel.querySelector(".season-grid");
+  let calendar;
+  function previewScene(id) {
+    if (!panel.open) return;
+    const scene = scenes[id];
+    const range = calendar.windows[id];
+    poster.style.setProperty("--poster-ink", scene.accent);
+    poster.querySelector(".poster-state").textContent = id === appearance.id ? "当前主题" : "场景预览";
+    poster.querySelector("[lang]").textContent = scene.english;
+    poster.querySelector("strong").textContent = scene.place || scene.title;
+    poster.querySelector("p").textContent = scene.description;
+    poster.querySelector(".poster-caption div span").textContent = range
+      ? `${festivalDate(range.center)} · ${scene.name}`
+      : id === "classic" ? "日常 · 非节日期间" : scene.name;
+    const art = poster.querySelector("img");
+    if (art.getAttribute("src") !== image(id)) {
+      poster.style.backgroundImage = `url("assets/img/festivals/thumbs/${id}.webp")`;
+      art.hidden = true;
+      art.onload = () => { art.hidden = false; };
+      art.src = image(id);
+    }
+  }
+
+  // 面板打开后才请求插图。悬停与键盘焦点只影响预览，不写入主题偏好。
+  for (const option of grid.querySelectorAll("button")) {
+    const show = () => previewScene(option.dataset.seasonChoice);
+    option.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") show();
+    });
+    option.addEventListener("focus", show);
+  }
+  const resetPreview = () => previewScene(appearance.id);
+  grid.addEventListener("pointerleave", resetPreview);
+  grid.addEventListener("focusout", (event) => {
+    if (!grid.contains(event.relatedTarget)) resetPreview();
+  });
 
   picker.addEventListener("click", () => {
     panel.querySelectorAll("img[data-src]").forEach((img) => {
@@ -41,9 +94,10 @@
       img.removeAttribute("data-src");
     });
     panel.showModal();
+    resetPreview();
     panel.scrollTop = 0;
   });
-  $(".season-head button").onclick = () => panel.close();
+  panel.querySelector(".season-head button").onclick = () => panel.close();
   panel.addEventListener("click", (event) => {
     if (event.target === panel) {
       const rect = panel.getBoundingClientRect();
@@ -189,14 +243,25 @@
   let current;
   function sync() {
     const { id, mode, motion, preview, reduced } = appearance;
-    const today = scenes[at()];
-    $("#today-scene").textContent = `北京时间 · 今日${today.name}`;
-    $("#preference-note").textContent = preview ? "当前为临时预览，不影响已保存的主题。" :
-      mode === "auto" ? "节日结束后自动回到日常。也可选择下方场景，固定显示。" :
-        "已固定主题。选择「跟随节日」恢复自动切换。";
-    panel.querySelectorAll("[data-season-choice]").forEach((el) =>
-      el.setAttribute("aria-pressed", String(el.dataset.seasonChoice === mode))
-    );
+    calendar = schedule();
+    $("#today-scene").textContent = `北京时间 ${dateLabel(calendar.today)} · ${scenes[calendar.active].name}主题`;
+    $("#preference-note").textContent = preview ? "临时预览，不影响已保存的主题" :
+      mode === "auto" ? "选择一个场景即可固定" : "已固定 · 选择「跟随节日」恢复自动";
+    panel.querySelectorAll("[data-season-choice]").forEach((el) => {
+      const key = el.dataset.seasonChoice;
+      el.setAttribute("aria-pressed", String(key === mode));
+      if (key === "auto") return;
+      const range = calendar.windows[key];
+      const label = el.querySelector("small");
+      if (range) {
+        label.textContent = `${dateLabel(range.start)} – ${dateLabel(range.end)}`;
+        el.setAttribute("aria-label", `${scenes[key].name}，${festivalDate(range.center)}，展示期 ${label.textContent}`);
+      } else {
+        label.textContent = key === "classic" ? "平日工作台" : "手动选择";
+        el.removeAttribute("aria-label");
+      }
+    });
+    resetPreview();
     const toggle = $("#fx-toggle");
     toggle.setAttribute("aria-checked", String(motion));
     toggle.disabled = reduced;

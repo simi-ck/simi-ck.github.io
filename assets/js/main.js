@@ -263,7 +263,7 @@
     github.href = site.github;
     github.innerHTML = `${icon("github")} @${profile.handle} ${icon("out")}`;
     $("#bio").innerHTML =
-      `<p class="bio-hello">你好，我是 <strong>${profile.name}</strong><span class="cursor" aria-hidden="true"></span></p>` +
+      `<strong class="bio-question">${profile.question}</strong>` +
       profile.about.map((p) => `<p>${p}</p>`).join("");
     $(".skills").innerHTML = profile.skills
       .map(({ name, icon: symbol, items }) =>

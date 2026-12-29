@@ -584,6 +584,14 @@
       };
     });
 
+    // 首页的相册入口直接选中对应分类，仍可通过分类栏切回全部照片。
+    $$("[data-gallery-category]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const match = $$("button", filters).find((button) => button.dataset.ncat === link.dataset.galleryCategory);
+        match?.click();
+      });
+    });
+
     $("#car-prev", wrap).onclick = () => showSlide(idx - 1, -1);
     $("#car-next", wrap).onclick = () => showSlide(idx + 1, 1);
     $("#car-zoom-btn", wrap).onclick = () => showLightbox(idx);

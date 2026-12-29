@@ -32,15 +32,17 @@ python3 -m http.server 8537 --bind 127.0.0.1
 
 点击右上角当前节日名或「节日主题」，可在日常工作台和八个节日场景中切换。默认按北京时间跟随节日。选择具体场景后，当前浏览器会记住这个选择，点击「跟随节日」即可恢复自动切换。停留在页面跨过午夜，或从后台切回页面，也会重新检查日期。
 
-| 场景 | 默认显示日期 | 线上预览 |
+每个节日以节日当天为中心，前后各 10 天，共 21 天。面板显示当前或下一次的公历日期范围，农历节日逐年换算。重叠时选择距离当天最近的节日，距离相同就选即将到来的节日，中秋与国庆同日时中秋优先。没有节日时回到日常。悬停或用键盘聚焦场景可预览，点击固定。
+
+| 场景 | 节日当天 | 线上预览 |
 | --- | --- | --- |
-| 圣诞季 | 12 月 20 至 26 日 | [雪夜工作台](https://simi-ck.github.io/?festival=christmas) |
-| 元旦 | 12 月 31 日至次年 1 月 3 日 | [跨年烟花](https://simi-ck.github.io/?festival=new-year) |
-| 春节 | 除夕至正月初七 | [梅花与红包](https://simi-ck.github.io/?festival=spring) |
+| 圣诞季 | 12 月 25 日 | [雪夜工作台](https://simi-ck.github.io/?festival=christmas) |
+| 元旦 | 1 月 1 日 | [跨年烟花](https://simi-ck.github.io/?festival=new-year) |
+| 春节 | 正月初一 | [梅花与红包](https://simi-ck.github.io/?festival=spring) |
 | 元宵 | 正月十五 | [水乡鱼灯](https://simi-ck.github.io/?festival=lantern) |
 | 端午 | 五月初五 | [龙舟竞渡](https://simi-ck.github.io/?festival=dragon-boat) |
 | 中秋 | 八月十五 | [桂树赏月](https://simi-ck.github.io/?festival=mid-autumn) |
-| 国庆 | 10 月 1 至 7 日，中秋当天优先展示中秋 | [长城晚霞](https://simi-ck.github.io/?festival=national) |
+| 国庆 | 10 月 1 日 | [长城晚霞](https://simi-ck.github.io/?festival=national) |
 | 万圣夜 | 10 月 31 日 | [南瓜与黑猫](https://simi-ck.github.io/?festival=halloween) |
 | 日常 | 其他日期 | [机械工坊](https://simi-ck.github.io/?festival=classic) |
 
@@ -65,7 +67,7 @@ python3 -m http.server 8537 --bind 127.0.0.1
 | `assets/js/postcard.js` | 明信片文案、绘制和本地保存 |
 | `assets/img/festivals/` | [插画、缩略图及提示词记录](docs/season-art.md) |
 
-更换节日日期时同时修改场景的 `dates` 显示文案和 `at()` 规则，并补充日期测试。修改脚本或样式表后，更新 `index.html` 与 `project.html` 中对应的版本参数。
+自动模式与面板共用 `festivals.js` 的 `schedule()`，修改 `radius` 即可同步调整节日前后的天数。更换日期时请补充测试。修改脚本或样式表后，更新 `index.html` 与 `project.html` 中对应的版本参数。
 
 ## 更新内容
 

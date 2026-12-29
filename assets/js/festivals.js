@@ -4,47 +4,47 @@
 
   const scenes = {
     classic: {
-      name: "日常", dates: "平日工作台", title: "机械工坊", english: "Robot Workshop",
+      name: "日常", title: "机械工坊", english: "Robot Workshop",
       accent: "#68f1dc", light: "#006f69", glow: "#77ceff",
       description: "小机器人在江边的工作台前写代码，机械臂在一旁待命。",
     },
     "new-year": {
-      name: "元旦", place: "跨年港湾", dates: "12.31 – 01.03", title: "新年快乐", english: "Happy New Year",
+      name: "元旦", place: "跨年港湾", title: "新年快乐", english: "Happy New Year",
       accent: "#d1bbff", light: "#6444aa", glow: "#ffd994",
       description: "午夜钟响，机器人点起仙女棒，和小猫一起看跨年烟花。",
     },
     spring: {
-      name: "春节", place: "梅雪灯市", dates: "除夕至初七", title: "新春快乐", english: "Happy Lunar New Year",
+      name: "春节", place: "梅雪灯市", title: "新春快乐", english: "Happy Lunar New Year",
       accent: "#ffb9a0", light: "#a13521", glow: "#ffd382",
       description: "窗外烟花盛放，红灯笼下的小机器人递来一封梅花红包。",
     },
     lantern: {
-      name: "元宵", place: "水乡灯会", dates: "正月十五", title: "元宵喜乐", english: "Lantern Festival",
+      name: "元宵", place: "水乡灯会", title: "元宵喜乐", english: "Lantern Festival",
       accent: "#ffb3d0", light: "#9b2d60", glow: "#ffda93",
       description: "机器人提着鱼灯走过水乡，桥下倒映着两岸的灯火。",
     },
     "dragon-boat": {
-      name: "端午", place: "碧水龙舟", dates: "五月初五", title: "端午安康", english: "Dragon Boat Festival",
+      name: "端午", place: "碧水龙舟", title: "端午安康", english: "Dragon Boat Festival",
       accent: "#8df1bd", light: "#04674c", glow: "#e2f58f",
       description: "江面龙舟竞渡，机器人在龙头旁捧着一颗青粽。",
     },
     "mid-autumn": {
-      name: "中秋", place: "桂月湖心", dates: "八月十五", title: "中秋快乐", english: "Mid-Autumn Festival",
+      name: "中秋", place: "桂月湖心", title: "中秋快乐", english: "Mid-Autumn Festival",
       accent: "#ffdc93", light: "#87510c", glow: "#ffe4a7",
       description: "桂树下，小机器人和白兔相伴赏月，桌上摆着茶和月饼。",
     },
     national: {
-      name: "国庆", place: "秋日长城", dates: "10.01 – 10.07", title: "国庆快乐", english: "National Day",
+      name: "国庆", place: "秋日长城", title: "国庆快乐", english: "National Day",
       accent: "#ffb28c", light: "#a23b22", glow: "#ffdd98",
       description: "机器人背上行囊，在枫叶与晚霞之间拍摄蜿蜒的长城。",
     },
     halloween: {
-      name: "万圣夜", place: "南瓜小镇", dates: "10.31", title: "万圣夜快乐", english: "Happy Halloween",
+      name: "万圣夜", place: "南瓜小镇", title: "万圣夜快乐", english: "Happy Halloween",
       accent: "#ffbf78", light: "#944500", glow: "#d7b0ff",
       description: "小机器人戴着巫师帽，和黑猫守着一盏南瓜灯。",
     },
     christmas: {
-      name: "圣诞季", place: "雪夜小镇", dates: "12.20 – 12.26", title: "圣诞快乐", english: "Merry Christmas",
+      name: "圣诞季", place: "雪夜小镇", title: "圣诞快乐", english: "Merry Christmas",
       accent: "#7af1d0", light: "#00765d", glow: "#ffda8e",
       description: "窗外飘着雪，戴圣诞帽的小机器人坐在灯火闪烁的圣诞树旁，双手捧着礼物。",
     },
@@ -144,60 +144,90 @@
     [209, 612, 918], // 2100
   ];
 
-  // 超出对照表时，仍可使用支持农历的浏览器。不能把 "5bis"（闰五月）当作五月。
-  function lunarFallback(time) {
+  const radius = 10;
+  const fallbackYears = new Map();
+
+  // 表外年份按年缓存。Number("5bis") 为 NaN，闰五月不会被当作五月。
+  function lunarFallback(year) {
+    if (fallbackYears.has(year)) return fallbackYears.get(year);
+    const dates = [];
     try {
       const calendar = new Intl.DateTimeFormat("en-u-ca-chinese", {
         month: "numeric", day: "numeric", timeZone: "Asia/Shanghai",
       });
-      if (calendar.resolvedOptions().calendar !== "chinese") return;
-      function parts(day) {
-        const fields = calendar.formatToParts(day);
-        const number = (type) => Number(fields.find((p) => p.type === type)?.value);
-        return number("month") * 100 + number("day");
+      if (calendar.resolvedOptions().calendar === "chinese") {
+        const targets = [101, 505, 815];
+        for (let time = Date.UTC(year, 0, 20); time < Date.UTC(year, 9, 11); time += DAY) {
+          const fields = calendar.formatToParts(time);
+          const number = (type) => Number(fields.find((p) => p.type === type)?.value);
+          const index = targets.indexOf(number("month") * 100 + number("day"));
+          if (index < 0) continue;
+          const day = new Date(time);
+          dates[index] = (day.getUTCMonth() + 1) * 100 + day.getUTCDate();
+          if (index === 2) break;
+        }
       }
-      const lunar = parts(time);
-      if (((lunar === 1230 || lunar === 1229) && parts(time + DAY) === 101) ||
-          (lunar >= 101 && lunar <= 107)) return "spring";
-      if (lunar === 115) return "lantern";
-      if (lunar === 505) return "dragon-boat";
-      if (lunar === 815) return "mid-autumn";
     } catch {
       // 老浏览器仍支持公历和所有手动场景。
     }
+    fallbackYears.set(year, dates);
+    return dates;
   }
 
-  function at(time = Date.now()) {
-    const local = new Date(+time + BEIJING);
-    const monthDay = (local.getUTCMonth() + 1) * 100 + local.getUTCDate();
-    if (monthDay >= 1220 && monthDay <= 1226) return "christmas";
-    if (monthDay === 1231 || monthDay <= 103) return "new-year";
-    if (monthDay === 1031) return "halloween";
-
-    const year = local.getUTCFullYear();
-    const dates = lunarDates[year - firstYear];
-    if (dates) {
-      const [newYear, dragonBoat, moon] = dates;
-      const lunarStart = Date.UTC(year, Math.floor(newYear / 100) - 1, newYear % 100);
-      const offset = Math.floor((local.getTime() - lunarStart) / DAY);
-      if (offset >= -1 && offset <= 6) return "spring";
-      if (offset === 14) return "lantern";
-      if (monthDay === dragonBoat) return "dragon-boat";
-      if (monthDay === moon) return "mid-autumn";
-    } else {
-      const lunar = lunarFallback(+time);
-      if (lunar) return lunar;
+  // 用北京时间的日序号做运算。面板列出正在进行或下一次的区间，首尾都包含在内。
+  function schedule(time = Date.now()) {
+    const today = Math.floor((+time + BEIJING) / DAY);
+    const year = new Date(today * DAY).getUTCFullYear();
+    const day = (y, md) => Date.UTC(y, Math.floor(md / 100) - 1, md % 100) / DAY;
+    const lunar = (y) => lunarDates[y - firstYear] || lunarFallback(y);
+    function nextLunar(index, offset = 0) {
+      const center = day(year, lunar(year)[index]) + offset;
+      return center + radius < today ? day(year + 1, lunar(year + 1)[index]) + offset : center;
     }
-    // 中秋与国庆重叠时让出中秋当天。
-    if (monthDay >= 1001 && monthDay <= 1007) return "national";
-    return "classic";
+    function solar(md) {
+      const previous = day(year - 1, md);
+      if (previous + radius >= today) return previous;
+      const center = day(year, md);
+      return center + radius < today ? day(year + 1, md) : center;
+    }
+    const centers = {
+      "new-year": solar(101),
+      spring: nextLunar(0),
+      lantern: nextLunar(0, 14),
+      "dragon-boat": nextLunar(1),
+      "mid-autumn": nextLunar(2),
+      national: solar(1001),
+      halloween: solar(1031),
+      christmas: solar(1225),
+    };
+    let active = "classic";
+    const windows = {};
+    for (const [id, center] of Object.entries(centers)) {
+      if (!Number.isFinite(center)) continue;
+      const start = center - radius;
+      const end = center + radius;
+      windows[id] = { start, center, end };
+      if (today < start || today > end) continue;
+      // 选最近的节日，等距时取较晚的日期，同日按上面的顺序（中秋优先于国庆）。
+      const nearest = centers[active];
+      const distance = Math.abs(center - today);
+      if (nearest === undefined || distance < Math.abs(nearest - today) ||
+          (distance === Math.abs(nearest - today) && center > nearest)) active = id;
+    }
+    return { today, windows, active };
   }
 
+  const at = (time) => schedule(time).active;
+  const dateLabel = (day) => new Date(day * DAY).toISOString().slice(5, 10).replace("-", ".");
+  function festivalDate(day) {
+    const date = new Date(day * DAY);
+    return `${date.getUTCFullYear()} 年 ${date.getUTCMonth() + 1} 月 ${date.getUTCDate()} 日`;
+  }
   const untilMidnight = (time = Date.now()) => DAY - ((+time + BEIJING) % DAY);
   const valid = (id) => id === "auto" || Object.prototype.hasOwnProperty.call(scenes, id);
   const resolve = (mode, time) => valid(mode) && mode !== "auto" ? mode : at(time);
 
-  const api = { scenes, image, landscape, at, untilMidnight, valid, resolve };
+  const api = { scenes, image, landscape, at, schedule, radius, dateLabel, festivalDate, untilMidnight, valid, resolve };
   if (typeof module !== "undefined") module.exports = api;
   else window.Festivals = api;
 })();

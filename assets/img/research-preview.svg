@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#8056f5" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#583faa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#fff2fa"/>
+      <stop offset=".31" stop-color="#b4acff"/>
+      <stop offset=".84" stop-color="#6240cc"/>
+      <stop offset="1" stop-color="#3540a9"/>
+    </radialGradient>
+    <path id="spark" d="M-2-8h4v6h6v4H2v6h-4V2h-6v-4h6z" fill="#ffdd89"/>
+    <ellipse id="shell" cx="148" cy="65" rx="73" ry="22" stroke-width="1.6"/>
+  </defs>
+  <ellipse cx="148" cy="65" rx="112" ry="93" fill="url(#sky)"/>
+  <path fill="#abceff" d="M51 62h3v3h-3zm21 30h3v3h-3zm98 12h3v3h-3zm32-87h3v3h-3zM86 39h3v3h-3zm130 30h3v3h-3zM58 13h3v3h-3zm75 100h3v3h-3z"/>
+  <use href="#shell" transform="rotate(-18 148 65)" stroke="#d6c8ff"/>
+  <use href="#shell" transform="rotate(42 148 65)" stroke="#b094ff"/>
+  <use href="#shell" transform="rotate(102 148 65)" stroke="#89cbff"/>
+  <circle cx="148" cy="65" r="16" fill="url(#core)"/>
+  <circle cx="148" cy="65" r="20" stroke="#ebd7ff" opacity=".32"/>
+  <g stroke-width="2" stroke="#4d368f">
+    <circle cx="199" cy="32" r="5.5" fill="#ffdc9c"/>
+    <circle cx="105" cy="54" r="5" fill="#8affdf"/>
+    <circle cx="122" cy="89" r="4" fill="#9adfff"/>
+    <circle cx="177" cy="63" r="4.5" fill="#ecb5ff"/>
+  </g>
+  <use href="#spark" x="83" y="24"/>
+  <use href="#spark" transform="translate(202 85) scale(.75)"/>
+</svg>
