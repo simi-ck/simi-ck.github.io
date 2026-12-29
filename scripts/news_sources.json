@@ -6,18 +6,28 @@
   "weekly_limit": 50,
   "daily_history": 8,
   "max_issues_history": 8,
+  "x_priority": {
+    "thsottiaux": "Tibo",
+    "ClaudeDevs": "Claude Developers",
+    "_mohansolo": "Varun Mohan"
+  },
   "x_watchlist": {
+    "thsottiaux": "Codex",
+    "ClaudeDevs": "Claude",
+    "_mohansolo": "Antigravity",
     "OpenAI": "OpenAI",
     "OpenAIDevs": "OpenAI",
-    "thsottiaux": "Codex",
-    "AnthropicAI": "Claude",
     "claudeai": "Claude",
-    "ClaudeDevs": "Claude",
     "bcherny": "Claude",
+    "lydiahallie": "Claude",
+    "AnthropicAI": "Claude",
+    "antigravity": "Antigravity",
+    "_anshulr": "Antigravity",
+    "GoogleAIDevs": "Gemini",
+    "OfficialLoganK": "Gemini",
+    "joshwoodward": "Gemini",
     "GoogleDeepMind": "Gemini",
     "GeminiApp": "Gemini",
-    "antigravity": "Antigravity",
-    "_mohansolo": "Antigravity",
     "deepseek_ai": "DeepSeek"
   },
   "arxiv": {

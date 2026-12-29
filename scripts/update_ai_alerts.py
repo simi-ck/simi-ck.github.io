@@ -44,17 +44,27 @@ NEGATIVE = re.compile(
     r"\breset (?:button|password|your password|settings|context)\b|不(?:会)?重置", re.I)
 
 
-def classify(text):
+def classify(text, account=""):
     """只标注明确的发布或用量变化。提问、密码重置、额度显示等不算重置公告。"""
     text = text.replace("‑", "-").replace("–", "-")
-    if RESET.search(text) and not NEGATIVE.search(text) and not text.rstrip().endswith("?"):
-        if re.search(r"\bbanked\b|use (?:your|this) reset|claim (?:a |your )?reset|手动重置", text, re.I):
+    # 这些账号会在发布帖的回复里省略产品名。仅接受明确的重置措辞。
+    short_reset = account in ("thsottiaux", "ClaudeDevs", "bcherny", "lydiahallie",
+                                "_mohansolo", "_anshulr", "antigravity") and re.search(
+        r"\b(?:we(?:'ll| will)? reset again|resets? rolling out|reset (?:is )?(?:done|online)|"
+        r"(?:free|holiday|weekly|limit) reset|use your (?:\w+ )?reset|reset(?:ting)? (?:again )?tomorrow)\b", text, re.I)
+    uncertain = text.rstrip().endswith(("?", "？")) or NEGATIVE.search(text)
+    if (RESET.search(text) or short_reset) and not uncertain:
+        if re.search(r"\bbanked\b|use (?:your|this) (?:\w+ )?reset|claim (?:a |your )?reset|手动重置", text, re.I):
             return "reset", "手动重置"
-        if re.search(r"done now|reset (?:landed|is live|complete)|(?:have|we.ve|just) reset\b|已重置", text, re.I):
+        if re.search(r"done now|reset (?:landed|is (?:live|done)|complete)|(?:have|we.ve|just) reset\b|已重置", text, re.I):
             return "reset", "已重置"
         if re.search(r"\b(?:tomorrow|will (?:be )?reset|landing|lands)\b|\bby \d|即将|计划", text, re.I):
             return "reset", "计划重置"
         return "reset", "重置公告"
+    # 含蓄的说法单列为线索，永远不计入已确认的重置。
+    if account == "thsottiaux" and not uncertain and re.search(
+            r"\bsomething was pressed\b|^back to 100%|^banked \d+/\d+", text, re.I):
+        return "signal", "待确认"
     if LIMIT.search(text) and not re.search(r"\b(?:less quota|lower cancellation|no change|no increase)\b", text, re.I):
         return "limit", "额度调整"
     if MODEL.search(text[:230]) and LAUNCH.search(text[:230]):
@@ -94,20 +104,25 @@ def make_item(product, account, url, date, text, now):
     if not date or not now - WINDOW <= date <= now:
         return None
     text = re.sub(r"https?://\S+", "", text).strip().replace("‑", "-")
-    topic = classify(text)
+    topic = classify(text, account)
     if not topic:
         return None
     kind, label = topic
     if product == "OpenAI" and re.search(r"\bcodex\b", text, re.I) and kind != "model":
         product = "Codex"
+    if product == "Gemini" and re.search(r"\bantigravity\b", text, re.I) and kind != "model":
+        product = "Antigravity"
     model = MODEL.search(text.replace("–", "-"))
     event = model[0].lower().strip(".") if kind == "model" else ""
     if kind == "limit":
         multiplier = re.search(r"\b(\d+(?:\.\d+)?)[x×] ", text, re.I)
         if multiplier:
             event = product + "-" + multiplier[1] + "x"
+    until = deadline(text, date) if kind in ("limit", "reset") else None
+    if until and kind == "limit" and re.search(r"(?:\d+x usage|doubled usage)", text, re.I):
+        label = "限时提额"
     return {"product": product, "account": account, "url": url, "event": event,
-            "until": deadline(text, date) if kind != "model" else None,
+            "until": until,
             "published": date.astimezone(news.CST).isoformat(timespec="minutes"),
             "kind": kind, "label": label, "title": short_excerpt(text)}
 
@@ -131,6 +146,8 @@ def read_account(data, handle, product, now):
         item = make_item(product, handle, f"https://x.com/{handle}/status/{match[2]}",
                          news.parse_date(entry.findtext("pubDate")), body, now)
         if item:
+            if entry.findtext("title", "").startswith("R to @"):
+                item["reply"] = True
             result.append(item)
     return result
 
@@ -172,20 +189,20 @@ def combine(items, old, accounts, failed, now):
         if x["account"] and x["account"] not in accounts:
             continue
         if now - WINDOW <= news.parse_date(x["published"]) <= now:
+            # 同一原帖重新抓取时保留已校对的中文稿和附加链接。
             by_url[x["url"]] = x
     seen, result = set(), []
-    ordered = sorted(by_url.values(), key=lambda x: (not bool(x["account"]), x["published"]))
+    ordered = sorted(by_url.values(), key=lambda x: (not bool(x["account"]), x["published"], not bool(x.get("detail"))))
     for item in ordered:
         key = re.sub(r"[\W_]", "", item["title"].casefold())
-        if key in seen and item["kind"] != "reset":
+        if key in seen and item["kind"] not in ("reset", "signal"):
             continue
         # 同一发布会被多个官方账号转发。仅在相近时间内合并，额度重置逐次记录。
-        if item["kind"] == "model" and not item["account"] and any(
-            item["event"] in x["title"].lower() for x in result if x["kind"] == "model" and x["account"]
-        ):
-            continue
         if item["event"] and any(
-            prev["event"] == item["event"] and prev["kind"] == item["kind"]
+            prev["kind"] == item["kind"]
+            and (prev["event"] == item["event"] or
+                 (item["kind"] == "model" and prev["account"]
+                  and item["event"] in {m[0].lower() for m in MODEL.finditer(prev["title"])}))
             and abs(news.parse_date(prev["published"]) - news.parse_date(item["published"])) < dt.timedelta(days=3)
             for prev in result
         ):
@@ -196,15 +213,25 @@ def combine(items, old, accounts, failed, now):
             "items": sorted(result, key=lambda x: x["published"], reverse=True)}
 
 
-def collect(accounts, now, fetch, pause=time.sleep):
-    items, failed = [], []
+def collect(accounts, now, fetch, priority=(), only_priority=False, pause=time.sleep):
+    items, failed, reply_failures = [], [], []
     for handle, product in accounts.items():
-        try:
-            items.extend(read_account(fetch(f"https://teapaw.org/{handle}/rss"), handle, product, now))
-        except Exception as err:
-            print(f"[warn] ${handle} {err}", file=sys.stderr)
+        streams = ("rss", "with_replies/rss") if handle in priority else ("rss",)
+        success = False
+        for stream in streams:
+            try:
+                data = fetch(f"https://teapaw.org/{handle}/{stream}")
+                items.extend(read_account(data, handle, product, now))
+                success = True
+            except Exception as err:
+                print(f"[warn] @{handle}/{stream} {err}", file=sys.stderr)
+                if stream == "with_replies/rss":
+                    reply_failures.append(handle)
+            pause(1)
+        if not success:
             failed.append(handle)
-        pause(1)
+    if only_priority:
+        return items, failed, reply_failures
     for product, (url, _) in FEEDS.items():
         try:
             items.extend(read_blog(fetch(url), product, now))
@@ -214,21 +241,35 @@ def collect(accounts, now, fetch, pause=time.sleep):
         items.extend(read_claude_log(fetch(CLAUDE_LOG + ".md"), now))
     except Exception as err:
         print(f"[warn] Claude release notes {err}", file=sys.stderr)
-    return items, failed
+    return items, failed, reply_failures
 
 
 def main():
     now = dt.datetime.now(news.CST)
     old = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
-    if ("--if-needed" in sys.argv and old.get("checked_at") and
-            now - news.parse_date(old["checked_at"]) < dt.timedelta(hours=2)):
+    config = json.loads(news.CONFIG_PATH.read_text())
+    accounts, priority = config["x_watchlist"], config["x_priority"]
+    full_check = old.get("full_checked_at", old.get("checked_at"))
+    unchanged = old.get("accounts") == accounts and old.get("priority") == priority
+    if ("--if-needed" in sys.argv and unchanged and full_check and
+            now - news.parse_date(full_check) < dt.timedelta(hours=2)):
         return 0
-    accounts = json.loads(news.CONFIG_PATH.read_text())["x_watchlist"]
-    items, failed = collect(accounts, now, lambda url: news.fetch_bytes(url, timeout=15, retries=1))
-    if len(failed) == len(accounts):
-        print("[error] 全部 X 订阅暂不可用，保留上次快讯。", file=sys.stderr)
+    quick = "--priority" in sys.argv and unchanged and bool(full_check)
+    targets = {k: accounts[k] for k in priority} if quick else accounts
+    items, failed, reply_failures = collect(
+        targets, now, lambda url: news.fetch_bytes(url, timeout=15, retries=1), priority, quick)
+    if len(failed) == len(targets):
+        print("[error] 本轮 X 订阅均不可用，保留上次快讯。", file=sys.stderr)
         return 1
-    payload = combine(items, old, accounts, failed, now)
+    if quick:
+        failed = set(failed).union(k for k in old["unavailable"] if k not in targets)
+    payload = combine(items, old, accounts, sorted(failed), now)
+    payload["priority"] = priority
+    payload["replies_unavailable"] = reply_failures
+    payload["full_checked_at"] = full_check if quick else payload["checked_at"]
+    if quick and all(v == old.get(k) for k, v in payload.items() if k != "checked_at"):
+        print("[info] 重点账号没有新动态，跳过提交。")
+        return 0
     temp = OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     temp.replace(OUTPUT)

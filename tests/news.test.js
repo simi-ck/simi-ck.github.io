@@ -84,6 +84,10 @@ test("AI 快讯的作者、来源、日期和类型符合发布配置", () => {
   const cfg = JSON.parse(readFileSync(configPath, "utf8"));
   const feed = JSON.parse(readFileSync(path.join(__dirname, "../assets/data/ai-alerts.json"), "utf8"));
   assert.deepEqual(feed.accounts, cfg.x_watchlist);
+  assert.deepEqual(feed.priority, cfg.x_priority);
+  assert.equal(Object.keys(feed.priority)[0], "thsottiaux");
+  assert.ok(Object.keys(feed.priority).every((user) => Object.hasOwn(feed.accounts, user)));
+  assert.ok(feed.replies_unavailable.every((user) => Object.hasOwn(feed.priority, user)));
   assert.ok(feed.unavailable.every((user) => Object.hasOwn(feed.accounts, user)));
   assert.equal(new Set(feed.items.map((item) => item.url)).size, feed.items.length);
   for (const item of feed.items) {
@@ -91,7 +95,8 @@ test("AI 快讯的作者、来源、日期和类型符合发布配置", () => {
     assert.equal(url.protocol, "https:");
     if (item.account) {
       const expected = cfg.x_watchlist[item.account];
-      assert.ok(expected === item.product || (expected === "OpenAI" && item.product === "Codex"));
+      assert.ok(expected === item.product || (expected === "OpenAI" && item.product === "Codex")
+        || (expected === "Gemini" && item.product === "Antigravity"));
       assert.equal(url.hostname, "x.com");
       assert.equal(url.pathname.split("/")[1], item.account);
       assert.match(url.pathname, /\/status\/\d+$/);
@@ -100,7 +105,7 @@ test("AI 快讯的作者、来源、日期和类型符合发布配置", () => {
     }
     const age = Date.parse(feed.checked_at) - Date.parse(item.published);
     assert.ok(age >= 0 && age <= 21 * 86400000);
-    assert.ok(item.title && ["model", "reset", "limit"].includes(item.kind));
+    assert.ok(item.title && ["model", "reset", "limit", "signal"].includes(item.kind));
     if (item.until) assert.ok(Number.isFinite(Date.parse(item.until)));
   }
 });

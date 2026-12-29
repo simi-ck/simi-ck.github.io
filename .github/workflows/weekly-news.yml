@@ -6,6 +6,8 @@ on:
     - cron: "0 1 * * *"
     # 另在北京时间 15:00、21:00、次日 03:00 单独刷新 X 快讯。
     - cron: "0 7,13,19 * * *"
+    # 其余整点只检查重点账号的原帖与回复。
+    - cron: "0 0,2-6,8-12,14-18,20-23 * * *"
   workflow_dispatch:
     inputs:
       skip_notify:
@@ -38,10 +40,17 @@ jobs:
       - name: Refresh public AI alerts
         id: alerts
         continue-on-error: true
-        run: python3 -B scripts/update_ai_alerts.py
+        env:
+          PRIORITY_ONLY: ${{ github.event.schedule == '0 0,2-6,8-12,14-18,20-23 * * *' }}
+        run: |
+          if [[ "$PRIORITY_ONLY" == "true" ]]; then
+            python3 -B scripts/update_ai_alerts.py --priority
+          else
+            python3 -B scripts/update_ai_alerts.py
+          fi
 
       - name: Collect and rank research
-        if: github.event.schedule != '0 7,13,19 * * *'
+        if: github.event.schedule == '0 1 * * *' || github.event_name == 'workflow_dispatch'
         id: research
         continue-on-error: true
         env:
@@ -61,6 +70,7 @@ jobs:
           node --test tests/news.test.js
 
       - name: Publish to main
+        id: publish
         run: |
           if ! git diff --quiet -- assets/data/news.json assets/data/ai-alerts.json; then
             git config user.name "github-actions[bot]"
@@ -68,10 +78,12 @@ jobs:
             git add -- assets/data/news.json assets/data/ai-alerts.json
             git commit -m "chore(news): refresh AI alerts and research digests"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       # 默认令牌推送不会触发分支型 Pages 构建。重跑时也能单独补建。
       - name: Request GitHub Pages build
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

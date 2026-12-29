@@ -240,10 +240,11 @@
     const expired = item.until && Date.parse(item.until) <= Date.now();
     const timing = item.until
       ? `<span class="ai-deadline">${expired ? "已结束" : "截止"} · ${esc(item.until.slice(0, 16).replace("T", " "))}</span>` : "";
-    const source = item.account ? "@" + item.account : item.product + " 官网";
+    const name = state.alerts.priority?.[item.account];
+    const source = item.account ? (name ? name + " · " : "") + "@" + item.account : item.product + " 官网";
     return `<article class="ai-card" data-kind="${esc(item.kind)}">
       <div class="ai-top">
-        <span class="ai-label">${esc(item.label)}</span><strong>${esc(item.product)}</strong>
+        <span class="ai-label">${esc(item.label)}</span><strong>${esc(item.product)}</strong>${item.reply ? '<span class="ai-reply">回复</span>' : ""}
         <time datetime="${esc(item.published)}">${esc(item.published.slice(5, 16).replace("T", " "))}</time>
       </div>
       <h3><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
@@ -266,16 +267,40 @@
     }
     const products = $("#ai-product");
     const accounts = Object.entries(data.accounts);
+    const authors = $("#ai-author");
+    const focus = Object.entries(data.priority || {});
     if (!products.options.length) {
       products.add(new Option("全部产品", ""));
       for (const name of new Set(Object.values(data.accounts))) products.add(new Option(name, name));
+      authors.add(new Option("全部账号", ""));
+      for (const [handle] of accounts) authors.add(new Option("@" + handle, handle));
+      const author = new URLSearchParams(location.search).get("account");
+      if (state.period === "x" && Object.hasOwn(data.accounts, author)) authors.value = author;
+      $("#ai-focus").innerHTML = focus.map(([handle, name]) => {
+        const note = data.unavailable.includes(handle) ? "暂不可用"
+          : data.replies_unavailable?.includes(handle) ? "回复暂不可用" : "每小时";
+        return `<button type="button" data-author="${esc(handle)}" aria-pressed="false">
+          <span class="ai-person"><strong>${esc(name)}</strong> · ${esc(data.accounts[handle])}</span>
+          <span class="ai-handle">@${esc(handle)}</span>
+          <span class="ai-freq">${note}</span>
+        </button>`;
+      }).join("");
+      $$("#ai-focus button").forEach((btn) => {
+        btn.onclick = () => {
+          authors.value = authors.value === btn.dataset.author ? "" : btn.dataset.author;
+          authors.onchange();
+        };
+      });
       $("#ai-accounts").innerHTML = accounts.map(([handle, product]) =>
         `<a target="_blank" rel="noopener noreferrer" href="https://x.com/${encodeURIComponent(handle)}">${esc(product)} · @${esc(handle)}${data.unavailable.includes(handle) ? " · 暂不可用" : ""}</a>`
       ).join("");
       $("#ai-status").textContent = `本次读取 ${accounts.length - data.unavailable.length} / ${accounts.length} 个账号`;
     }
-    $("#news-meta").textContent = `${data.checked_at.slice(0, 16).replace("T", " ")} · ${accounts.length} 个 X 账号 · 每 6 小时检查`;
-    const pool = data.items.filter((item) => !products.value || item.product === products.value);
+    $("#news-meta").textContent = `${data.checked_at.slice(0, 16).replace("T", " ")} · ${accounts.length} 个 X 账号 · 近 21 天`;
+    $$("#ai-focus button").forEach((btn) =>
+      btn.setAttribute("aria-pressed", String(authors.value === btn.dataset.author)));
+    const pool = data.items.filter((item) => (!products.value || item.product === products.value)
+      && (!authors.value || item.account === authors.value));
     const matching = (kind) => pool.filter((item) => kind === "all" || item.kind === kind);
     $$("#ai-kinds button").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.alert === state.alertKind));
@@ -380,7 +405,24 @@
         renderAlerts();
       };
     });
-    $("#ai-product").onchange = renderAlerts;
+    function changeAlertSource(author) {
+      const url = new URL(location.href);
+      url.searchParams.set("report", "x");
+      if (author) url.searchParams.set("account", author);
+      else url.searchParams.delete("account");
+      url.hash = "news";
+      history.replaceState(history.state, "", url);
+      state.alertKind = "all";
+      renderAlerts();
+    }
+    $("#ai-product").onchange = () => {
+      $("#ai-author").value = "";
+      changeAlertSource("");
+    };
+    $("#ai-author").onchange = () => {
+      $("#ai-product").value = "";
+      changeAlertSource($("#ai-author").value);
+    };
     $$(".news-period button").forEach((btn) => {
       btn.onclick = () => {
         if (!state.data || state.period === btn.dataset.period) return;
@@ -389,6 +431,9 @@
         const url = new URL(location.href);
         if (state.period !== "daily") url.searchParams.set("report", state.period);
         else url.searchParams.delete("report");
+        const author = $("#ai-author").value;
+        if (state.period === "x" && author) url.searchParams.set("account", author);
+        else url.searchParams.delete("account");
         url.hash = "news";
         history.replaceState(history.state, "", url);
         renderIssueSelect();

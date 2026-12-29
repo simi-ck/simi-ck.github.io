@@ -1,21 +1,39 @@
 {
-  "checked_at": "2026-12-29T13:06+08:00",
+  "checked_at": "2026-12-29T13:17+08:00",
   "accounts": {
+    "thsottiaux": "Codex",
+    "ClaudeDevs": "Claude",
+    "_mohansolo": "Antigravity",
     "OpenAI": "OpenAI",
     "OpenAIDevs": "OpenAI",
-    "thsottiaux": "Codex",
-    "AnthropicAI": "Claude",
     "claudeai": "Claude",
-    "ClaudeDevs": "Claude",
     "bcherny": "Claude",
+    "lydiahallie": "Claude",
+    "AnthropicAI": "Claude",
+    "antigravity": "Antigravity",
+    "_anshulr": "Antigravity",
+    "GoogleAIDevs": "Gemini",
+    "OfficialLoganK": "Gemini",
+    "joshwoodward": "Gemini",
     "GoogleDeepMind": "Gemini",
     "GeminiApp": "Gemini",
-    "antigravity": "Antigravity",
-    "_mohansolo": "Antigravity",
     "deepseek_ai": "DeepSeek"
   },
   "unavailable": [],
   "items": [
+    {
+      "product": "Codex",
+      "account": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2137714741552595054",
+      "event": "",
+      "until": null,
+      "published": "2026-12-29T08:58+08:00",
+      "kind": "reset",
+      "label": "计划重置",
+      "title": "Tibo 在回复中预告将再重置一次",
+      "reply": true,
+      "detail": "Tibo 表示计划在次日再次重置，没有说明具体时间、适用套餐或到账情况。"
+    },
     {
       "product": "Codex",
       "account": "thsottiaux",
@@ -43,6 +61,18 @@
     {
       "product": "Codex",
       "account": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2137338978378641753",
+      "event": "",
+      "until": null,
+      "published": "2026-12-28T08:04+08:00",
+      "kind": "signal",
+      "label": "待确认",
+      "title": "Tibo 提到有操作正在生效",
+      "detail": "他提到太平洋时间下午 4 点有操作发生，可能需要 10 至 15 分钟才能看到变化。原帖未明确说是额度重置。"
+    },
+    {
+      "product": "Codex",
+      "account": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2136995950824673692",
       "event": "",
       "until": null,
@@ -66,6 +96,18 @@
     },
     {
       "product": "Antigravity",
+      "account": "_anshulr",
+      "url": "https://x.com/_anshulr/status/2136234105159422372",
+      "event": "",
+      "until": null,
+      "published": "2026-12-25T06:54+08:00",
+      "kind": "reset",
+      "label": "重置公告",
+      "title": "Antigravity 团队确认节日重置正在推送",
+      "detail": "Anshul Ramachandran 补充了本轮节日额度重置的进度。不同账户可能分批收到。"
+    },
+    {
+      "product": "Antigravity",
       "account": "_mohansolo",
       "url": "https://x.com/_mohansolo/status/2136233307503525904",
       "event": "",
@@ -75,6 +117,19 @@
       "label": "重置公告",
       "title": "Antigravity 公布节日额度重置安排",
       "detail": "此次重置补充 Gemini 可用额度，不会推迟用户原来的每周刷新日。"
+    },
+    {
+      "product": "Claude",
+      "account": "lydiahallie",
+      "url": "https://x.com/lydiahallie/status/2136144788642513305",
+      "event": "",
+      "until": "2026-12-25T15:59+08:00",
+      "published": "2026-12-25T00:59+08:00",
+      "kind": "reset",
+      "label": "手动重置",
+      "title": "Claude 节日手动重置的截止提醒",
+      "detail": "Lydia Hallie 提醒符合条件的用户在截止前手动使用重置机会。它与节日用量翻倍的结束日期不同。",
+      "reference": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
     },
     {
       "product": "OpenAI",
@@ -161,7 +216,7 @@
       "published": "2026-12-17T04:02+08:00",
       "kind": "model",
       "label": "模型发布",
-      "title": "Gemini Live Duplex 1 和 Live 1 开始上线",
+      "title": "Gemini Live Duplex 1 和 Gemini Live 1 开始上线",
       "detail": "Duplex 1 支持同步观看、聆听和说话。Google AI Studio 也在推出用于实时语音应用的 Live 1。"
     },
     {
@@ -237,5 +292,12 @@
       "title": "Nano Banana 3 发布",
       "detail": "新图像模型支持逐步编辑，包括单独选择对象、按图层拆分场景和生成透明背景。"
     }
-  ]
+  ],
+  "priority": {
+    "thsottiaux": "Tibo",
+    "ClaudeDevs": "Claude Developers",
+    "_mohansolo": "Varun Mohan"
+  },
+  "replies_unavailable": [],
+  "full_checked_at": "2026-12-29T13:17+08:00"
 }

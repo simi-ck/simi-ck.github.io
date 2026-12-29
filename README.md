@@ -44,9 +44,21 @@ node --test tests/*.test.js
 
 ### AI 快讯
 
-[查看 AI 快讯](https://simi-ck.github.io/?report=x#news)。每天北京时间 03:00、09:00、15:00、21:00 定时检查模型发布、额度重置和额度调整，独立于日报 200 条和周报 50 条。可按产品筛选，也可以展开关注列表直达 X 主页。
+[查看 AI 快讯](https://simi-ck.github.io/?report=x#news) · [只看 Tibo](https://simi-ck.github.io/?report=x&account=thsottiaux#news)
 
-[关注列表](scripts/news_sources.json) 中的 `x_watchlist` 包含团队和产品负责人的公开账号。通过 [Teapaw](https://teapaw.org/) 的公开 RSS 获取原帖，同时检查 OpenAI、Google 的公告和 Claude 平台发布日志。按作者、原帖地址与发布日期过滤，合并相近时间的同一模型发布。近 21 天内的已校对说明会保留，自动新增的快讯默认使用原帖短摘和中文类型标签。限时消息仅在有明确截止时间和可识别时区时才自动换算。发布延迟、缺失帖子或分类错误可能影响结果，具体适用条件请核查原帖和产品用量页。
+每小时检查三个重点账号的原帖与公开回复。北京时间 03:00、09:00、15:00 和 21:00 同时检查全部订阅和厂商公告。快讯与每日 200 条、每周 50 条的研究栏目独立。点击重点账号或下拉选择作者后，可以直接分享筛选后的页面链接。
+
+| 产品 | 每小时检查 | 其他关注账号 |
+| --- | --- | --- |
+| Codex | [Tibo · @thsottiaux](https://x.com/thsottiaux) | @OpenAIDevs、@OpenAI |
+| Claude Code | [@ClaudeDevs](https://x.com/ClaudeDevs) | @bcherny、@lydiahallie、@claudeai、@AnthropicAI |
+| Google Antigravity | [Varun Mohan · @_mohansolo](https://x.com/_mohansolo) | @_anshulr、@antigravity |
+| Gemini 应用和 API | — | @GoogleAIDevs、@OfficialLoganK、@joshwoodward、@GoogleDeepMind、@GeminiApp |
+| DeepSeek | — | @deepseek_ai |
+
+[订阅配置](scripts/news_sources.json) 中的 `x_watchlist` 是完整列表，`x_priority` 是重点账号。公开动态来自 [Teapaw RSS](https://teapaw.org/)，另核对 OpenAI、Google、Claude 的发布公告。只收录近 21 天与模型发布和额度相关的动态，重复出现的同一原帖按链接合并。数字表示消息条数，同一轮重置可能有多条进度更新。Tibo 未明确提到重置的暗示会单独标为“待确认”，不计入额度重置。公开订阅可能延迟或缺失，个人用量请以产品内的账户信息为准。
+
+`python3 -B scripts/update_ai_alerts.py --priority` 只检查重点账号，保留其他来源的历史消息。内容和读取状态没有变化时跳过提交。首次运行或订阅配置变化时会自动执行一次全量检查。
 
 `python3 -B scripts/update_ai_alerts.py` 只刷新 [快讯数据](assets/data/ai-alerts.json)。无需在 X 登录，不会操作个人关注列表、读取账户用量或发送额外通知。抓取部分失败时会保留窗口内已收录的内容，所有 X 订阅均失败时保留旧文件。日报与快讯独立运行。
 

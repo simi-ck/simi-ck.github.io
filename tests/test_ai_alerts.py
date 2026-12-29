@@ -77,8 +77,60 @@ class AlertsTest(unittest.TestCase):
 
     def test_outage_keeps_saved_file(self):
         accounts = alerts.json.loads(alerts.news.CONFIG_PATH.read_text())["x_watchlist"]
-        with patch.object(alerts, "collect", return_value=([], list(accounts))), \
+        with patch.object(alerts, "collect", return_value=([], list(accounts), [])), \
                 patch.object(alerts, "OUTPUT") as output:
             output.exists.return_value = False
             self.assertEqual(alerts.main(), 1)
             output.with_suffix.assert_not_called()
+
+    def test_tibo_reply_and_unconfirmed_signal(self):
+        self.assertEqual(alerts.classify("We will reset again tomorrow", "thsottiaux"),
+                         ("reset", "计划重置"))
+        self.assertEqual(alerts.classify("At 4pm something was pressed.", "thsottiaux"),
+                         ("signal", "待确认"))
+        self.assertIsNone(alerts.classify("At 4pm something was pressed.", "Other"))
+        self.assertIsNone(alerts.classify("We won't reset again tomorrow.", "thsottiaux"))
+        self.assertEqual(alerts.classify("Use your holiday reset.", "lydiahallie"),
+                         ("reset", "手动重置"))
+        self.assertEqual(alerts.classify("Resets rolling out", "_anshulr"),
+                         ("reset", "重置公告"))
+
+    def test_replies_do_not_duplicate_posts(self):
+        def rss(title, text, number):
+            return f"""<rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item>
+              <title>{title}</title><dc:creator>@thsottiaux</dc:creator>
+              <link>https://teapaw.org/thsottiaux/status/{number}</link>
+              <description>{text}</description><pubDate>Tue, 29 Dec 2026 00:58:05 GMT</pubDate>
+              </item></channel></rss>""".encode()
+
+        users = {"thsottiaux": "Codex"}
+        reply = rss("R to @user: hello", "We will reset again tomorrow", 2137714741552595054)
+        found, failed, missing = alerts.collect(users, self.now, lambda url: reply,
+                                               users, True, lambda _: None)
+        self.assertFalse(failed or missing)
+        merged = alerts.combine(found, {}, users, failed, self.now)
+        self.assertEqual(len(merged["items"]), 1)
+        self.assertTrue(merged["items"][0]["reply"])
+
+    def test_hourly_refresh_preserves_other_feeds_and_full_check_time(self):
+        cfg = alerts.json.loads(alerts.news.CONFIG_PATH.read_text())
+        now = alerts.dt.datetime.now(alerts.news.CST)
+        old_item = alerts.make_item("DeepSeek", "deepseek_ai", "deep", now,
+                                    "Introducing DeepSeek-V5", now)
+        fresh = alerts.make_item("Codex", "thsottiaux", "new", now, "Reset landed.", now)
+        previous = {"accounts": cfg["x_watchlist"], "priority": cfg["x_priority"],
+                    "checked_at": "2026-09-29T03:00+08:00", "unavailable": ["bcherny"],
+                    "items": [old_item]}
+        with patch.object(alerts, "collect", return_value=([fresh], [], [])) as collect, \
+                patch.object(alerts, "OUTPUT") as output, patch.object(alerts.sys, "argv", ["test", "--priority"]):
+            output.exists.return_value = True
+            output.read_text.return_value = alerts.json.dumps(previous)
+            self.assertEqual(alerts.main(), 0)
+            self.assertEqual(list(collect.call_args.args[0]), list(cfg["x_priority"]))
+            new = alerts.json.loads(output.with_suffix.return_value.write_text.call_args.args[0])
+            self.assertEqual(new["full_checked_at"], previous["checked_at"])
+            self.assertEqual(new["unavailable"], ["bcherny"])
+            self.assertEqual({x["url"] for x in new["items"]}, {"deep", "new"})
+            output.read_text.return_value = alerts.json.dumps(new)
+            self.assertEqual(alerts.main(), 0)
+            output.with_suffix.return_value.write_text.assert_called_once()

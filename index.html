@@ -27,12 +27,12 @@
     <link rel="stylesheet" href="assets/css/motion.css?v=20261225c" />
     <link rel="stylesheet" href="assets/css/seasons.css?v=20261229c" />
     <link rel="stylesheet" href="assets/css/scenery.css?v=20261225c" />
-    <link rel="stylesheet" href="assets/css/news.css?v=20261229x" />
+    <link rel="stylesheet" href="assets/css/news.css?v=20261229q" />
     <link rel="stylesheet" href="assets/css/home.css?v=20261229c" />
     <script defer src="assets/js/data.js?v=20261229c"></script>
     <script defer src="assets/js/icons.js?v=20261228c"></script>
     <script defer src="assets/js/main.js?v=20261229c"></script>
-    <script defer src="assets/js/news.js?v=20261229x"></script>
+    <script defer src="assets/js/news.js?v=20261229q"></script>
     <script defer src="assets/js/stats.js?v=20261224d"></script>
     <script defer src="assets/js/thanks.js?v=20261225b"></script>
     <script defer src="assets/js/seasons.js?v=20261229c"></script>
@@ -196,16 +196,21 @@
         </div>
 
         <div id="ai-alerts" hidden>
+          <div id="ai-focus" role="group" aria-label="重点关注的额度公告账号"></div>
           <div class="ai-tools">
             <div id="ai-kinds" class="filters" role="group" aria-label="按消息类型筛选">
               <button type="button" data-alert="all" aria-pressed="true">全部 <small></small></button>
               <button type="button" data-alert="reset" aria-pressed="false">额度重置 <small></small></button>
               <button type="button" data-alert="limit" aria-pressed="false">额度调整 <small></small></button>
               <button type="button" data-alert="model" aria-pressed="false">模型发布 <small></small></button>
+              <button type="button" data-alert="signal" aria-pressed="false">待确认 <small></small></button>
             </div>
-            <select class="news-issue-select" id="ai-product" aria-label="按产品筛选"></select>
+            <div class="ai-selects">
+              <select class="news-issue-select" id="ai-product" aria-label="按产品筛选"></select>
+              <select class="news-issue-select" id="ai-author" aria-label="按 X 账号筛选"></select>
+            </div>
           </div>
-          <p class="ai-note">时间为北京时间。重置公告面向特定套餐或产品，个人可用额度请以账户内的用量页为准。</p>
+          <p class="ai-note">重点账号每小时检查原帖和回复，其余账号每 6 小时检查。时间均为北京时间。待确认消息不计入重置公告，个人额度请以产品用量页为准。</p>
           <div id="ai-list" aria-live="polite"></div>
           <details class="news-sources">
             <summary><span>关注的 X 账号</span><small id="ai-status"></small></summary>
