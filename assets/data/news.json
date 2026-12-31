@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 09:30",
+  "updated_at": "2026-12-31 15:46",
   "schedule": "北京时间每天 09:00 更新日报，每周一汇总上周",
   "site_url": "https://simi-ck.github.io/#news",
   "sources": {
@@ -187,6 +187,4571 @@
     ]
   },
   "daily_issues": [
+    {
+      "date": "2026-12-31",
+      "updated_at": "2026-12-31 15:46",
+      "briefs": {
+        "embodied": "本期热点包括 灵巧操作（26 条）、多模态（26 条）、VLA / 具身策略（18 条）。代表工作有 AnthroVLA、More is different、Dual-Sim。",
+        "llm": "本期热点包括 AI Agent（44 条）、推理与后训练（14 条）、多模态（12 条）。代表工作有 PaperGlass、LoopEdit、GGUFlash。"
+      },
+      "embodied": [
+        {
+          "id": "arxiv:2612.49157",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+          "summary": "We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.49157",
+          "pdf_url": "https://arxiv.org/pdf/2612.49157.pdf",
+          "code_url": "",
+          "authors": [
+            "Xuchuan Chen",
+            "Zekun Qi",
+            "Yintianrun Zhang",
+            "Ruixi Yu"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798657189,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "灵巧操作"
+          ],
+          "score": 14
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/520277.html",
+          "category": "embodied",
+          "kind": "media",
+          "title": "200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了",
+          "summary": "200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/520277.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-31",
+          "timestamp": 1798688483,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.49114",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
+          "summary": "In this report, we show that model-free off-policy reinforcement learning can do the same without a world model or simulator gradients.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.49114",
+          "pdf_url": "https://arxiv.org/pdf/2612.49114.pdf",
+          "code_url": "",
+          "authors": [
+            "Thomas Bi",
+            "Carmelo Sferrazza",
+            "Raffaello D'Andrea"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798656647,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "世界模型"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48841",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "More is different: Asymmetric kinematics unlocks scaling law of agile multi-legged locomotion",
+          "summary": "Here, we develop a physics-designed control framework integrating geometric and statistical mechanics to uncover controllers that emerge with increasing morphological complexity.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48841",
+          "pdf_url": "https://arxiv.org/pdf/2612.48841.pdf",
+          "code_url": "",
+          "authors": [
+            "Jackson Habala",
+            "Chen Mo",
+            "Guijing Duan",
+            "Andrei Zamfiroiu"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798649364,
+          "topics": [
+            "全身运控"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.48815",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+          "summary": "To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former's kinematic fidelity with the latter's visual realism.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48815",
+          "pdf_url": "https://arxiv.org/pdf/2612.48815.pdf",
+          "code_url": "",
+          "authors": [
+            "Chen Gao",
+            "Ke Jin",
+            "Yuhang Zheng",
+            "Xiangrun Meng"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648764,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.48805",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Towards Consistent Joint Visual-Trajectory Prediction for Surgical World Modeling",
+          "summary": "To solve this problem, we propose a joint visual-trajectory prediction framework that establishes an explicit trajectory-to-visual pathway through spatially grounded motion conditioning.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48805",
+          "pdf_url": "https://arxiv.org/pdf/2612.48805.pdf",
+          "code_url": "",
+          "authors": [
+            "Weiliang Huang",
+            "Huanrong Liu",
+            "Chengqin Wu",
+            "Bob Zhang"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648580,
+          "topics": [
+            "世界模型"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.47620",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Learning the dynamics of clinical trajectories during hospitalization",
+          "summary": "LYNIC is a medical world model pretrained on large-scale inpatient clinical event data that learns unified patient representations via self-supervised prediction of next-event timing and embeddings, enabling generalizable clinical prediction, retrieval, and…",
+          "source": "HF Daily Papers · ▲34",
+          "url": "https://arxiv.org/abs/2612.47620",
+          "pdf_url": "https://arxiv.org/pdf/2612.47620.pdf",
+          "code_url": "",
+          "authors": [
+            "The LYNIC Project Team"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "世界模型"
+          ],
+          "upvotes": 34,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.47800",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
+          "summary": "We introduce TOWER, a physically grounded benchmark for contact-rich, long-horizon bimanual manipulation, in which actions alter object contacts, structural stability, and the feasibility of subsequent interactions.",
+          "source": "HF Daily Papers · ▲4",
+          "url": "https://arxiv.org/abs/2612.47800",
+          "pdf_url": "https://arxiv.org/pdf/2612.47800.pdf",
+          "code_url": "https://github.com/tower-benchmark/TOWER",
+          "authors": [
+            "Chak-Wing Mak",
+            "Zewen Yang",
+            "Xiaojie Zhang",
+            "Guanyu Zhu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "灵巧操作"
+          ],
+          "upvotes": 4,
+          "score": 16
+        },
+        {
+          "id": "arxiv:2612.47654",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Dobot Robotics: Lean Vision-Language Flow Matching for Whole-Body Humanoid Loco-Manipulation",
+          "summary": "We present Dobot Robotics, a standalone vision-language flow-matching policy initialized solely from general-purpose Qwen3.5-4B (0 h external robot pretraining) and fine-tuned on official HumanoidDojo demonstrations (50 demos/task; Main-44: 3.37M frames = 18.74 h, ~5,336x or ~3.7 orders of…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47654",
+          "pdf_url": "https://arxiv.org/pdf/2612.47654.pdf",
+          "code_url": "",
+          "authors": [
+            "Jingsheng Shi",
+            "Yakun Shi"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798600703,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "灵巧操作"
+          ],
+          "score": 13
+        },
+        {
+          "id": "arxiv:2612.47917",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RoGeTA: A Hierarchical Real-to-Sim-to-Real Agentic AI Framework for General-Purpose Robotic Tasks",
+          "summary": "We present RoGeTA(Robot General Task AI), a hierarchical Real-to-Sim-to-Real agentic AI framework that integrates task data acquisition, physics-based scene virtualization, and physically grounded execution.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47917",
+          "pdf_url": "https://arxiv.org/pdf/2612.47917.pdf",
+          "code_url": "",
+          "authors": [
+            "Dooyeol Koh",
+            "Yeong Sang Park",
+            "Jieyeon Woo",
+            "Yerin Kim"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798615704,
+          "topics": [
+            "Sim-to-Real",
+            "AI Agent"
+          ],
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.48085",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+          "summary": "We present WeaveWAM, a ~31B causal WAM pre-trained and mid-trained exclusively on publicly available open-source and open-access data, coupling a sparse video backbone with a compact action expert under asymmetric block-causal attention that separates self-generated visual goals from…",
+          "source": "HF Daily Papers · ▲2",
+          "url": "https://arxiv.org/abs/2612.48085",
+          "pdf_url": "https://arxiv.org/pdf/2612.48085.pdf",
+          "code_url": "",
+          "authors": [
+            "Guanjie Chen",
+            "Runjia Qian",
+            "Zile Wang",
+            "Kai Zou"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "多模态",
+            "架构与效率",
+            "开源发布"
+          ],
+          "upvotes": 2,
+          "score": 12
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/520099.html",
+          "category": "embodied",
+          "kind": "media",
+          "title": "小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型",
+          "summary": "12月30日，小米发布国内首个“真实场景开箱即用”的通用机器人基座模型",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/520099.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-30",
+          "timestamp": 1798617129,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 11
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/520116.html",
+          "category": "embodied",
+          "kind": "media",
+          "title": "元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂",
+          "summary": "12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/520116.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-30",
+          "timestamp": 1798625608,
+          "topics": [
+            "人形机器人"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.48132",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "ESD: Beyond Data and Model Scaling for Embodied Self-Driving",
+          "summary": "Scaling end-to-end (E2E) autonomous driving typically relies on expanding dataset volume or online model capacity. Under standard trajectory imitation, however, each logged scene is supervised primarily by a single executed ego trajectory, leaving spatial…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48132",
+          "pdf_url": "https://arxiv.org/pdf/2612.48132.pdf",
+          "code_url": "https://github.com/COOWAI/ESD",
+          "authors": [
+            "Zixiang Ren",
+            "Dongxin Fu",
+            "Zhengzhi Yu",
+            "Xiaolei Chen"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798624693,
+          "topics": [
+            "VLA / 具身策略"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.46933",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Neural Network Programming Across Architectures and Modalities",
+          "summary": "We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.46933",
+          "pdf_url": "https://arxiv.org/pdf/2612.46933.pdf",
+          "code_url": "https://github.com/3800656636/neural-network-programming",
+          "authors": [
+            "Mohan Liu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798563068,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 9
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/520106.html",
+          "category": "embodied",
+          "kind": "media",
+          "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%",
+          "summary": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/520106.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-30",
+          "timestamp": 1798618157,
+          "topics": [
+            "Sim-to-Real"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.47680",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Arm2Body: Cross-Morphology Whole-Body Motion Retargeting from Robot Arm Demonstrations",
+          "summary": "We present Arm2Body, which predicts the shoulder and trunk motion relative to the tool and fits the resulting whole-body reference using banded temporal inverse kinematics.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47680",
+          "pdf_url": "https://arxiv.org/pdf/2612.47680.pdf",
+          "code_url": "",
+          "authors": [
+            "Zijian Yang",
+            "Jianqin Yin"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798601987,
+          "topics": [
+            "全身运控"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.48625",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Beyond Raw Simulation FPS: Durable Multi-Solver Physics-State Production on Multi-GPU Nodes",
+          "summary": "Across rigid, soft-body, and cloth workloads on eight NVIDIA A800 GPUs, we find that tuned cloth simulation outpaces storage and that cloning parallel environments masks this bottleneck.",
+          "source": "arXiv cs.DC",
+          "url": "https://arxiv.org/abs/2612.48625",
+          "pdf_url": "https://arxiv.org/pdf/2612.48625.pdf",
+          "code_url": "https://github.com/hesd10/HetOpt",
+          "authors": [
+            "Sida He"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798643926,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48206",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "VisuoSelf: Embodied Self-Recognition via Visuomotor Contingencies",
+          "summary": "We present VisuoSelf, a controlled benchmark of embodied self-recognition through visuomotor contingencies: given a motor-command stream, models either select the controlled arm from two candidates or judge whether a single arm is self.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48206",
+          "pdf_url": "https://arxiv.org/pdf/2612.48206.pdf",
+          "code_url": "https://github.com/ImagineerFeng/VisuoSelf",
+          "authors": [
+            "Yunfei Feng",
+            "Chunyi Li",
+            "Shengyu Guo",
+            "Rui Qing"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798627958,
+          "topics": [
+            "VLA / 具身策略"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47575",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "An Agentic Meta-Prompting Approach for Robots to Infer Human Perceptions of Their Behavior",
+          "summary": "To facilitate this, we investigate agentic meta-prompting for this problem considering data protection constraints typical of Human-Robot Interaction (HRI).",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47575",
+          "pdf_url": "https://arxiv.org/pdf/2612.47575.pdf",
+          "code_url": "",
+          "authors": [
+            "Qiping Zhang",
+            "Kate Choi",
+            "Austin Narcomey",
+            "Hao-Tien Lewis Chiang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798595590,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47406",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "One Trajectory, Whole-Body Control",
+          "summary": "AI agents increasingly invoke manipulation skills by specifying end-effector trajectories. How much information must an agent provide to control a humanoid? For the motions studied, one timed XYZ path for a wrist or ankle suffices. The agent gives the path in…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47406",
+          "pdf_url": "https://arxiv.org/pdf/2612.47406.pdf",
+          "code_url": "",
+          "authors": [
+            "Zhongxiang Lei",
+            "Jinyan Liu",
+            "Xuesong Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798581600,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "灵巧操作"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47391",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Pain as a Common Interface Between Failure Models and Robot Policies",
+          "summary": "Inspired by this, we propose pain as a common interface between failure models and robot policies.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47391",
+          "pdf_url": "https://arxiv.org/pdf/2612.47391.pdf",
+          "code_url": "https://github.com/SafeAutonomousIntelligence/pain-policy",
+          "authors": [
+            "Andrey Morozov"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798580274,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48454",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models",
+          "summary": "In open-world settings, these objects often appear only as task-irrelevant distractors, capturing attention and degrading manipulation sharply.To address this issue, we introduce COPC (Contact-Object Preference Calibrator), a training-free plug-in for any RFM that redirects robot from…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48454",
+          "pdf_url": "https://arxiv.org/pdf/2612.48454.pdf",
+          "code_url": "",
+          "authors": [
+            "Xiyue Xu",
+            "Xuanhan Wang",
+            "Taotao Lu",
+            "Duo Peng"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798637777,
+          "topics": [
+            "灵巧操作",
+            "架构与效率"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48061",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models",
+          "summary": "To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48061",
+          "pdf_url": "https://arxiv.org/pdf/2612.48061.pdf",
+          "code_url": "https://github.com/ChengenXie/LaGym",
+          "authors": [
+            "Chengen Xie",
+            "Haochen Tian",
+            "Yihong Xu",
+            "Alexandre Boulch"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798622158,
+          "topics": [
+            "世界模型"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47872",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "BasisMerge: Continual Merging of Vision-Language-Action Policies with Protected Singular Subspaces",
+          "summary": "We propose BasisMerge, a framework that uses the accumulated update as the reference for merging and each source update as the reference for execution.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47872",
+          "pdf_url": "https://arxiv.org/pdf/2612.47872.pdf",
+          "code_url": "",
+          "authors": [
+            "Weidong Wang",
+            "Yifan Han",
+            "Ruojiang Bai",
+            "Lu Yin"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798613113,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47340",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation",
+          "summary": "We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47340",
+          "pdf_url": "https://arxiv.org/pdf/2612.47340.pdf",
+          "code_url": "",
+          "authors": [
+            "Shaokai Wu",
+            "Yong Deng",
+            "Zeyu Huang",
+            "Yubo Dong"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798576849,
+          "topics": [
+            "VLA / 具身策略",
+            "灵巧操作",
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47051",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+          "summary": "Inspired by the joint synergies and soft-tissue compliance of the human hand, we develop SoftSkill.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47051",
+          "pdf_url": "https://arxiv.org/pdf/2612.47051.pdf",
+          "code_url": "",
+          "authors": [
+            "Longyan Wu",
+            "Jieji Ren",
+            "Jun Jiang",
+            "Chenghang Jiang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798566906,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48262",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "CR-VLA: Compression-Robust Vision-Language-Action Models for Remote Deployment",
+          "summary": "To address this issue, we propose a Compression-Robust VLA (CR-VLA) for remote deployment, enabling fast adaptation to varying compression levels while preserving task performance.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48262",
+          "pdf_url": "https://arxiv.org/pdf/2612.48262.pdf",
+          "code_url": "",
+          "authors": [
+            "Chang Wu",
+            "Yuqi Zhu",
+            "Gang He",
+            "Jiahao Shi"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798629945,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.48252",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Test-Time Morphology Adaptation for Shared Model-Based Control",
+          "summary": "An agent that controls many robot bodies with one learned model must eventually act in a body it was not trained on. Controllers conditioned on a body description are usually deployed zero-shot, and outside the training range their performance can drop…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48252",
+          "pdf_url": "https://arxiv.org/pdf/2612.48252.pdf",
+          "code_url": "",
+          "authors": [
+            "Bingsheng Wei",
+            "Ziqing Zhou",
+            "Yuning Chen",
+            "Yuanjun Zhou"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798629566,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.47970",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps",
+          "summary": "We introduce RoboMurphy, a benchmark measuring whether RUAs can detect such failures, infer their physical cause, and recover through pure continuous control.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47970",
+          "pdf_url": "https://arxiv.org/pdf/2612.47970.pdf",
+          "code_url": "",
+          "authors": [
+            "Zhiquan Wu",
+            "Kaining Ying",
+            "Guanglu Wan",
+            "Jie Hu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798617920,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.47771",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Entity-Centric Exploration through Latent Dynamics for Visual Reinforcement Learning",
+          "summary": "Through a theoretical connection between dynamics-prediction error and count-based exploration via information gain, we show that exploiting entity structure can reduce exploration complexity, which motivates our entity-centric approach to exploration.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47771",
+          "pdf_url": "https://arxiv.org/pdf/2612.47771.pdf",
+          "code_url": "",
+          "authors": [
+            "Carl Qi",
+            "Tal Daniel",
+            "Caleb Chuck",
+            "Amy Zhang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798607261,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.47745",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "IRL4IDM: Inverse Reinforcement Learning for Inverse Dynamics Model in Video Generative Robot Planner",
+          "summary": "In this work, we propose IRL4IDM, which uses inverse reinforcement learning to learn an inverse dynamics model from video demonstrations that are originally used to train or finetune video generation models, without relying on any action labels or heuristic design for robot behaviors.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47745",
+          "pdf_url": "https://arxiv.org/pdf/2612.47745.pdf",
+          "code_url": "",
+          "authors": [
+            "Lei Huang",
+            "Zihan Zhu",
+            "Tong Ren",
+            "Zhengbo Zou"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798605769,
+          "topics": [
+            "世界模型",
+            "多模态"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.48327",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Interject: Measuring the Value of Interrupting a Robot Policy",
+          "summary": "We introduce Interject, a protocol that measures what an interruption adds to a frozen VLA.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48327",
+          "pdf_url": "https://arxiv.org/pdf/2612.48327.pdf",
+          "code_url": "",
+          "authors": [
+            "Ziying Song",
+            "Zejian Kang",
+            "Lei Yang",
+            "Lin Liu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798632611,
+          "topics": [
+            "VLA / 具身策略"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48312",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "AVeG: Agentic Generation of Verifiable and Task-Aware Simulation Environments for Embodied AI",
+          "summary": "We present AVeG, an agentic framework for verifiable and task-aware environment generation whose quality and feasibility judgments rest on explicit criteria, recorded check results, and traceable evidence.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48312",
+          "pdf_url": "https://arxiv.org/pdf/2612.48312.pdf",
+          "code_url": "",
+          "authors": [
+            "Rongkang Chen",
+            "Yuchen Kang",
+            "Lei Yi"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798632015,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.47561",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "SHSE: Short-Horizon Planning with Long-Horizon Guidance in Hierarchical World Models",
+          "summary": "We propose Short-Horizon Subgoal Execution (SHSE), a training-free method that focuses intermediate search on the next executable segment while preserving upper-level goal guidance.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47561",
+          "pdf_url": "https://arxiv.org/pdf/2612.47561.pdf",
+          "code_url": "",
+          "authors": [
+            "Guojie Wang",
+            "Haitao Wang",
+            "Guowei Zou",
+            "Hejun Wu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798594568,
+          "topics": [
+            "世界模型"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.47436",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+          "summary": "We evaluate 4,500 action sequences selected by a vision-language-action policy under visual feedback from WoVR.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47436",
+          "pdf_url": "https://arxiv.org/pdf/2612.47436.pdf",
+          "code_url": "",
+          "authors": [
+            "Bojun Long",
+            "Zonghao Yan",
+            "Xuanlu Zhao",
+            "Zhonghao Sun"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798584232,
+          "topics": [
+            "VLA / 具身策略",
+            "世界模型",
+            "多模态"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.46896",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "When and How to Apply Visual Instructions for Vision-Language-Action Models",
+          "summary": "Vision-Language-Action (VLA) models require precise task instructions to reliably control robots. Visual instructions can reduce the ambiguity of language inputs and improve steerability by marking targets directly in camera images, but their effectiveness…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46896",
+          "pdf_url": "https://arxiv.org/pdf/2612.46896.pdf",
+          "code_url": "",
+          "authors": [
+            "Aleksander Wojsz",
+            "Franciszek Sobota",
+            "Marek Cygan",
+            "Markus Wulfmeier"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798561742,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48619",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Prediction Error Is Not Change: What Teaches a World Model to Notice That the World Changed",
+          "summary": "We show that, even in a linear-Gaussian model, training to predict cannot guarantee telling the two apart.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.48619",
+          "pdf_url": "https://arxiv.org/pdf/2612.48619.pdf",
+          "code_url": "",
+          "authors": [
+            "Shubh Garg",
+            "Divyansh Pandey",
+            "Kapil Wanaskar",
+            "Aman Chadha"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798643732,
+          "topics": [
+            "世界模型"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.48208",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "TetrisDog XR: Evidence-Based Human Supervision for Physical AI and Embodied Robots",
+          "summary": "Two cameras can agree simply because both inspected the wrong rack row. We study how the provenance and spatial alignment of observations constrain a supervisor's decision to rule out a target. TetrisDog XR specifies how an interface should display the…",
+          "source": "arXiv cs.HC",
+          "url": "https://arxiv.org/abs/2612.48208",
+          "pdf_url": "https://arxiv.org/pdf/2612.48208.pdf",
+          "code_url": "",
+          "authors": [
+            "Zoe Li",
+            "Andy Peng",
+            "Qianshi Zou",
+            "Xu Chen"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798628033,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47921",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation",
+          "summary": "In this work, we demonstrate that the frozen VLM already encodes the intended arm trajectory in its hidden states prior to decoding.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47921",
+          "pdf_url": "https://arxiv.org/pdf/2612.47921.pdf",
+          "code_url": "",
+          "authors": [
+            "Yizhuo Wu",
+            "Bingxuan Li",
+            "Huan Zhang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798615915,
+          "topics": [
+            "灵巧操作",
+            "多模态"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47704",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "TideWAM: A Lightweight World-Action Model with Dynamic Memory Routing for Robotic Manipulation",
+          "summary": "We introduce TideWAM, a lightweight world-action model that reuses past representations while adapting how it reads them at each decision.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47704",
+          "pdf_url": "https://arxiv.org/pdf/2612.47704.pdf",
+          "code_url": "",
+          "authors": [
+            "Wanruo Zhang",
+            "Minyang Li",
+            "Zhiwei Yang",
+            "Xiao Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798603229,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47689",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Honeybee-Inspired Delayed-Credit Recruitment for High-DOF Robotic Manipulation in Confined Spaces",
+          "summary": "In this article, we propose Honeybee Tree (HBT*), a motion planner that, inspired by how honeybees recruit foragers, allocates samples to regions using feedback from the search.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47689",
+          "pdf_url": "https://arxiv.org/pdf/2612.47689.pdf",
+          "code_url": "",
+          "authors": [
+            "Liding Zhang",
+            "Yijia Chen",
+            "Teng Sun",
+            "Fan Wu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798602542,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47557",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Where There's a Preference, There's a Way: Embodiment-Aware, Language-Guided Off-Road Planning",
+          "summary": "We introduce Corridor-Bounded Intent Regret (CBIR) to measure how much of the improvement available among sampled routes a plan leaves unrealized, and Response to measure how often it captures a meaningful share.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47557",
+          "pdf_url": "https://arxiv.org/pdf/2612.47557.pdf",
+          "code_url": "",
+          "authors": [
+            "Pranay Meshram",
+            "Jillian Manjarrez Guerrero",
+            "Chengxi Luo",
+            "Souma Chowdhury"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798594389,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47505",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching",
+          "summary": "Vision-language-action (VLA) policies often remain effective under visual disturbances such as changes in lighting, but it is not well understood why their behavior is insensitive to some perturbations and highly sensitive to others. As a first step toward…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47505",
+          "pdf_url": "https://arxiv.org/pdf/2612.47505.pdf",
+          "code_url": "",
+          "authors": [
+            "Matthew H. Taylor",
+            "Hongzhan Yu",
+            "Sicun Gao"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798589898,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47408",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Outcome Testing and Grounding for Action-Conditioned Video World Models",
+          "summary": "We introduce hazard twins.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.47408",
+          "pdf_url": "https://arxiv.org/pdf/2612.47408.pdf",
+          "code_url": "",
+          "authors": [
+            "Sajib Acharjee Dip",
+            "Rakibul Hasan Rafi",
+            "Adrika Zafor",
+            "Xuan Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798582298,
+          "topics": [
+            "世界模型",
+            "多模态"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47093",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "MixWorld: Sim-and-Real Co-Training for Robotic World Models",
+          "summary": "In this paper, we investigate whether large-scale simulation data can complement limited real-world data for training robotic world models.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.47093",
+          "pdf_url": "https://arxiv.org/pdf/2612.47093.pdf",
+          "code_url": "",
+          "authors": [
+            "Lei Huang",
+            "Abhay Deshpande",
+            "Samuel M. Batema",
+            "Edison Zhu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798568125,
+          "topics": [
+            "世界模型"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46910",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+          "summary": "We introduce RoboX, a robot manipulation scaffold designed for end-to-end RL, keeping perception-to-action decisions within a single trainable VLM.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.46910",
+          "pdf_url": "https://arxiv.org/pdf/2612.46910.pdf",
+          "code_url": "",
+          "authors": [
+            "Zixing Lei",
+            "Pei Lin",
+            "Haoyang Li",
+            "Anzhe Chen"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798562318,
+          "topics": [
+            "灵巧操作",
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.47401",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "A Systematic Study of Long-Context Streaming Audiovisual Memory Representations for Embodied Agents",
+          "summary": "Applying this evaluation protocol, we find clear tradeoffs between fidelity and efficiency across different representations and identify gaps in the state of the art.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.47401",
+          "pdf_url": "https://arxiv.org/pdf/2612.47401.pdf",
+          "code_url": "",
+          "authors": [
+            "Haochen Zhang",
+            "Sachit Mahajan",
+            "Omid Alizadeh",
+            "Richard Kim"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798581458,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.46877",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Aligned by Default, Divergent on Request:Human LLM Judgments of Social Touch for Embodied AI",
+          "summary": "We investigated whether large language models (LLMs) adjust their social touch judgments in response to such requests in the same way humans do.",
+          "source": "arXiv cs.HC",
+          "url": "https://arxiv.org/abs/2612.46877",
+          "pdf_url": "https://arxiv.org/pdf/2612.46877.pdf",
+          "code_url": "",
+          "authors": [
+            "Hiroki Ishizuka",
+            "Chiaki Ishiguro"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798560934,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.47164",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+          "summary": "A compact 9B vision-language model trained in simulation achieves high robot-control success by remembering, reasoning, and acting via Adaptive Keypose while using far less training compute than PEAR.",
+          "source": "HF Daily Papers · ▲61",
+          "url": "https://arxiv.org/abs/2612.47164",
+          "pdf_url": "https://arxiv.org/pdf/2612.47164.pdf",
+          "code_url": "https://github.com/worv-ai/WoRV-0",
+          "authors": [
+            "Suhwan Choi",
+            "Jaeyoon Jung",
+            "Seonghu Jeon",
+            "Woojin Cheong"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798502400,
+          "topics": [
+            "推理与后训练",
+            "多模态"
+          ],
+          "upvotes": 61,
+          "score": 28
+        },
+        {
+          "id": "arxiv:2612.47186",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+          "summary": "We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures.",
+          "source": "HF Daily Papers · ▲11",
+          "url": "https://arxiv.org/abs/2612.47186",
+          "pdf_url": "https://arxiv.org/pdf/2612.47186.pdf",
+          "code_url": "https://github.com/TencentARC/WorldBind",
+          "authors": [
+            "Zijie Wu",
+            "Wenbo Hu",
+            "Wangbo Yu",
+            "Kunhao Liu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798502400,
+          "topics": [
+            "世界模型",
+            "多模态"
+          ],
+          "upvotes": 11,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.32781",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+          "summary": "Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes.",
+          "source": "HF Daily Papers · ▲12",
+          "url": "https://arxiv.org/abs/2612.32781",
+          "pdf_url": "https://arxiv.org/pdf/2612.32781.pdf",
+          "code_url": "https://github.com/1e12Leon/ChangeJEPA",
+          "authors": [
+            "Liang Yao",
+            "Fan Liu",
+            "Hongbo Lu",
+            "Xiang Gu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798502400,
+          "topics": [
+            "世界模型"
+          ],
+          "upvotes": 12,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.46308",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+          "summary": "A privileged distillation method reduces reasoning and reinforcement learning costs for robot-use vision-language agents by having a frozen teacher guide a student through rewards and advantages, improving success rates and token efficiency.",
+          "source": "HF Daily Papers · ▲6",
+          "url": "https://arxiv.org/abs/2612.46308",
+          "pdf_url": "https://arxiv.org/pdf/2612.46308.pdf",
+          "code_url": "",
+          "authors": [
+            "Peiran Wu",
+            "Yunze Liu",
+            "Jing Wang",
+            "Haonan Ge"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798502400,
+          "topics": [
+            "推理与后训练",
+            "AI Agent",
+            "多模态"
+          ],
+          "upvotes": 6,
+          "score": 13
+        },
+        {
+          "id": "arxiv:2612.46224",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "BAAI REAL: A Unified Evaluation Framework for Physical AI in Real-World Applications",
+          "summary": "We introduce REAL (Real-World Physical AI Evaluation Arena & Leaderboard), a unified framework for diagnosing Physical AI capabilities.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46224",
+          "pdf_url": "https://arxiv.org/pdf/2612.46224.pdf",
+          "code_url": "",
+          "authors": [
+            "Dahui Gao",
+            "Kewei Shi",
+            "Meishan Guo",
+            "Lu Liu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798534305,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.45239",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
+          "summary": "We introduce OmniRUA, a unified hybrid vision-language model combining a vocabulary-anchored speech bridge with token-gated adapters that preserve non-audio outputs, mid-depth early exit with asynchronous KV backfill, and O(1) tiered memory with interruption rollback.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45239",
+          "pdf_url": "https://arxiv.org/pdf/2612.45239.pdf",
+          "code_url": "https://github.com/boss-server-ops/OmniRUA",
+          "authors": [
+            "Yixiang Zhu",
+            "Chenxi Xu",
+            "Jiangtao Xu",
+            "Yonghan Jiang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798480055,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.45543",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
+          "summary": "We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45543",
+          "pdf_url": "https://arxiv.org/pdf/2612.45543.pdf",
+          "code_url": "",
+          "authors": [
+            "Zhanxiang Cao",
+            "Simiao Wang",
+            "Mingrui Yu",
+            "Jiaxi Huang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798490420,
+          "topics": [
+            "人形机器人",
+            "全身运控"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.45358",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
+          "summary": "We present MimicDuo, which co-designs policy optimization with MotrixGrad, a differentiable solver for a fixed rigid-body topology, and trains on two horizons in one physics simulation without a world model.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45358",
+          "pdf_url": "https://arxiv.org/pdf/2612.45358.pdf",
+          "code_url": "",
+          "authors": [
+            "Yufei Jia",
+            "Zhanxiang Cao",
+            "Simiao Wang",
+            "Zifan Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798483754,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "世界模型"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.45862",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Where and When to Steer: Training-Free Dual-Space Guidance for Vision-Language-Action Policies",
+          "summary": "We find that brief edits to intermediate visual representations can redirect incorrect reaches, while velocity guidance can help complete manipulation.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45862",
+          "pdf_url": "https://arxiv.org/pdf/2612.45862.pdf",
+          "code_url": "",
+          "authors": [
+            "Tong Wang",
+            "Qiang Wang",
+            "Fangyi Jiang",
+            "Donghai Shi"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798515315,
+          "topics": [
+            "VLA / 具身策略",
+            "灵巧操作",
+            "多模态"
+          ],
+          "score": 8
+        },
+        {
+          "id": "rss:https://www.qbitai.com/2026/12/519999.html",
+          "category": "embodied",
+          "kind": "media",
+          "title": "RoboScience机器科学发布Dodopod咚咚包：人人都能创造机器人新玩法，免费开放！",
+          "summary": "教机器人新本领，只需三步",
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/519999.html",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-29",
+          "timestamp": 1798514250,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.45610",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Can Large Language Models Directly Construct Neural Robot Policies?",
+          "summary": "We introduce LAW (LLM Authors Weights), a method for constructing neural policies through weight-space programming (WSP).",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45610",
+          "pdf_url": "https://arxiv.org/pdf/2612.45610.pdf",
+          "code_url": "",
+          "authors": [
+            "Qian Ye",
+            "Xinlin Wang",
+            "Jianyu Wang",
+            "Zhen Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798495943,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.46645",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "OmniTree: Overcoming Cross-Motion Optimization Conflicts in Humanoid Motion Tracking via Conflict-Driven Expert Tree",
+          "summary": "General-purpose humanoid robots require motion-tracking policies capable of executing a broad repertoire of whole-body behaviors. However, jointly training a single policy on heterogeneous motions often leads to compromise solutions, where compatible motions…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46645",
+          "pdf_url": "https://arxiv.org/pdf/2612.46645.pdf",
+          "code_url": "",
+          "authors": [
+            "Ziming Wang",
+            "Wei Sui",
+            "Chuanchen Luo",
+            "Yuxi Liu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798553129,
+          "topics": [
+            "人形机器人",
+            "全身运控"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.46047",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "TCR-ARM: Tactile Context Representation and Action Refinement for Contact-Rich Robotic Manipulation",
+          "summary": "We present TCR-ARM, a vision-language-action policy that realizes this distinction through two tactile interfaces derived from a shared encoder.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46047",
+          "pdf_url": "https://arxiv.org/pdf/2612.46047.pdf",
+          "code_url": "",
+          "authors": [
+            "Shilin Zhu",
+            "Xincheng Yang",
+            "Haonan Jiang",
+            "Hang Sheng"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798526752,
+          "topics": [
+            "VLA / 具身策略",
+            "灵巧操作",
+            "多模态"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.46019",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Idle-Frame Removal Can Erase Gripper Events: A Data-Export Pitfall in Vision-Language-Action Fine-Tuning",
+          "summary": "We show that this step can delete what a policy needs to learn when to close or open the gripper.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46019",
+          "pdf_url": "https://arxiv.org/pdf/2612.46019.pdf",
+          "code_url": "https://github.com/Xinleilijonathan/gripper-cut-audit",
+          "authors": [
+            "Xinlei Li",
+            "Jing Du",
+            "Xian Li"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798525188,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.45861",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "A Hydraulic Robotic Catheter with Embodied Contact Sensing for Endoluminal Navigation",
+          "summary": "Here, we present a hydraulic robotic catheter that integrates active distal steering and embodied contact sensing within a single hydraulic circuit.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45861",
+          "pdf_url": "https://arxiv.org/pdf/2612.45861.pdf",
+          "code_url": "",
+          "authors": [
+            "Tinghua Zhang",
+            "Zihan Jia",
+            "Zhiying Li",
+            "Zewen Niu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798515207,
+          "topics": [
+            "空间感知与导航"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.45317",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "$η_0$-RL Towards General Embodied Intelligence",
+          "summary": "We introduce $η_0$-RL, a general Robot-Use Agent (RUA) trained from Qwen3.8-27B purely via simulation reinforcement learning with verifiable rewards (RLVR) and no human demonstrations.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45317",
+          "pdf_url": "https://arxiv.org/pdf/2612.45317.pdf",
+          "code_url": "",
+          "authors": [
+            "OpenETA Team"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798482550,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.45193",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
+          "summary": "We present ORA, an open and modular robot-use harness, and study what the harness should provide and at what level of abstraction the model should act.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45193",
+          "pdf_url": "https://arxiv.org/pdf/2612.45193.pdf",
+          "code_url": "https://github.com/fast-rua/ORA",
+          "authors": [
+            "Yuanbo Yang",
+            "Yulun Wu",
+            "Shaoxiong Duan",
+            "Quanquan Peng"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798478748,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.46728",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Interpretable and Efficient Equivariant State Representations for Locomotion Policies",
+          "summary": "In this work, we propose eRFFKooP, which employs fixed equivariant random Fourier features and closed-form Koopman approximation to reduce the number of samples and time required to train a successful policy.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46728",
+          "pdf_url": "https://arxiv.org/pdf/2612.46728.pdf",
+          "code_url": "",
+          "authors": [
+            "Evelyn D'Elia",
+            "Luc Brogat-Motte",
+            "Edoardo Caldarelli",
+            "Giulio Turrisi"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798555716,
+          "topics": [
+            "全身运控"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.46521",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "DuoFrame: Steering Vision-Language-Action Models Towards Robust Spatial Grounding",
+          "summary": "We therefore propose DuoFrame, a dual-branch method that pairs an independent controller grounded in the robot coordinate frame with a frozen VLA that uses the original image frames for manipulation.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46521",
+          "pdf_url": "https://arxiv.org/pdf/2612.46521.pdf",
+          "code_url": "",
+          "authors": [
+            "Yanyan Zhang",
+            "Xinpeng Li",
+            "Wang Yang",
+            "Chaoda Song"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798548556,
+          "topics": [
+            "VLA / 具身策略",
+            "灵巧操作",
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.45925",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Visually Similar, Materially Different: A Dataset for Robot Material Discrimination and Manipulation",
+          "summary": "We present a simulated RGB manipulation dataset that matches object shape and color while independently varying the requested material and object positions across paired scenes.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45925",
+          "pdf_url": "https://arxiv.org/pdf/2612.45925.pdf",
+          "code_url": "",
+          "authors": [
+            "Jiahao Zhao",
+            "Chaofan Yang",
+            "Mingjun Yang",
+            "Bo Zhang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798519190,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.45594",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "EmoLo: Emotion-Inspired Expressive Locomotion via Single-Policy Reinforcement Learning on Low-Cost Bipedal Robots",
+          "summary": "This paper presents a style-conditioned reinforcement learning framework for Open Duck Mini V2 that generates emotion-inspired walking behavior through three discrete styles (Happy, Neutral, and Sad) using a single shared policy.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45594",
+          "pdf_url": "https://arxiv.org/pdf/2612.45594.pdf",
+          "code_url": "",
+          "authors": [
+            "Masato Kobayashi"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798494761,
+          "topics": [
+            "全身运控"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.46774",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations",
+          "summary": "We propose SOLVER, a scale-free framework updating a single Action-Expert LoRA from binary outcomes without test-time overhead by uniting divergence splitting with a proprioceptive gripper guard, competence-gated velocity anchoring under a Flow-ODE Grönwall bound, and multi-anchor polar-cone…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46774",
+          "pdf_url": "https://arxiv.org/pdf/2612.46774.pdf",
+          "code_url": "",
+          "authors": [
+            "Mingxi Jiang",
+            "Zikang Chen",
+            "Xinran Yu",
+            "Yasutaka Narazaki"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798557202,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.46069",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming",
+          "summary": "We introduce V2W, a training-free, three-stage framework that integrates modular visual foundation models with weight-space programming for closed-loop visual manipulation.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46069",
+          "pdf_url": "https://arxiv.org/pdf/2612.46069.pdf",
+          "code_url": "",
+          "authors": [
+            "Haochen Liu",
+            "Xing Liu",
+            "Yaowen Hu",
+            "Zhenyu Zou"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798527533,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.46056",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Can Embodied Agents Proactively Take Socially Appropriate Actions?",
+          "summary": "We present EMBSOCIALBENCH, a benchmark that tests whether an embodied agent, given only a household task, responds appropriately to the people around it.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.46056",
+          "pdf_url": "https://arxiv.org/pdf/2612.46056.pdf",
+          "code_url": "",
+          "authors": [
+            "Yuto Shibata",
+            "Ryo Hachiuma",
+            "Liwei Jiang",
+            "Yu-Chiang Frank Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798527062,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.46016",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation",
+          "summary": "We propose Patch2Fly, a framework for dense action supervision.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.46016",
+          "pdf_url": "https://arxiv.org/pdf/2612.46016.pdf",
+          "code_url": "",
+          "authors": [
+            "Yuqi Hu",
+            "Tao Wang",
+            "Kejun Ren",
+            "Li Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798525072,
+          "topics": [
+            "空间感知与导航",
+            "多模态"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.45721",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Which Parts of a Dance Must Change? Event-Preserving Whole-Body Control for Humanoid Dancing",
+          "summary": "We investigate how the choice of contact forces and local changes to a reference motion affect both event fidelity and balance.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45721",
+          "pdf_url": "https://arxiv.org/pdf/2612.45721.pdf",
+          "code_url": "",
+          "authors": [
+            "Zheng Pan",
+            "Peilin Li",
+            "Xinxiang Huang",
+            "Hao Sun"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798505768,
+          "topics": [
+            "人形机器人",
+            "全身运控"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.45318",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "ABot-Sim 0: From Sim-Ready 3D Assets to Real-World Robotic Manipulation",
+          "summary": "We introduce Abot Sim 0, a unified simulation platform for robotic manipulation that integrates interactive environment construction, scalable demonstration generation, and policy evaluation.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45318",
+          "pdf_url": "https://arxiv.org/pdf/2612.45318.pdf",
+          "code_url": "",
+          "authors": [
+            "Yumin Liu",
+            "Zeyu Shen",
+            "Zhiming Sun",
+            "Luyang Tang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798482570,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.45315",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+          "summary": "In this work, instead of relying on dense rewards or demonstrations to guide exploration, we propose combining RL and motion planning.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45315",
+          "pdf_url": "https://arxiv.org/pdf/2612.45315.pdf",
+          "code_url": "",
+          "authors": [
+            "Francesco Cufino",
+            "Marina Y. Aoyama",
+            "João Moura",
+            "Sethu Vijayakumar"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798482429,
+          "topics": [
+            "全身运控",
+            "灵巧操作"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.45080",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "In-Space Servicer Reinforcement Learning Locomanipulation: Simulation Training and Ground Testing",
+          "summary": "Space robotic assembly and servicing are crucial capabilities for creating and maintaining in-space infrastructure for sustained operations on-orbit and for exploration of other celestial bodies such as the Moon. There is flight heritage for space robotic…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45080",
+          "pdf_url": "https://arxiv.org/pdf/2612.45080.pdf",
+          "code_url": "",
+          "authors": [
+            "Samantha Chapin",
+            "Anthony Iannuzzi",
+            "Roxana Leontie",
+            "Matthew D. Brunner"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798474022,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.45075",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Gamification Is All You Need",
+          "summary": "We propose a cloud robotics architecture based on a persistent multiplayer world shared by human teachers and AI agents.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45075",
+          "pdf_url": "https://arxiv.org/pdf/2612.45075.pdf",
+          "code_url": "",
+          "authors": [
+            "Bill X. Huang",
+            "Hui Xie",
+            "Jinxin Yao",
+            "Xinzhou Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798473868,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.46275",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Deixis: Following Counterfactual Robot Instructions through Two Points",
+          "summary": "Vision-language-action models fine-tuned on robot demonstrations often ignore the instruction. Asked to pick up a ramekin where they were trained to move a bowl, they move the bowl. Deixis, named after words like \"this\" that refer by pointing, passes the…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46275",
+          "pdf_url": "https://arxiv.org/pdf/2612.46275.pdf",
+          "code_url": "",
+          "authors": [
+            "Zijie Jin",
+            "Shuai Zhao",
+            "Chaomin Huang",
+            "Haoran Tao"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798536231,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.46176",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Online Impedance Adaptation for Contact-Rich Manipulation via Diferentiable Reward Gradients",
+          "summary": "Contact-rich manipulation with highly compliant tools, such as wiping a surface with a sponge, challenges classical variable impedance control: the tool has nonlinear, hysteretic dynamics that are hard to model precisely. Reinforcement learning requires far…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46176",
+          "pdf_url": "https://arxiv.org/pdf/2612.46176.pdf",
+          "code_url": "",
+          "authors": [
+            "Ziqi Wang",
+            "Bruce Qing Tang",
+            "Lingbo Feng",
+            "Chang Liu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798532336,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.45830",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "LongcheerVLA-1: Gaze-Regularized Cross-Tower Conditioning for Vision-Language-Action Pretraining",
+          "summary": "We present LongcheerVLA-1, a vision-language-action model that combines layerwise cross-tower conditioning with gaze supervision guided by task prompts.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45830",
+          "pdf_url": "https://arxiv.org/pdf/2612.45830.pdf",
+          "code_url": "",
+          "authors": [
+            "Guozhong Luo",
+            "Jun Zhang",
+            "Cheng Ge",
+            "Bing Shen"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798513340,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.45130",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control",
+          "summary": "We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45130",
+          "pdf_url": "https://arxiv.org/pdf/2612.45130.pdf",
+          "code_url": "",
+          "authors": [
+            "Chujie Wang",
+            "Yuhao Pan",
+            "Sibo He",
+            "Zien Wang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798476152,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.46574",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RegICL: In-Context Robot Learning with Region-Level Retrieval",
+          "summary": "We present RegICL, which adds object bounding boxes to a retrieval-augmented vision-language-action policy in two ways: box-aware retrieval ranks demonstrations by image and box distance, and text boxes give the object locations in the policy input.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46574",
+          "pdf_url": "https://arxiv.org/pdf/2612.46574.pdf",
+          "code_url": "",
+          "authors": [
+            "Ningwei Bai",
+            "Zonghao Yan",
+            "Jiarui Li",
+            "Liuhaichen Yang"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798550533,
+          "topics": [
+            "VLA / 具身策略",
+            "多模态"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46347",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Energy-based modelling of a coupled tendon-driven robot finger with locking friction: identification from built-in sensors and prediction of contact behaviour on the Shadow Dexterous Hand",
+          "summary": "We build a multi-domain, energy-consistent bond graph simulation model of a tendon-driven finger of the Shadow Dexterous Hand, joining electrical drives, elastic tendons, link dynamics, contact and friction in one framework.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46347",
+          "pdf_url": "https://arxiv.org/pdf/2612.46347.pdf",
+          "code_url": "",
+          "authors": [
+            "Rajmeet Singh",
+            "Manveen Kaur",
+            "Shahpour Alirezaee"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798539960,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46234",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement",
+          "summary": "Reinforcement learning (RL) is cheap in simulation, but its result is judged on the real robot. The sim-to-real gap is difficult to close because a policy can learn to exploit small errors in the simulator. To narrow this gap, we study how the simulator and…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46234",
+          "pdf_url": "https://arxiv.org/pdf/2612.46234.pdf",
+          "code_url": "",
+          "authors": [
+            "Hanjiang Hu",
+            "Silong Yong",
+            "Cheng Yang",
+            "Menglei Chai"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798534705,
+          "topics": [
+            "Sim-to-Real"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46197",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Do Humanoid Motion Trackers Execute the Flights They Are Asked For? A Flight-Event Audit",
+          "summary": "A humanoid can complete a jump without falling yet land before its reference. Early landing can decide whether a robot clears a gap or reaches a target. We score takeoff, touchdown, airtime, and landing support for flights in the BONES-SEED G1 library. Many…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46197",
+          "pdf_url": "https://arxiv.org/pdf/2612.46197.pdf",
+          "code_url": "",
+          "authors": [
+            "Zihao Lian",
+            "Junjie Qiao",
+            "Chenxu Zhao",
+            "Xueguan Song"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798533105,
+          "topics": [
+            "人形机器人"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46184",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RoBOReL: Bayes Optimal Offline Meta Reinforcement Learning for Robotic Manipulation",
+          "summary": "To address this, we propose an offline framework for real robot Meta RL.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46184",
+          "pdf_url": "https://arxiv.org/pdf/2612.46184.pdf",
+          "code_url": "",
+          "authors": [
+            "Adi Levy",
+            "Tal Daniel",
+            "Orr Krupnik",
+            "Tom Jurgenson"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798532639,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46151",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "On Relational Contact Grounding for Visual Robotic Manipulation from Play",
+          "summary": "For this purpose, we develop a controlled experimental framework that extracts 3D contact locations from passive play using forward kinematics, learns to predict these locations from monocular images, and can explicitly constrain generated trajectories to the predicted contacts.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46151",
+          "pdf_url": "https://arxiv.org/pdf/2612.46151.pdf",
+          "code_url": "",
+          "authors": [
+            "Adam T. Müller",
+            "Nicolaj C. Stache",
+            "Robby T. Tan"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798531157,
+          "topics": [
+            "灵巧操作"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.45266",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "LARGE-TRE: Robot Task Planning with Behavior Trees through Large Language Model Fine-Tuning and Genetic Programming",
+          "summary": "This paper presents LARGE-TRE, a framework that combines a large language model (LLM) and genetic programming (GP) to generate behavior tree (BT)-based robot task plans from natural-language instructions and improve planning performance through fine-tuning.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45266",
+          "pdf_url": "https://arxiv.org/pdf/2612.45266.pdf",
+          "code_url": "",
+          "authors": [
+            "Azizjon Kobilov",
+            "Peizhuo Yu",
+            "Jianglin Lan"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798480794,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.46121",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving",
+          "summary": "In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.46121",
+          "pdf_url": "https://arxiv.org/pdf/2612.46121.pdf",
+          "code_url": "",
+          "authors": [
+            "Xiaoyu Li",
+            "Jiajia Fu",
+            "Xian Wu",
+            "Jianyun Xu"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798529749,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.46256",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "RoSTA-0.1: Embodying an AI Agent in a Surgical Robot -- Needle Driving in Simulated Suturing Without Task Training",
+          "summary": "Can a general-purpose AI agent, given a surgical robot as its body, take the role of the surgeon without being trained to suture? We gave a multimodal model with frozen weights the controls of a surgical console and command of both arms of a simulated…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.46256",
+          "pdf_url": "https://arxiv.org/pdf/2612.46256.pdf",
+          "code_url": "",
+          "authors": [
+            "Yechan Seo",
+            "Dongho Yee",
+            "Seong Jeong",
+            "Hyuk Choi"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798535391,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 1
+        },
+        {
+          "id": "arxiv:2612.45470",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Data, Training Duration and Repeatability: Real-Trained SO-101 Policies Evaluated in a Digital Twin",
+          "summary": "We evaluate 123 grid checkpoints in 9,840 rollouts in a digital twin of the bench, on ten placements with position and lighting variants.",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.45470",
+          "pdf_url": "https://arxiv.org/pdf/2612.45470.pdf",
+          "code_url": "",
+          "authors": [
+            "Simon Cowling"
+          ],
+          "published": "2026-12-29",
+          "timestamp": 1798485732,
+          "topics": [
+            "具身前沿"
+          ],
+          "score": 1
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s/q-OBey_tnK33j-CY12c6xw",
+          "category": "embodied",
+          "kind": "media",
+          "title": "对话陈立：Anchor1-人形机器人的全身控制器",
+          "summary": "‍ 在此前的人形机器人运动控制研究中，Motion Tracking已经能够让机器人复现大量复杂的人体动作，但如何进一步提升动作执行的精准性与稳定性，尤其是在涉及全身协调和物体交互的任务中，仍然是一个重要挑战。 Archon Robotics推出的Anchor…",
+          "source": "公众号·石麻笔记",
+          "url": "https://mp.weixin.qq.com/s/q-OBey_tnK33j-CY12c6xw",
+          "pdf_url": "",
+          "code_url": "https://github.com/ArchonRobotics/anchor",
+          "authors": [],
+          "published": "2026-12-28",
+          "timestamp": 1798428879,
+          "topics": [
+            "人形机器人",
+            "全身运控"
+          ],
+          "score": 36
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s/qf_p1J9uhECVBU3IvJiVsg",
+          "category": "embodied",
+          "kind": "media",
+          "title": "究极加速？深扒Isaac Lab3.1的全链路仿真加速原理",
+          "summary": "点赞关注，持续分享 在强化学习仿真训练的时间构成里——每一个环境步（Environment Step）的耗时，由三部分组成： 物理动力学求解 、 MDP 任务逻辑计算 以及 视觉相机渲染 。只优化其中一环，很快就会撞上其余环节的瓶颈。 也正因如此，Isaac Lab 3.1 在 3.0 多后端架构的基础上，围绕 全链路仿真与训练加速 做了一系列更新： 物理求解 ：实验性刚体求解器 Newton…",
+          "source": "公众号·具身运控lab",
+          "url": "https://mp.weixin.qq.com/s/qf_p1J9uhECVBU3IvJiVsg",
+          "pdf_url": "",
+          "code_url": "https://github.com/isaac-sim/IsaacLab",
+          "authors": [],
+          "published": "2026-12-28",
+          "timestamp": 1798428302,
+          "topics": [
+            "Sim-to-Real",
+            "架构与效率"
+          ],
+          "score": 35
+        },
+        {
+          "id": "arxiv:2612.45387",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+          "summary": "A multi-robot manipulation framework separates coordination from control using a shared predictive Brain that aligns with future multi-view 3D features and guides independently adapted single-robot Action Experts, achieving high success while preserving…",
+          "source": "HF Daily Papers · ▲36",
+          "url": "https://arxiv.org/abs/2612.45387",
+          "pdf_url": "https://arxiv.org/pdf/2612.45387.pdf",
+          "code_url": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
+          "authors": [
+            "Yu-Yang Sheng",
+            "Chang-Hsun Wu",
+            "Kuei-Chun Wang",
+            "Hung-Kai Chung"
+          ],
+          "published": "2026-12-28",
+          "timestamp": 1798416000,
+          "topics": [
+            "灵巧操作"
+          ],
+          "upvotes": 36,
+          "score": 23
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s/TACWPbtUZG7SVV62LYOaOQ",
+          "category": "embodied",
+          "kind": "media",
+          "title": "贝壳空间智能团队重磅开源！Panova 1.0：百万级数据训练，一句话生成 8K 沉浸式全景，多项指标超越主流 SOTA 模型！",
+          "summary": "点击“ 计算机视觉life ”，选择“星标” 机器人AI干货第一时间送达 以下文章转载自3D视觉工坊 从一段文字，到一个可以环顾四周的完整视觉空间。 贝壳空间智能团队推出全景图像生成基础模型 Panova 1.0 。从真实细腻的室内空间、壮阔的自然景观，到充满想象力的虚拟世界，Panova 1.0 能根据文字描述生成覆盖 水平 360°、垂直 180° 的高质量全景图像。 Panova 1.0…",
+          "source": "公众号·计算机视觉life",
+          "url": "https://mp.weixin.qq.com/s/TACWPbtUZG7SVV62LYOaOQ",
+          "pdf_url": "",
+          "code_url": "https://github.com/fyting/Panova",
+          "authors": [],
+          "published": "2026-12-28",
+          "timestamp": 1798429408,
+          "topics": [
+            "开源发布"
+          ],
+          "score": 18
+        },
+        {
+          "id": "rss:https://mp.weixin.qq.com/s/7sPiUBqo7V7WtX4xbs4sVg",
+          "category": "embodied",
+          "kind": "media",
+          "title": "川崎重工CEO公开质疑人形机器人量产价值，“样样都会” 可能变成 “样样不精”",
+          "summary": "前言： 日本工业机器人巨头泼冷水 。 据英国《金融时报》报道，日本工业机器人巨头川崎重工 CEO 桥本康彦近日公开表示，当前市场对人形机器人在大规模生产中的作用存在过度炒作。他认为， 中美企业竞相推动人形机器人进入量产生产线的做法 “几乎没有意义”。 在他看来，人形机器人可能陷入 “样样都会、样样不精” 的困境，在大规模、重复性生产任务中，未必能够超过专用工业设备…",
+          "source": "公众号·中国机器人网",
+          "url": "https://mp.weixin.qq.com/s/7sPiUBqo7V7WtX4xbs4sVg",
+          "pdf_url": "",
+          "code_url": "",
+          "authors": [],
+          "published": "2026-12-28",
+          "timestamp": 1798429395,
+          "topics": [
+            "人形机器人"
+          ],
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.44265",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+          "summary": "A coarse-to-fine world-action model coordinates humanoid whole-body locomotion and object manipulation by predicting egocentric video and interaction trajectories, generating whole-body motion, and translating it into low-level motor commands.",
+          "source": "HF Daily Papers · ▲11",
+          "url": "https://arxiv.org/abs/2612.44265",
+          "pdf_url": "https://arxiv.org/pdf/2612.44265.pdf",
+          "code_url": "https://github.com/Gamma-Robot/Gamma-Zero",
+          "authors": [
+            "Jiakun Zheng",
+            "Zehao Yu",
+            "Feng Jian",
+            "Jiyuan Shi"
+          ],
+          "published": "2026-12-28",
+          "timestamp": 1798416000,
+          "topics": [
+            "人形机器人",
+            "全身运控",
+            "灵巧操作"
+          ],
+          "upvotes": 11,
+          "score": 18
+        },
+        {
+          "id": "arxiv:2612.44071",
+          "category": "embodied",
+          "kind": "paper",
+          "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
+          "summary": "A diagnostic benchmark shows that vision-to-touch models can appear to predict pressure while largely reading hand pose, so they should be evaluated against pose-only baselines before being used to train robots.",
+          "source": "HF Daily Papers · ▲4",
+          "url": "https://arxiv.org/abs/2612.44071",
+          "pdf_url": "https://arxiv.org/pdf/2612.44071.pdf",
+          "code_url": "https://github.com/ReaganWu/TouchOrPose",
+          "authors": [
+            "Zhuoyu Wu",
+            "Wenhui Ou",
+            "Yixing Zhang",
+            "Dongjun Wu"
+          ],
+          "published": "2026-12-28",
+          "timestamp": 1798416000,
+          "topics": [
+            "具身前沿"
+          ],
+          "upvotes": 4,
+          "score": 16
+        }
+      ],
+      "llm": [
+        {
+          "id": "arxiv:2612.48971",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Large Language Models as Short-Answer Markers: Reference Answers, Rater Bias and the Human Agreement Ceiling on Public Benchmarks",
+          "summary": "Short answers have traditionally been marked manually, which is slow and varies between markers. Large language models (LLMs) are increasingly used to automate this task, yet their agreement with human markers is rarely compared with the agreement between…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48971",
+          "pdf_url": "https://arxiv.org/pdf/2612.48971.pdf",
+          "code_url": "",
+          "authors": [
+            "K. M. S. S. Kumarasingha",
+            "M. M. S. M. Hansana",
+            "W. M. D. M. Wickramasinghe",
+            "W. B. S. Sameepa"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798653067,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 11
+        },
+        {
+          "id": "arxiv:2612.49042",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+          "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.49042",
+          "pdf_url": "https://arxiv.org/pdf/2612.49042.pdf",
+          "code_url": "https://github.com/ZihanChen1995/asking-or-confirming",
+          "authors": [
+            "Zihan Chen",
+            "Di Zhu",
+            "Zixuan Li",
+            "Lei Nico Zheng"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798655074,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.48894",
+          "category": "llm",
+          "kind": "paper",
+          "title": "PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction",
+          "summary": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform…",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.48894",
+          "pdf_url": "https://arxiv.org/pdf/2612.48894.pdf",
+          "code_url": "https://github.com/xiaoran007/PaperGlass",
+          "authors": [
+            "Tangtangfang Fang"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798650843,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.49133",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation",
+          "summary": "Does adaptive navigation require a planning agent at test time? Existing agentic vision-and-language navigation (VLN) methods rely on online reasoning to orchestrate skills, verify task progress, and recover from deviations. We observe that, while navigation…",
+          "source": "arXiv cs.RO",
+          "url": "https://arxiv.org/abs/2612.49133",
+          "pdf_url": "https://arxiv.org/pdf/2612.49133.pdf",
+          "code_url": "",
+          "authors": [
+            "Liwei Zhu",
+            "Sen Wang",
+            "Leyan Zhou",
+            "Yunfei Bao"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798656911,
+          "topics": [
+            "空间感知与导航",
+            "推理与后训练",
+            "AI Agent"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48787",
+          "category": "llm",
+          "kind": "paper",
+          "title": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing",
+          "summary": "We introduce LoopEdit, a single-token weight-editing method requiring no human pivot demonstrations, verified continuation rollouts, or online reference models.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48787",
+          "pdf_url": "https://arxiv.org/pdf/2612.48787.pdf",
+          "code_url": "",
+          "authors": [
+            "Qihong Lin",
+            "Dong Xu",
+            "Huabing Yan"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648074,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48743",
+          "category": "llm",
+          "kind": "paper",
+          "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+          "summary": "To address this limitation, we present GGUFlash, an open-source CUDA inference engine for fast and strictly lossless speculative decoding on GGUF models.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48743",
+          "pdf_url": "https://arxiv.org/pdf/2612.48743.pdf",
+          "code_url": "https://github.com/chi2liu/gguflash",
+          "authors": [
+            "Chi Liu",
+            "Xin Chen",
+            "Yuchuan Weng",
+            "Srinivasan Manoharan"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798646982,
+          "topics": [
+            "VLA / 具身策略",
+            "开源发布"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48986",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Letting LLMs' Own Predictions Guide Context Compression through Attention Write Projections",
+          "summary": "Among sentences with similarly strong attention writes, we find that those more aligned with the model's prediction are more likely to contain supporting evidence.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48986",
+          "pdf_url": "https://arxiv.org/pdf/2612.48986.pdf",
+          "code_url": "",
+          "authors": [
+            "Yong Zhang",
+            "Zhuochun Li",
+            "Kainan Liu",
+            "Zhigen Li"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798653381,
+          "topics": [
+            "架构与效率"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.49047",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
+          "summary": "Deep reinforcement learning produces strong game players that are hard to audit or repair, while hand-written rules are inspectable yet bounded by manual authoring complexity. We study Return to the Rules as an offline decision-optimization paradigm in…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.49047",
+          "pdf_url": "https://arxiv.org/pdf/2612.49047.pdf",
+          "code_url": "",
+          "authors": [
+            "Chuyu Ma",
+            "Shangzhe Ning",
+            "Weiyu Ma",
+            "Zikang Li"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798655352,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.49083",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+          "summary": "We evaluate Meta-Rubrics on user simulation in Human-LM and curating data for a language model for an unseen task with a fixed fine-tuning budget.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.49083",
+          "pdf_url": "https://arxiv.org/pdf/2612.49083.pdf",
+          "code_url": "",
+          "authors": [
+            "Anikait Singh",
+            "Chelsea Finn",
+            "Aviral Kumar",
+            "Rémi Munos"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798656088,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48999",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+          "summary": "Instead, we present Reprise, a novel approach to convert existing language models into looped models.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48999",
+          "pdf_url": "https://arxiv.org/pdf/2612.48999.pdf",
+          "code_url": "",
+          "authors": [
+            "Miles Williams",
+            "Rui Li",
+            "Young D. Kwon",
+            "Stylianos I. Venieris"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798653600,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48987",
+          "category": "llm",
+          "kind": "paper",
+          "title": "LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier",
+          "summary": "We present LOOM, a general-purpose data system for verifiable tasks that decouples execution environments, synthesis steps, and task definitions so agents can build environments, generate tasks, and verify them at scale.",
+          "source": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.48987",
+          "pdf_url": "https://arxiv.org/pdf/2612.48987.pdf",
+          "code_url": "",
+          "authors": [
+            "Weijun Zeng",
+            "Jiani Li"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798653390,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48915",
+          "category": "llm",
+          "kind": "paper",
+          "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+          "summary": "We introduce EviMap, a shared memory for optimizing the prompts, tools, and control logic of language agents.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48915",
+          "pdf_url": "https://arxiv.org/pdf/2612.48915.pdf",
+          "code_url": "https://github.com/EviMap/EviMap",
+          "authors": [
+            "Yan Zhan",
+            "Ziteng Feng",
+            "Yuxiang Xie",
+            "Zhenyu Cui"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798651550,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48820",
+          "category": "llm",
+          "kind": "paper",
+          "title": "FrontierScholar: Mapping Scientific Progress to Navigate Research Frontiers",
+          "summary": "Here we introduce FrontierScholar, a hierarchical literature wiki that shifts agents from paper-centric retrieval to knowledge-centric exploration.",
+          "source": "arXiv cs.IR",
+          "url": "https://arxiv.org/abs/2612.48820",
+          "pdf_url": "https://arxiv.org/pdf/2612.48820.pdf",
+          "code_url": "",
+          "authors": [
+            "Angqing Jiang",
+            "Jianlyu Chen",
+            "Changxiong Liu",
+            "Peisheng Jin"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648834,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48936",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols",
+          "summary": "We introduce ProtoGuard, a framework that specifies multi-agent interactions as formal protocols and connects static validation with runtime governance.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48936",
+          "pdf_url": "https://arxiv.org/pdf/2612.48936.pdf",
+          "code_url": "",
+          "authors": [
+            "Tzu-Chun Chen",
+            "Sibtain Hamayun",
+            "Ping Hou",
+            "Yang Li"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798651986,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.48917",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+          "summary": "This study introduces SinhalaSafe, a set of 250 harmful prompts from HarmBench and StrongREJECT rendered in English, formal Sinhala and romanized Sinhala.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48917",
+          "pdf_url": "https://arxiv.org/pdf/2612.48917.pdf",
+          "code_url": "",
+          "authors": [
+            "K. M. S. S. Kumarasingha",
+            "W. B. S. Sameepa",
+            "B. C. Palliyaguru",
+            "M. M. S. M. Hansana"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798651594,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 5
+        },
+        {
+          "id": "arxiv:2612.49058",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Executable Financial Reasoning in the FinReason Cup: Program Induction and Rule-Based Audit Verification",
+          "summary": "We present an executable-reasoning pipeline for such benchmarks that calls no language model at prediction time.",
+          "source": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.49058",
+          "pdf_url": "https://arxiv.org/pdf/2612.49058.pdf",
+          "code_url": "",
+          "authors": [
+            "Aditi Patodiya"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798655674,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48925",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+          "summary": "We introduce SAVOR, a Slate-Aware Valuation for Online Retention policy that jointly scores all B+1 potential removals.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48925",
+          "pdf_url": "https://arxiv.org/pdf/2612.48925.pdf",
+          "code_url": "",
+          "authors": [
+            "William Watson",
+            "Nicole Cho"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798651808,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48879",
+          "category": "llm",
+          "kind": "paper",
+          "title": "HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning",
+          "summary": "In this paper, we present HE-FastSAC, which instead trains a population of policies under heterogeneous training objectives in a single run, with minimal overhead.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48879",
+          "pdf_url": "https://arxiv.org/pdf/2612.48879.pdf",
+          "code_url": "",
+          "authors": [
+            "Thomas Bi",
+            "Carmelo Sferrazza",
+            "Raffaello D'Andrea"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798650350,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48839",
+          "category": "llm",
+          "kind": "paper",
+          "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+          "summary": "Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long reasoning chains, where load alone moves a 4B model's AIME score in vLLM between 38 and 47 of 60, but it costs speed: there vLLM's…",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48839",
+          "pdf_url": "https://arxiv.org/pdf/2612.48839.pdf",
+          "code_url": "",
+          "authors": [
+            "Shankai Chen",
+            "Jun Ouyang",
+            "Zixiao Jin",
+            "Xin Dong"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798649322,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48804",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Language or Register? Disentangling Failures of LLM Toxicity Moderation in Tamil",
+          "summary": "A content moderation model can fail in two distinct ways: overlooking harmful content in a low-resource language and falsely flagging harmless colloquial speech. Yet existing evaluations rarely disentangle language from register. We manually curate a parallel…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48804",
+          "pdf_url": "https://arxiv.org/pdf/2612.48804.pdf",
+          "code_url": "",
+          "authors": [
+            "Mohana Ramnath",
+            "Srividhya Asuvathraman",
+            "Jyotiraditya Cheemakurthi",
+            "Avisha Das"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648576,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.48746",
+          "category": "llm",
+          "kind": "paper",
+          "title": "CoTs as Probabilistic Programs: A Programmatic View of Thinking Step-by-Step in Language Models",
+          "summary": "Through case studies, we show how this approach yields novel test-time inference strategies and new analysis techniques, offering a promising direction for programming-language-based approaches to language-model reasoning.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48746",
+          "pdf_url": "https://arxiv.org/pdf/2612.48746.pdf",
+          "code_url": "",
+          "authors": [
+            "Kyle Richardson",
+            "Yu Feng",
+            "Poorva Garg",
+            "Junyan Cheng"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798647028,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 4
+        },
+        {
+          "id": "arxiv:2612.49062",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation",
+          "summary": "We introduce CTA, a framework that provides audit evidence for long-form generation through concept trajectories.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.49062",
+          "pdf_url": "https://arxiv.org/pdf/2612.49062.pdf",
+          "code_url": "",
+          "authors": [
+            "Xuemin Yu",
+            "Ankur Garg",
+            "A. B. Siddique",
+            "Samira Ebrahimi Kahou"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798655801,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.48887",
+          "category": "llm",
+          "kind": "paper",
+          "title": "What Must an Agent Remember to Undo Its Work?",
+          "summary": "An agent can execute every edit correctly and still lack the information to undo one. A formula and a fixed number can display the same value until an earlier change is reversed. For each edit, the agent records which operations fit the observed change and…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48887",
+          "pdf_url": "https://arxiv.org/pdf/2612.48887.pdf",
+          "code_url": "",
+          "authors": [
+            "Tianyi Huang",
+            "Christopher Gao",
+            "Suri Li",
+            "Derek Li"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798650646,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 3
+        },
+        {
+          "id": "arxiv:2612.49102",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+          "summary": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.49102",
+          "pdf_url": "https://arxiv.org/pdf/2612.49102.pdf",
+          "code_url": "",
+          "authors": [
+            "Weibo Li",
+            "Xiyang Hu"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798656420,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.49041",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget",
+          "summary": "In this paper, we develop ReCal-Route, a budget-aware framework that directly optimizes the user-specified classification metric.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.49041",
+          "pdf_url": "https://arxiv.org/pdf/2612.49041.pdf",
+          "code_url": "",
+          "authors": [
+            "Viet Vu",
+            "Lihua Lei",
+            "Zhenyu Zhao",
+            "Xiaoman Luo"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798655062,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.48948",
+          "category": "llm",
+          "kind": "paper",
+          "title": "When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks",
+          "summary": "Tool-using agents often take a second look at a proposed action before it executes, but end-to-end evaluations do not show when this check helps or what it should show. We separate the two questions in controlled experiments with five open-weight models on…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48948",
+          "pdf_url": "https://arxiv.org/pdf/2612.48948.pdf",
+          "code_url": "",
+          "authors": [
+            "Yiming Liu",
+            "Ziyue Zhang",
+            "Kepeng Zhou",
+            "Xin Yu"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798652250,
+          "topics": [
+            "AI Agent",
+            "开源发布"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.48866",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language",
+          "summary": "In this work, we introduce ArtEmotion-28, a benchmark that tests this assumption with emotional responses to the same paintings from native speakers of 28 languages, most of them African and Asian.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48866",
+          "pdf_url": "https://arxiv.org/pdf/2612.48866.pdf",
+          "code_url": "",
+          "authors": [
+            "Ibrahim Said Ahmad",
+            "Youssef Mohamed",
+            "Idris Abdulmumin",
+            "Shamsuddeen Hassan Muhammad"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798649959,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 2
+        },
+        {
+          "id": "arxiv:2612.48927",
+          "category": "llm",
+          "kind": "paper",
+          "title": "AI Agents Replacing Human Players: Application in Game Balancing",
+          "summary": "We investigate whether an artificial agent can stand in for a human player when balancing a game.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48927",
+          "pdf_url": "https://arxiv.org/pdf/2612.48927.pdf",
+          "code_url": "",
+          "authors": [
+            "Carlos J. Costa",
+            "Manuela Aparicio",
+            "Joao Tiago Aparicio",
+            "Sofia Aparicio"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798651849,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 1
+        },
+        {
+          "id": "arxiv:2612.48797",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Self-evolving AI agents acquire and transfer experimental know-how",
+          "summary": "Here we demonstrate eSPIRIT, a framework in which agents acquire, refine, and share both forms of expertise through a closed loop of modeling, experimentation, and self-evolution.",
+          "source": "arXiv physics.optics",
+          "url": "https://arxiv.org/abs/2612.48797",
+          "pdf_url": "https://arxiv.org/pdf/2612.48797.pdf",
+          "code_url": "",
+          "authors": [
+            "Kailu Zhou",
+            "Abdur-Raheem Al-Hallak",
+            "Logan Sundaram",
+            "Ruhi Yusuf"
+          ],
+          "published": "2026-12-31",
+          "timestamp": 1798648447,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 1
+        },
+        {
+          "id": "arxiv:2612.48994",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Omni Agents' Last Exam",
+          "summary": "To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts.",
+          "source": "HF Daily Papers · ▲49",
+          "url": "https://arxiv.org/abs/2612.48994",
+          "pdf_url": "https://arxiv.org/pdf/2612.48994.pdf",
+          "code_url": "https://github.com/NJU-LINK/OmniALE",
+          "authors": [
+            "Jiahao Wang",
+            "Yize Zhang",
+            "Yukai Huang",
+            "Tong Wu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "upvotes": 49,
+          "score": 25
+        },
+        {
+          "id": "arxiv:2612.47616",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+          "summary": "A generative line-art inbetweening framework predicts endpoint-constrained sparse point trajectories and uses motion sparse attention to preserve stroke continuity while reducing computation.",
+          "source": "HF Daily Papers · ▲16",
+          "url": "https://arxiv.org/abs/2612.47616",
+          "pdf_url": "https://arxiv.org/pdf/2612.47616.pdf",
+          "code_url": "https://github.com/YinHan-Zhang/SketchIn-between",
+          "authors": [
+            "Yinhan Zhang",
+            "Xuyi Yang",
+            "Haoran Mo",
+            "Yue Ma"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "架构与效率"
+          ],
+          "upvotes": 16,
+          "score": 19
+        },
+        {
+          "id": "arxiv:2612.48821",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+          "summary": "We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone.",
+          "source": "HF Daily Papers · ▲5",
+          "url": "https://arxiv.org/abs/2612.48821",
+          "pdf_url": "https://arxiv.org/pdf/2612.48821.pdf",
+          "code_url": "https://github.com/Accio-org/SkyCUA",
+          "authors": [
+            "Yuhan Guo",
+            "Pengfei Wang",
+            "Qiankun Shi",
+            "Feng Ji"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "推理与后训练",
+            "AI Agent"
+          ],
+          "upvotes": 5,
+          "score": 17
+        },
+        {
+          "id": "arxiv:2612.47867",
+          "category": "llm",
+          "kind": "paper",
+          "title": "OCR Without Neural Nets",
+          "summary": "We release the full implementation and a browser demo so that anyone can study how the system works and build on it.",
+          "source": "HF Daily Papers · ▲7",
+          "url": "https://arxiv.org/abs/2612.47867",
+          "pdf_url": "https://arxiv.org/pdf/2612.47867.pdf",
+          "code_url": "https://github.com/YesianRohn/ocr-without-neural-nets",
+          "authors": [
+            "Xingsong Ye",
+            "Yanglin Huang",
+            "Pinxuan Chen",
+            "Yuanjie Chen"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 7,
+          "score": 17
+        },
+        {
+          "id": "arxiv:2612.48898",
+          "category": "llm",
+          "kind": "paper",
+          "title": "PAMPA: Photos And Multilingual Polygon Annotations",
+          "summary": "We introduce PAMPA, an open, multilingual release of 118M geolocated texts describing the Earth's surface.",
+          "source": "HF Daily Papers",
+          "url": "https://arxiv.org/abs/2612.48898",
+          "pdf_url": "https://arxiv.org/pdf/2612.48898.pdf",
+          "code_url": "https://github.com/NoeFlandre/PAMPA",
+          "authors": [
+            "Noé Y. Flandre",
+            "Ananthu Aniraj",
+            "Roberto Interdonato",
+            "Hugo Riffaud de Turckheim"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "大模型前沿"
+          ],
+          "upvotes": 0,
+          "score": 16
+        },
+        {
+          "id": "arxiv:2612.48731",
+          "category": "llm",
+          "kind": "paper",
+          "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
+          "summary": "We build VisionCoder-Sim (6,311 interactive objects across 1,309 categories) and train VisionCoder from Qwen4-35B-A3B via self-bootstrapped supervised fine-tuning (SFT) and agentic reinforcement learning (RL), keeping the vision encoder and projector frozen.",
+          "source": "HF Daily Papers · ▲10",
+          "url": "https://arxiv.org/abs/2612.48731",
+          "pdf_url": "https://arxiv.org/pdf/2612.48731.pdf",
+          "code_url": "",
+          "authors": [
+            "Hongcheng Gao",
+            "Zelin Zheng",
+            "Alex Zhou",
+            "Jay Zhu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 10,
+          "score": 14
+        },
+        {
+          "id": "arxiv:2612.48402",
+          "category": "llm",
+          "kind": "paper",
+          "title": "General-purpose LLMs outperform protein foundation models in designing protein circular permutation",
+          "summary": "General-purpose large language models (LLMs) have shown emerging capabilities in protein design, yet their utility remains unclear for tasks where specialized protein models already excel. Here, we ask whether general-purpose LLMs can outperform specialized…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48402",
+          "pdf_url": "https://arxiv.org/pdf/2612.48402.pdf",
+          "code_url": "",
+          "authors": [
+            "Yikun Zhang",
+            "Kaiyi Jiang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798635983,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 13
+        },
+        {
+          "id": "arxiv:2612.48151",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents",
+          "summary": "We introduce Multi-Turn FlowBalance and Multi-Turn FlowRL for outcome-grounded self-improvement.",
+          "source": "HF Daily Papers · ▲5",
+          "url": "https://arxiv.org/abs/2612.48151",
+          "pdf_url": "https://arxiv.org/pdf/2612.48151.pdf",
+          "code_url": "",
+          "authors": [
+            "Kishan Panaganti",
+            "Zixun Huang",
+            "Haitao Mi",
+            "Leowei Liang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "全身运控",
+            "AI Agent"
+          ],
+          "upvotes": 5,
+          "score": 13
+        },
+        {
+          "id": "arxiv:2612.48128",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Learning Robust Long-Context Reasoning from Competitive Evidence",
+          "summary": "Advances in attention mechanisms and systems optimization have enabled million-token context windows, yet the length a model can use reliably remains far shorter than the length it can accept. Efforts to close this gap mainly scale training sequence length or…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48128",
+          "pdf_url": "https://arxiv.org/pdf/2612.48128.pdf",
+          "code_url": "https://github.com/peijunallin/competitive-evidence",
+          "authors": [
+            "Peijun Qing",
+            "Youbo Lei",
+            "Dong Yang",
+            "Soroush Vosoughi"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798624504,
+          "topics": [
+            "推理与后训练",
+            "架构与效率"
+          ],
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.47884",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Decoding Trajectory Forgetting: Continual Reinforcement Learning for Diffusion Large Language Models via Trajectory Alignment",
+          "summary": "To address this, we propose HiBlock, a Hierarchical \\textbf{Block}-size policy learning framework via Group Relative Policy Optimization (GRPO).",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47884",
+          "pdf_url": "https://arxiv.org/pdf/2612.47884.pdf",
+          "code_url": "",
+          "authors": [
+            "Yan Jiang",
+            "Yanran Tang",
+            "Sirui Tang",
+            "Ruihong Qiu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798614034,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.47551",
+          "category": "llm",
+          "kind": "paper",
+          "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+          "summary": "Searching for a cheaper plan can consume the budget needed to execute it. DECAF coordinates three decisions on a plan graph under one budget. It reserves funds for execution before expanding the graph, prices feasible paths, and requests repairs when progress…",
+          "source": "HF Daily Papers · ▲1",
+          "url": "https://arxiv.org/abs/2612.47551",
+          "pdf_url": "https://arxiv.org/pdf/2612.47551.pdf",
+          "code_url": "",
+          "authors": [
+            "Seongyun Lee",
+            "Gangwoo Kim",
+            "Çağatay Demiralp",
+            "Suvodeep Majumder"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798588800,
+          "topics": [
+            "AI Agent"
+          ],
+          "upvotes": 1,
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.47277",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+          "summary": "In this work, we present Semantic-Agent, an open-source framework that enables language model agents to work with ontologies within a shared persistent workspace across a range of ontology engineering tasks.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47277",
+          "pdf_url": "https://arxiv.org/pdf/2612.47277.pdf",
+          "code_url": "https://github.com/Semantic-Agent/Semantic-Agent",
+          "authors": [
+            "Puyu Wang",
+            "Yishun Lu",
+            "Hang Dong",
+            "Donna Kurtz"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798572679,
+          "topics": [
+            "AI Agent",
+            "开源发布"
+          ],
+          "score": 12
+        },
+        {
+          "id": "arxiv:2612.48290",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Teaching Video Agents When and Where to Look with Counterfactual Information Gain",
+          "summary": "We propose Counterfactual Information Gain Policy Optimization (CIGO), a reinforcement learning framework that teaches video agents when and where to look.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.48290",
+          "pdf_url": "https://arxiv.org/pdf/2612.48290.pdf",
+          "code_url": "https://github.com/Jamesding000/CIGO",
+          "authors": [
+            "Yijie Ding",
+            "Yuxiao Qu",
+            "Gunjan Dhanuka",
+            "Yonatan Bisk"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798631096,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 11
+        },
+        {
+          "id": "arxiv:2612.48064",
+          "category": "llm",
+          "kind": "paper",
+          "title": "When Does a Tool-Using Agent Probe Again? A Falsifiable Black-Box Test of Circuit-Breaker Behavior in a Single-Configuration Pilot",
+          "summary": "We build ProbeGate, pairing public/oracle separation and role-swapped neutral aliases with an AST-isolated verifier enumerating all $N_h \\in \\{2, 6, 42, 1806\\}$ policy trees.",
+          "source": "arXiv cs.CR",
+          "url": "https://arxiv.org/abs/2612.48064",
+          "pdf_url": "https://arxiv.org/pdf/2612.48064.pdf",
+          "code_url": "https://github.com/jaxblack/black-box-agent-patterns",
+          "authors": [
+            "Jiapeng Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798622213,
+          "topics": [
+            "推理与后训练",
+            "AI Agent"
+          ],
+          "score": 11
+        },
+        {
+          "id": "arxiv:2612.48564",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Can LLMs Really Reason on Large Graphs? Capabilities, Bottlenecks, and Limits",
+          "summary": "To test whether this access bottleneck is separable, we introduce Attention-Indexed Reading (AIR), a training-free diagnostic intervention that locates edges via attention and re-reads them in a fresh context.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48564",
+          "pdf_url": "https://arxiv.org/pdf/2612.48564.pdf",
+          "code_url": "",
+          "authors": [
+            "Rongzheng Wang",
+            "Shihao He",
+            "Yunqiao Zhang",
+            "Jiakai Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798642107,
+          "topics": [
+            "架构与效率"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.48404",
+          "category": "llm",
+          "kind": "paper",
+          "title": "From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency",
+          "summary": "To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval.",
+          "source": "arXiv cs.IR",
+          "url": "https://arxiv.org/abs/2612.48404",
+          "pdf_url": "https://arxiv.org/pdf/2612.48404.pdf",
+          "code_url": "https://github.com/Greek-Guardian/KADllm",
+          "authors": [
+            "Zida Liang",
+            "Shuhang Chen",
+            "Wencai Ye",
+            "Chaoyi Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798636051,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.48018",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+          "summary": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human memory has a remedy…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48018",
+          "pdf_url": "https://arxiv.org/pdf/2612.48018.pdf",
+          "code_url": "https://github.com/AryaFayyazi/RII",
+          "authors": [
+            "Arya Fayyazi",
+            "Saeid Shokoufa",
+            "Seyedarmin Azizi",
+            "Erfan Baghaei Portaghloo"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798620474,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47860",
+          "category": "llm",
+          "kind": "paper",
+          "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+          "summary": "To address this, we propose HiBlock, a Hierarchical Block-size policy learning framework via Group Relative Policy Optimization (GRPO).",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47860",
+          "pdf_url": "https://arxiv.org/pdf/2612.47860.pdf",
+          "code_url": "",
+          "authors": [
+            "Yan Jiang",
+            "Yanran Tang",
+            "Ruihong Qiu",
+            "Zi Huang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798612146,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47801",
+          "category": "llm",
+          "kind": "paper",
+          "title": "VTETree: Mitigating Tool Unawareness of VLM-Based Agents via Visual-Centric Tool-Evidence Tree",
+          "summary": "We therefore introduce VTETree, a training-free, zero-shot framework that builds the Visual-Centric Tool-Evidence Tree to organize tool-generated visual evidence and enable evidence-grounded branching.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47801",
+          "pdf_url": "https://arxiv.org/pdf/2612.47801.pdf",
+          "code_url": "https://github.com/ran1812/VTETree",
+          "authors": [
+            "Yuran Xiang",
+            "Zifan Wang",
+            "Yunong Wu",
+            "Yutong Wu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798608898,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47799",
+          "category": "llm",
+          "kind": "paper",
+          "title": "What Must an Agent Know Before Switching Tools? Certified Recovery after Partial Batch Execution",
+          "summary": "When an agent's batch tool call times out after partial execution and the original endpoint becomes unavailable, the agent must replan across alternative tools whose deduplication scope, granularity, and side effects may differ. We study the exact observation…",
+          "source": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.47799",
+          "pdf_url": "https://arxiv.org/pdf/2612.47799.pdf",
+          "code_url": "https://github.com/jaxblack/agent-transaction-os",
+          "authors": [
+            "Jiapeng Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798608841,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47351",
+          "category": "llm",
+          "kind": "paper",
+          "title": "QuRepair: Diagnosis-Guided LLM Repair for Multi-Framework Quantum Software",
+          "summary": "We introduce QuRepair, a structured quantum-aware repair framework in which static linter diagnostics, API evidence, and quantum-semantic rules inform a structured typed diagnosis produced by a decision model (Jev).",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47351",
+          "pdf_url": "https://arxiv.org/pdf/2612.47351.pdf",
+          "code_url": "https://github.com/JawadKotaichh/qurepair",
+          "authors": [
+            "Ali Slim",
+            "Haydar Hamieh",
+            "Jawad Kotaich",
+            "Yehya Ghosn"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798577389,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47350",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models",
+          "summary": "We show that state-of-the-art models, including GPT and Gemini, generate compiling shader code that bears little visual resemblance to the target image, even for simple gradient-filled compositions.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.47350",
+          "pdf_url": "https://arxiv.org/pdf/2612.47350.pdf",
+          "code_url": "",
+          "authors": [
+            "Leeyam Gabay",
+            "Michael Werman"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798577374,
+          "topics": [
+            "多模态"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.47345",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs?",
+          "summary": "We ask how often reported gains in reinforcement learning (RL) post-training of large language models (LLMs) come with evidence from independent training runs, and how they compare with seed noise, the variability between such runs. We drew 300 papers at…",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47345",
+          "pdf_url": "https://arxiv.org/pdf/2612.47345.pdf",
+          "code_url": "",
+          "authors": [
+            "Ziyuan Wang",
+            "Genliang Zhu",
+            "Xiaobo Chen",
+            "Chu Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798577203,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.46899",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+          "summary": "To make this discrepancy measurable, we introduce the Stated-Enacted Safety Alignment (SESA) Test.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.46899",
+          "pdf_url": "https://arxiv.org/pdf/2612.46899.pdf",
+          "code_url": "https://github.com/BzoH/SESA",
+          "authors": [
+            "Jingxian Shuai",
+            "Xiaobin Tan",
+            "Qirui Chen",
+            "Xufei Su"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798561917,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 10
+        },
+        {
+          "id": "arxiv:2612.48363",
+          "category": "llm",
+          "kind": "paper",
+          "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+          "summary": "We introduce MICAR-bench (Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark), a benchmark of 1,000 Chinese-language tasks grounded in five fictional user profiles, life-event timelines, and 300 simulated trips.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48363",
+          "pdf_url": "https://arxiv.org/pdf/2612.48363.pdf",
+          "code_url": "",
+          "authors": [
+            "Xingqun Li",
+            "Can Gao",
+            "Yongqing Wang",
+            "Gang Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798634002,
+          "topics": [
+            "推理与后训练",
+            "AI Agent"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48331",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Momentum Visual Margin for Mitigating Hallucinations in Diffusion Multimodal Large Language Models",
+          "summary": "To address this issue, we propose Momentum Visual Margin, a training-free decoding method that guides position selection using relative visual support.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48331",
+          "pdf_url": "https://arxiv.org/pdf/2612.48331.pdf",
+          "code_url": "",
+          "authors": [
+            "Yanyu Qian",
+            "Yue Tan",
+            "Yiming Xu",
+            "Xin Zheng"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798632861,
+          "topics": [
+            "多模态"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48328",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield?",
+          "summary": "Tool-using LLM agents must follow procedures, such as verifying a customer before a refund. A runtime shield compiled from temporal-logic rules can block a rule-breaking call and tell the agent why. When it is active in training, no rule-breaking call runs…",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48328",
+          "pdf_url": "https://arxiv.org/pdf/2612.48328.pdf",
+          "code_url": "https://github.com/igor-buzhinsky/ltl-shielded-agents",
+          "authors": [
+            "Igor Buzhinsky"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798632757,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.47830",
+          "category": "llm",
+          "kind": "paper",
+          "title": "A Stitch in Time: Can Small Models Catch LLM Agent Errors Before They Become Failures?",
+          "summary": "For step labels with known consequences we build AgentSlips: 12,000 simulated tool-agent episodes in four domains with injected errors of nine types and emergent outcomes.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47830",
+          "pdf_url": "https://arxiv.org/pdf/2612.47830.pdf",
+          "code_url": "",
+          "authors": [
+            "Payal Fofadiya",
+            "Darshan Fofadiya",
+            "Kartik Jain",
+            "Sunil Tiwari"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798610802,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.47735",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SingVL-S1: Unified Multimodal Decision Models with Efficient Shared-Prefix Parallel Inference",
+          "summary": "We introduce SingVL-S1, a family of open-source 4B and 27B multimodal decision models that unify Choice, Noul, and Score as single-token prediction.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47735",
+          "pdf_url": "https://arxiv.org/pdf/2612.47735.pdf",
+          "code_url": "",
+          "authors": [
+            "SingVL Team"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798605183,
+          "topics": [
+            "多模态",
+            "开源发布"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.47509",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ScheduleBench: Evaluating LLM-Generated Real-Time Schedulers",
+          "summary": "We introduce ScheduleBench, a benchmark framework that evaluates how well large language models (LLMs) write real-time schedulers.",
+          "source": "arXiv cs.OS",
+          "url": "https://arxiv.org/abs/2612.47509",
+          "pdf_url": "https://arxiv.org/pdf/2612.47509.pdf",
+          "code_url": "https://github.com/Trustworthy-and-Responsible-AI-Lab/ScheduleBench",
+          "authors": [
+            "Sanghyun Hong",
+            "Sibin Mohan",
+            "Thidapat Chantem"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798590284,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.47471",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Reason2Vec: Dense Retrievers Can Teach Themselves with LLM Reasoning",
+          "summary": "We propose Reason2Vec, which treats the LLM-written reasoning texts that already accompany training queries as privileged information: the retriever reads a query's reasoning text token by token to rank candidate documents, and its own single vector of the original query is trained to reproduce…",
+          "source": "arXiv cs.IR",
+          "url": "https://arxiv.org/abs/2612.47471",
+          "pdf_url": "https://arxiv.org/pdf/2612.47471.pdf",
+          "code_url": "",
+          "authors": [
+            "Abdelrahman Abdallah",
+            "Mohammed Ali",
+            "Amit Agarwal",
+            "Hitesh Laxmichand Patel"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798586721,
+          "topics": [
+            "推理与后训练"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.47284",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+          "summary": "We introduce Pedagogical RL, a simple recipe for training LLMs to convert access to privileged information into self-teachable rollouts, i.e. correct attempts whose every step is reachable by the model without privileged information.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47284",
+          "pdf_url": "https://arxiv.org/pdf/2612.47284.pdf",
+          "code_url": "",
+          "authors": [
+            "Souradip Chakraborty",
+            "Noah Ziems",
+            "Furong Huang",
+            "Meng Jiang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798573621,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.46862",
+          "category": "llm",
+          "kind": "paper",
+          "title": "LLMs Propose, Data Decide: Separating Language-Guided Proposal from Data-Grounded Verification in Equation Discovery",
+          "summary": "We introduce SR-Cert, a framework separating language-guided proposal from numerical verification.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.46862",
+          "pdf_url": "https://arxiv.org/pdf/2612.46862.pdf",
+          "code_url": "https://github.com/ZDB932-ai/SR-Cert",
+          "authors": [
+            "Debang Zhang",
+            "Haoyang Yu",
+            "Hanyuhe Zhang",
+            "Cheng Liu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798560452,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 9
+        },
+        {
+          "id": "arxiv:2612.48473",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication",
+          "summary": "We propose an in-protocol, task-bound, claim-rich Agent Client authentication mechanism for A2A in which the Agent Server issues an identity challenge and the Agent Client answers with a holder-bound Verifiable Presentation, both carried inside the A2A messages and bound to the task, with no…",
+          "source": "arXiv cs.CR",
+          "url": "https://arxiv.org/abs/2612.48473",
+          "pdf_url": "https://arxiv.org/pdf/2612.48473.pdf",
+          "code_url": "https://github.com/a2aproject/experimental-ext-cratb-auth",
+          "authors": [
+            "Debora Comparin",
+            "Yonatan Arguello",
+            "Paul Sydney Orozco",
+            "Ward Duchamps"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798638759,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.48365",
+          "category": "llm",
+          "kind": "paper",
+          "title": "InterChartQA: Benchmarking Multimodal Large Language Models for Interaction-Driven Chart Analysis",
+          "summary": "We introduce InterChartQA, a benchmark framework for interaction-driven chart analysis that meets these requirements by generating data, executable charts, and grounded questions from a single specification.",
+          "source": "arXiv cs.HC",
+          "url": "https://arxiv.org/abs/2612.48365",
+          "pdf_url": "https://arxiv.org/pdf/2612.48365.pdf",
+          "code_url": "",
+          "authors": [
+            "Wenjia Hua",
+            "Shiqiang Hong",
+            "Jiaping Li",
+            "Qianxi Xu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798634118,
+          "topics": [
+            "多模态"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.48285",
+          "category": "llm",
+          "kind": "paper",
+          "title": "ChemScientistBench: can AI agents work as computational chemists?",
+          "summary": "To compare agents' autonomous research capabilities without prescribing a research approach, we developed ChemScientistBench, a benchmark comprising 40 open-ended computational chemistry questions drawn from the literature.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48285",
+          "pdf_url": "https://arxiv.org/pdf/2612.48285.pdf",
+          "code_url": "https://github.com/lfy-123/ChemScientistBench",
+          "authors": [
+            "Fangyuan Li",
+            "Hongyi Chen",
+            "Lingli Ge",
+            "Zhiyan Zhong"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798630810,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.48086",
+          "category": "llm",
+          "kind": "paper",
+          "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
+          "summary": "We find that organic chemistry is a rich and challenging testbed grounded in real-world chemistry for evaluating AI chemists.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48086",
+          "pdf_url": "https://arxiv.org/pdf/2612.48086.pdf",
+          "code_url": "",
+          "authors": [
+            "Jiachen Shen",
+            "Borong Zhang",
+            "Jiahao Li",
+            "Yaodong Yang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798622869,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.47759",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SQLAct: SQL as the Action Space for Web Agents",
+          "summary": "Based on this insight, we present SQLAct, a web agent paradigm whose action space is SQL.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47759",
+          "pdf_url": "https://arxiv.org/pdf/2612.47759.pdf",
+          "code_url": "https://github.com/Liu-rj/SQLAct",
+          "authors": [
+            "Renjie Liu",
+            "Jinkun Lin",
+            "Ding Ding",
+            "Zhuohan Gu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798606973,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.47910",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Measuring Gradient Geometry in Language-Model RLVR With Sketched Gradients",
+          "summary": "We find that, at the beginning of training, prompts share a common policy-gradient direction; at the reward plateau, per-prompt gradients are easier to estimate, but full-batch gradients become more difficult to estimate as the early shared cross-prompt direction disappears.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47910",
+          "pdf_url": "https://arxiv.org/pdf/2612.47910.pdf",
+          "code_url": "https://github.com/Sean-OB/gradient-sketching",
+          "authors": [
+            "Sean O'Brien",
+            "Miguel Romero-Calvo",
+            "Soham Dan",
+            "Ying Liu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798570175,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.47059",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+          "summary": "To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47059",
+          "pdf_url": "https://arxiv.org/pdf/2612.47059.pdf",
+          "code_url": "",
+          "authors": [
+            "Jikai Wang",
+            "Mingliang Zhang",
+            "Haolin Chu",
+            "Zixv Jiang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798566998,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 8
+        },
+        {
+          "id": "arxiv:2612.48677",
+          "category": "llm",
+          "kind": "paper",
+          "title": "UniCoMark: Unbiased and Robust Multi-bit LLM Watermarking via Co-design of Error-resilient Recovery and Sampling",
+          "summary": "We propose UniCoMark, which co-designs two tightly coupled components: an embedding-extraction process for reliable watermark message recovery and a matched sampling process for text generation.",
+          "source": "arXiv cs.CR",
+          "url": "https://arxiv.org/abs/2612.48677",
+          "pdf_url": "https://arxiv.org/pdf/2612.48677.pdf",
+          "code_url": "https://github.com/yunrissa/UniCoMark",
+          "authors": [
+            "Yunkai Zhao",
+            "Yanxue Jia",
+            "Binghui Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798645117,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48596",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+          "summary": "We present TokenArb, a training-free serving system that raises the intelligence per dollar by offloading part of the frontier model's decode to small-model deployments with asymmetric test-time scaling.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48596",
+          "pdf_url": "https://arxiv.org/pdf/2612.48596.pdf",
+          "code_url": "",
+          "authors": [
+            "Jinwoo Park",
+            "Hyunjoon Cho",
+            "Eunjin Baek",
+            "Giseong Kim"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798642961,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48556",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Binary Attention: Towards Computationally Efficient Large Language Models",
+          "summary": "Self-attention is the core mechanism of the Transformer architecture, upon which most modern Large Language Models (LLMs) are built. However, standard self-attention exhibits high time and memory complexity, particularly for long input sequences. Pairwise…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48556",
+          "pdf_url": "https://arxiv.org/pdf/2612.48556.pdf",
+          "code_url": "",
+          "authors": [
+            "Vibhuti Kumari"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798641753,
+          "topics": [
+            "架构与效率"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48374",
+          "category": "llm",
+          "kind": "paper",
+          "title": "PrivSpec: Interpretable Privacy Auditing of Text Obfuscation via Sparse Autoencoders",
+          "summary": "We present PrivSpec, an interpretable privacy auditing framework built on pretrained sparse autoencoders (SAEs) that combines format-aligned counterfactual controls with privacy-specificity weighting to isolate secret-related sparse concepts while suppressing background context and positional sink…",
+          "source": "arXiv cs.CR",
+          "url": "https://arxiv.org/abs/2612.48374",
+          "pdf_url": "https://arxiv.org/pdf/2612.48374.pdf",
+          "code_url": "",
+          "authors": [
+            "Zixuan Zhang",
+            "Jinxin Zuo",
+            "Jinxiang Pang",
+            "Yueming Lu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798634599,
+          "topics": [
+            "架构与效率"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48314",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+          "summary": "To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.48314",
+          "pdf_url": "https://arxiv.org/pdf/2612.48314.pdf",
+          "code_url": "",
+          "authors": [
+            "Yanlin Li",
+            "Hongzhan Lin",
+            "Meng Luo",
+            "Mong-Li Lee"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798632156,
+          "topics": [
+            "多模态"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48247",
+          "category": "llm",
+          "kind": "paper",
+          "title": "CodeDrive: An Agentic Code World Model for Autonomous Driving",
+          "summary": "We introduce CodeDrive, an editable driving world model that decouples 3D world representation from pixel rendering.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.48247",
+          "pdf_url": "https://arxiv.org/pdf/2612.48247.pdf",
+          "code_url": "",
+          "authors": [
+            "Zengmao Wang",
+            "Wei Gao",
+            "Shuhan Sheng",
+            "Kaicheng Zhang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798629392,
+          "topics": [
+            "世界模型",
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48147",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios",
+          "summary": "We propose DeNoM, a plug-in method for reducing same-name entity noise.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48147",
+          "pdf_url": "https://arxiv.org/pdf/2612.48147.pdf",
+          "code_url": "",
+          "authors": [
+            "Chenfeng Xu",
+            "Tao Gong",
+            "Qi Chu",
+            "Nenghai Yu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798625166,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48131",
+          "category": "llm",
+          "kind": "paper",
+          "title": "LGMem: Lightweight Graph Memory for Long-Term Conversational Agents",
+          "summary": "To address these challenges, we introduce Lightweight Graph Memory (LGMem), a memory framework that combines efficient memory construction with reflection-guided iterative retrieval.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48131",
+          "pdf_url": "https://arxiv.org/pdf/2612.48131.pdf",
+          "code_url": "",
+          "authors": [
+            "Zhipeng Zhang",
+            "Haoran Xiong",
+            "Yang Yang",
+            "Junbo Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798624618,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48111",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Coverage Is Not Credit: Auditing Tool-Use Decisions and Text Planning in Agentic Reinforcement Learning",
+          "summary": "In agentic RL, sampling a tool action does not guarantee it gets appreciable weight in the objective. We audit this gap at three granularities -- the tool-use decision, the plan conditioned on the tool observation, and the instruction spans describing each…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48111",
+          "pdf_url": "https://arxiv.org/pdf/2612.48111.pdf",
+          "code_url": "",
+          "authors": [
+            "Peng Shi",
+            "Shiyu Tian",
+            "Jiajin He",
+            "Tong Guo"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798623991,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47949",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SketchFactory: A Unified Framework for Learning and Evaluating Sketch-to-Code Generation",
+          "summary": "To address this gap, we introduce SketchFactory, a pipeline that synthesizes high-quality sketch-to-code data by deriving sketches and textual requirements from rendered webpages.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47949",
+          "pdf_url": "https://arxiv.org/pdf/2612.47949.pdf",
+          "code_url": "",
+          "authors": [
+            "Biao Liu",
+            "Qian-Wen Zhang",
+            "Guotao Liang",
+            "Yinghui Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798617225,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47773",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Enhancing Trustworthiness of Fine-Tuned LLMs via Regularized Subset Selection",
+          "summary": "In this work, we propose a two-stage, compute-efficient repair of the post-SFT models that enhances trustworthiness while preserving the downstream performance.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47773",
+          "pdf_url": "https://arxiv.org/pdf/2612.47773.pdf",
+          "code_url": "https://github.com/kyrs/tracing-llm-trust",
+          "authors": [
+            "Kumar Shubham",
+            "Nishant Sharma",
+            "Karn Tiwari",
+            "Prathosh A. P"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798607361,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47674",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets",
+          "summary": "We present CoPack (v0.0.2), an elastic memory and admission-control layer for single-node Linux unified-memory hosts (TP=1) requiring no kernel patches or vLLM forks.",
+          "source": "arXiv cs.DC",
+          "url": "https://arxiv.org/abs/2612.47674",
+          "pdf_url": "https://arxiv.org/pdf/2612.47674.pdf",
+          "code_url": "",
+          "authors": [
+            "Avinash Patnala",
+            "Sai Srinivas Somarouthu",
+            "Reetu Singh"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798601694,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47444",
+          "category": "llm",
+          "kind": "paper",
+          "title": "SLMesh Guard: A Small-Model Security Gateway for AI Agents, With a Study of Prompt-Injection Detection on Tool Calls",
+          "summary": "We present SLMesh Guard, an open gateway that a developer adopts by changing one base URL.",
+          "source": "arXiv cs.CR",
+          "url": "https://arxiv.org/abs/2612.47444",
+          "pdf_url": "https://arxiv.org/pdf/2612.47444.pdf",
+          "code_url": "https://github.com/vsingh45/slmesh-guard",
+          "authors": [
+            "Vivek Kumar Singh"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798584546,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.47083",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+          "summary": "Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47083",
+          "pdf_url": "https://arxiv.org/pdf/2612.47083.pdf",
+          "code_url": "",
+          "authors": [
+            "Darpan Aswal"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798567687,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.46971",
+          "category": "llm",
+          "kind": "paper",
+          "title": "An Audited LLM Framework and Synthetic Text Dataset for Structuring Rectal Cancer MRI Narratives",
+          "summary": "Objective: To develop an auditable framework and paired synthetic dataset for evaluating the conversion of rectal cancer MRI staging narratives into structured reports. Materials and Methods: A template based on European Society of Gastrointestinal and…",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.46971",
+          "pdf_url": "https://arxiv.org/pdf/2612.46971.pdf",
+          "code_url": "",
+          "authors": [
+            "Maria Batrakova",
+            "Ana Miguel Simões",
+            "João Abrantes",
+            "Pedro Gouveia"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798564286,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 7
+        },
+        {
+          "id": "arxiv:2612.48259",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Survivors: Coalitions, Brokers, and Double Agents in LLM Gameplay",
+          "summary": "Language-model agents increasingly interact with one another, yet studies of multi-agent games assign roles or shared goals, leaving open which social structures agents build when coordination pays but is not required. We study 100 ten-player elimination…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48259",
+          "pdf_url": "https://arxiv.org/pdf/2612.48259.pdf",
+          "code_url": "",
+          "authors": [
+            "Niranjan Chebrolu",
+            "Kokil Jaidka"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798629750,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48240",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Automating Planning Research with AI Agents",
+          "summary": "In this paper, we show that off-the-shelf AI agents can automate much of the research and engineering cycle, building and verifying complete planners from scratch.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.48240",
+          "pdf_url": "https://arxiv.org/pdf/2612.48240.pdf",
+          "code_url": "",
+          "authors": [
+            "Augusto B. Corrêa",
+            "André G. Pereira",
+            "Jendrik Seipp"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798629185,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48189",
+          "category": "llm",
+          "kind": "paper",
+          "title": "TraCo: Trajectory Compilation for Recognizing Emerging Information Needs in LLM Agents",
+          "summary": "Drawing on this principle, we propose TraCo, which organizes search trajectories around cross-step dependencies to recognize emerging information needs.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48189",
+          "pdf_url": "https://arxiv.org/pdf/2612.48189.pdf",
+          "code_url": "",
+          "authors": [
+            "Qiutong Chen",
+            "Tingjie Wu",
+            "Xinrui Yang",
+            "Jianing Geng"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798627032,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48168",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Flow Map Credit Assignment for Diffusion Reinforcement Learning",
+          "summary": "We propose Flow Map Policy Iteration (FMPI), an online framework that uses a flow map as a critic for diffusion alignment.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48168",
+          "pdf_url": "https://arxiv.org/pdf/2612.48168.pdf",
+          "code_url": "",
+          "authors": [
+            "Ke Hu",
+            "Lingxiao Yang",
+            "Chengru Song",
+            "Peiqin Sun"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798626153,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48129",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Manufactured Confidence: A Factorial Analysis of Epistemic Humility",
+          "summary": "To systematically quantify this vulnerability, we introduce a dynamic, automated factorial pipeline that disentangles three critical LLM capabilities: generating adversarial questions (Generator), abstaining from ungrounded guessing (Student), and detecting hallucinations (Judge).",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.48129",
+          "pdf_url": "https://arxiv.org/pdf/2612.48129.pdf",
+          "code_url": "",
+          "authors": [
+            "Matej Martinc"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798624517,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48125",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Harnessing mmWave Language Models to Reason over Long-Horizon Human Behavior",
+          "summary": "We present mmHarness, a harness that enables small LLM agents to reason about human behavior over hours of mmWave radar data.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.48125",
+          "pdf_url": "https://arxiv.org/pdf/2612.48125.pdf",
+          "code_url": "",
+          "authors": [
+            "Duo Zhang",
+            "Zhehui Yin",
+            "Jianyu Sun",
+            "Zheyan Li"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798624427,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.48089",
+          "category": "llm",
+          "kind": "paper",
+          "title": "PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents",
+          "summary": "We propose PAGE, an RL training method built on automatic progress reward construction and hierarchical advantage computation.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.48089",
+          "pdf_url": "https://arxiv.org/pdf/2612.48089.pdf",
+          "code_url": "",
+          "authors": [
+            "Qingliang Zhang",
+            "Yongqian Sun",
+            "Yuanhong Cai",
+            "Xiaohui Nie"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798623100,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47817",
+          "category": "llm",
+          "kind": "paper",
+          "title": "CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments",
+          "summary": "We introduce CREST (Continuous Reference-free Environment Self-Training), a self-training framework built on self-generated, continuously scored optimization environments requiring no stronger teacher, reference solutions, or external document corpus.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47817",
+          "pdf_url": "https://arxiv.org/pdf/2612.47817.pdf",
+          "code_url": "",
+          "authors": [
+            "Kevin Phuong"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798609919,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47781",
+          "category": "llm",
+          "kind": "paper",
+          "title": "T-Audio: An Audio Large Language Model with Enhanced Tool Use",
+          "summary": "We introduce T-Audio, an audio large language model that generates structured tool calls and natural language responses directly from speech and contextual information without intermediate transcription.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47781",
+          "pdf_url": "https://arxiv.org/pdf/2612.47781.pdf",
+          "code_url": "",
+          "authors": [
+            "Yilin Chen",
+            "Mingan Lin",
+            "Xiaoyi Wang",
+            "Kaiquan Chen"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798607816,
+          "topics": [
+            "AI Agent",
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47763",
+          "category": "llm",
+          "kind": "paper",
+          "title": "From $\\mathcal{A}$ to $(\\mathcal{A} \\mid \\boldsymbol{s})$: State-Conditioned Optimization Algorithm Design with Large Language Models",
+          "summary": "We introduce $\\text{Meta}^2$, a bilevel framework for co-learning a compact library of search operators and a state-conditioned algorithm design policy.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47763",
+          "pdf_url": "https://arxiv.org/pdf/2612.47763.pdf",
+          "code_url": "",
+          "authors": [
+            "Hao Guo",
+            "Wenjie Qiu",
+            "Yue-Jiao Gong",
+            "Jianfeng Wang"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798607078,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47670",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Enabling LLM-Guided Algorithm Development in a Production MIP Solver",
+          "summary": "We present a framework for large language models (LLMs) to iteratively improve these rules and implement it in HiGHS.",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47670",
+          "pdf_url": "https://arxiv.org/pdf/2612.47670.pdf",
+          "code_url": "",
+          "authors": [
+            "Yuan Chiang",
+            "Qianlong Wang",
+            "Annan Li",
+            "Jianmin Wu"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798601586,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47560",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Preserving Action Supervision in Long Agent Trajectories with Summary--Witness Compression",
+          "summary": "Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47560",
+          "pdf_url": "https://arxiv.org/pdf/2612.47560.pdf",
+          "code_url": "",
+          "authors": [
+            "Tai An",
+            "Lianrun Zhang",
+            "Yifei Yang",
+            "Yicheng Shan"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798594557,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47387",
+          "category": "llm",
+          "kind": "paper",
+          "title": "GeoModRank: A Controlled Study of Self-Supervised Spatial Embeddings for Multimodal Geospatial Interpolation",
+          "summary": "We present GeoModRank, a modality-aware graph neural network trained by masked reconstruction with a Laplacian smoothness term, and evaluate its embeddings on region-level interpolation over 20 independently generated datasets.",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.47387",
+          "pdf_url": "https://arxiv.org/pdf/2612.47387.pdf",
+          "code_url": "https://github.com/EkleTony/healthy-climate-ssl",
+          "authors": [
+            "Ocheme Anthony Ekle"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798580041,
+          "topics": [
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47136",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Grounding Video Understanding in 4D Motion Evidence",
+          "summary": "To address this challenge, we propose a training-free framework that grounds video understanding in motion evidence from a frozen 4D perception model.",
+          "source": "arXiv cs.CV",
+          "url": "https://arxiv.org/abs/2612.47136",
+          "pdf_url": "https://arxiv.org/pdf/2612.47136.pdf",
+          "code_url": "",
+          "authors": [
+            "Xuejun Zhang",
+            "Jiateng Liu",
+            "Jeonghwan Kim",
+            "Cheng Qian"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798569323,
+          "topics": [
+            "多模态"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47103",
+          "category": "llm",
+          "kind": "paper",
+          "title": "Extraction of Adverse Drug Events Using Knowledge-enhanced Transformer-based Models",
+          "summary": "We investigate two innovative approaches to improving ADE extraction.",
+          "source": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.47103",
+          "pdf_url": "https://arxiv.org/pdf/2612.47103.pdf",
+          "code_url": "",
+          "authors": [
+            "Yu Geng",
+            "Li Liu",
+            "William K. Cheung"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798568289,
+          "topics": [
+            "大模型前沿"
+          ],
+          "score": 6
+        },
+        {
+          "id": "arxiv:2612.47006",
+          "category": "llm",
+          "kind": "paper",
+          "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+          "summary": "Persistent memory reuses experience across tasks, creating a channel for risk to travel across memory updates. A safe current outcome can coexist with memory that retains source-related risk. We call this retained state memory residue. The MemResidue Test…",
+          "source": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.47006",
+          "pdf_url": "https://arxiv.org/pdf/2612.47006.pdf",
+          "code_url": "https://github.com/BzoH/MemResidue",
+          "authors": [
+            "Jingxian Shuai",
+            "Xiaobin Tan",
+            "Qirui Chen",
+            "Xufei Su"
+          ],
+          "published": "2026-12-30",
+          "timestamp": 1798565595,
+          "topics": [
+            "AI Agent"
+          ],
+          "score": 6
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "updated_at": "2026-12-30 09:30",

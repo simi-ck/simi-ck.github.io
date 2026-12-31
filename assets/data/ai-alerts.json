@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T08:19+08:00",
+  "checked_at": "2026-12-31T15:45+08:00",
   "accounts": {
     "thsottiaux": "Codex",
     "ClaudeDevs": "Claude",
@@ -21,6 +21,17 @@
   },
   "unavailable": [],
   "items": [
+    {
+      "product": "Codex",
+      "account": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2138488687654748540",
+      "event": "",
+      "until": null,
+      "published": "2026-12-31T12:13+08:00",
+      "kind": "reset",
+      "label": "计划重置",
+      "title": "I want to say that we’re sorry. The amount of stuff we shipped in December is something we should have been way…"
+    },
     {
       "product": "Codex",
       "account": "thsottiaux",
@@ -287,5 +298,5 @@
     "_mohansolo": "Varun Mohan"
   },
   "replies_unavailable": [],
-  "full_checked_at": "2026-12-31T08:19+08:00"
+  "full_checked_at": "2026-12-31T15:45+08:00"
 }
